@@ -88,10 +88,11 @@ jobs:
             commits="$(gh api "repos/$REPO/pulls/$pr/commits?per_page=100" --paginate --slurp)"
             if ! jq -e --arg head "$head" '
               add | length > 0 and .[-1].sha == $head and
-              all(.[]; .author.login == "dependabot[bot]" and
-                .committer.login == "web-flow" and .commit.verification.verified == true)
+              all(.[]; .commit.verification.verified == true and
+                .committer.login == "web-flow" and
+                (.author.login == "dependabot[bot]" or (.parents | length) == 2))
             ' <<< "$commits" >/dev/null; then
-              echo "PR #$pr: unsigned or non-Dependabot commits."
+              echo "PR #$pr: unsigned or unexpected (non-Dependabot, non-merge) commits."
               continue
             fi
 
