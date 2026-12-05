@@ -87,6 +87,7 @@
       "feder-cr/dots": "2026-11-13",
       "feder-cr/git-ai": "2026-11-27",
       "feitangyuan/onetake": "2026-09-30",
+      "figma/mcp-server-guide": "2026-12-05",
       "finiteloop/truss": "2026-12-03",
       "firebase/firebase-ios-sdk": "2026-09-30",
       "firecrawl/firecrawl": "2026-11-19",
@@ -185,6 +186,7 @@
       "obra/superpowers": "2026-10-01",
       "omonkeyz/xbox-emulator": "2026-11-22",
       "openai/codex-security": "2026-11-11",
+      "openai/mcpfs": "2026-12-05",
       "openclaw/openclaw": "2026-09-30",
       "openmoss/moss-image": "2026-11-22",
       "openvinotoolkit/openvino": "2026-11-18",
@@ -217,6 +219,7 @@
       "root0ne/gguf-radar": "2026-12-03",
       "ryotheone/dxo-photolab-10-config": "2026-11-12",
       "sarpstar/cinecode": "2026-11-08",
+      "seearms/keystone": "2026-12-05",
       "seedds/nxnative": "2026-11-27",
       "shadcn/improve": "2026-11-11",
       "sherwinvishesh/clara": "2026-12-03",
@@ -784,6 +787,14 @@
         "description": "gitai — открытая реализация идеи Scion, системы контроля версий, оптимизированной для сотен одновременно работающих код‑агентов. Вместо традиционного клиентского клонирования и очередей слияния, сервер хранит репозиторий в базе данных и объектном хранилище, а клиенты запрашивают только нужные объекты через сервис ObjectService и команды graft clone/graft sparse. История, blame и поиск выполняются на сервере и кэшируются, что устраняет узкие места при частых коротких изменениях.\n\nОсновные возможности: • Landing без очереди – UserLand ребейзит изменение и атомарно обновляет ссылку compare‑and‑swap, одновременно обрабатывая несколько запросов; • Автоматическое разрешение конфликтов через любой LLM‑провайдер или детерминированный инструмент, при этом результат проходит проверку verify.command перед окончательным принятием; • Changeset‑лог фиксирует каждое обновление ссылки с указанием актёра, а graft‑verify позволяет тестировать новый tip, автоматически находить и откатывать сломавший коммит. Система поддерживает пер‑агентные токены, политики веток и гибкие правила одобрения, делая агентов полноценными пользователями.\n\nСценарий применения: CI‑задача генерирует небольшие патчи, отправляет их через gitai‑CLI; сервер быстро проверяет и, при отсутствии конфликтов, сразу «приземляет» их, а при конфликте предлагает решение LLM, которое проходит верификацию и только после этого попадает в репозиторий. Требования включают работающий PostgreSQL или SQLite, объектное хранилище (файловая система, S3, GCS, Azure) и gRPC‑доступ к серверу; масштабирование достигается добавлением кэш‑нод, а отсутствие поддержки других облачных хранилищ ограничивает варианты развертывания.",
         "joke": "Когда агент пытается слить ветку, сервер просто говорит: «Сравни‑и‑замени, а не жди в очереди».",
         "evidence_quote": "Anthropic built **Scion**, a faster version control system for coding agents,\nand described it in\n[Redesigning source control](https://www.anthropic.com/engineering/redesigning-source-control):\na server-centric system built for hundreds of agents that read, write and land\ncode at the same time. Scion is internal to Anthropic and is not available to\nthe public."
+      },
+      "figma/mcp-server-guide": {
+        "policy_version": 7,
+        "source_description": "A guide on how to use the Figma MCP server",
+        "source_readme": "# Figma MCP Server Guide\n\nThe Figma MCP server brings Figma directly into your workflow by providing important design information and context to AI agents generating code from Figma design files.\n\n> [!NOTE]\n> Rate limits apply to Figma MCP server tools that read data from Figma. Some tools, such as those that write to Figma files, are exempt from the rate limits.\n> <br><br>\n> Users on the Starter plan or with View or Collab seats on paid plans will be limited to up to 6 tool calls per month.\n> <br><br>\n> Users with a [Dev or Full seat](https://help.figma.com/hc/en-us/articles/27468498501527-Updates-to-Figma-s-pricing-seats-and-billing-experience#h_01JCPBM8X2MBEXTABDM92HWZG4) on the [Professional, Organization, or Enterprise plans](https://help.figma.com/hc/en-us/articles/360040328273-Figma-plans-and-features) have per minute rate limits, which follow the same limits as the Tier 1 [Figma REST API](https://developers.figma.com/docs/rest-api/rate-limits/). As with Figma’s REST API, Figma reserves the right to change rate limits.\n\nFor the complete set of Figma MCP server docs, see our [developer documentation](https://developers.figma.com/docs/figma-mcp-server/). By using the Figma MCP server and the related resources (including these skills), you agree to the [Figma Developer Terms](https://www.figma.com/legal/developer-terms/). These skills are currently available as a Beta feature.\n\n## Features\n\n- **Write to the canvas** (remote server only): Create and modify native Figma content directly from your MCP client. With the right skills, agents can build and update frames, components, variables, and auto layout in your Figma files using your design system as the source of truth.\n\n    **Note:** We're quickly improving how Figma supports AI agents. The write to canvas feature will eventually be a usage-based paid feature, but is currently available for free during the beta period.\n\n- **Generate placeholder images**: When suitable source, captured, or library images are unavailable, agents can use Figma’s `generate_image` and then tell the user that Figma AI credits were used. If Figma AI is unavailable or its credit limit is reached, agents ask before using another provider and use `upload_assets` for images from that provider.\n\n- **Generate code from selected frames**\n\n  Select a Figma frame and turn it into code. Great for product teams building new flows or iterating on app features.\n\n- **Extract design context**\n\n  Pull in variables, components, and layout data directly into your IDE. This is especially useful for design systems and component-based workflows.\n\n- **Code smarter with Code Connect**\n\n  Boost output quality by reusing your actual components. Code Connect keeps your generated code consistent with your codebase.\n\n  [Learn more about Code Connect →](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)\n\n- **Generate Figma designs from web pages** *(rolling out)*\n\n  Capture, import, or convert a web page into a Figma design directly from your AI coding agent.\n\n## Installation & Setup\n\n### Connect to the Figma MCP server\n\nDifferent MCP clients require slightly different setups. Follow the instructions below for your specific client to connect to the Figma MCP server.\n\n#### VS Code\n\n1. Use the shortcut `⌘ Shift P` to search for `MCP:Add Server`.\n2. Select `HTTP`.\n3. Paste the server url `https://mcp.figma.com/mcp` in the search bar. Then hit `Enter`.\n4. When you're prompted for a server ID, enter `figma`.\n5. Select whether you want to add this server globally or only for the current workspace. Once confirmed, you'll see a configuration like this in your `mcp.json` file:\n\n```json\n{\n  \"servers\": {\n    \"figma\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.figma.com/mcp\"\n    }\n  }\n}\n```\n\n6. Open the chat toolbar using `⌥⌘B` or `⌃⌘I` and switch to **Agent** mode.\n7. With the chat open, type in `#get_design_context` to confirm that the Figma MCP server tools are available. If no tools are listed, restart VS Code.\n\n> [!NOTE]\n> You must have [GitHub Copilot](https://github.com/features/copilot) enabled on your account to use MCP in VS Code.\n>\n> For more information, see [VS Code's official documentation](https://code.visualstudio.com/docs/copilot/chat/mcp-servers).\n\n#### Cursor\n\nThe recommended way to set up the Figma MCP server in Cursor is by installing the Figma Plugin, which includes MCP server settings as well as Agent Skills for common workflows.\n\nInstall the plugin by typing the following command in Cursor's agent chat:\n\n```\n/add-plugin figma\n```\n\nThe plugin includes:\n\n- MCP server configuration for the Figma MCP server\n- Skills for implementing designs, connecting components via Code Connect, and creating design system rules\n- Rules for proper asset handling from the Figma MCP server\n\n<details>\n<summary>Manual setup</summary>\n\n1. Open **Cursor → Settings → Cursor Settings**.\n2. Go to the **MCP** tab.\n3. Click **+ Add new global MCP server**.\n4. Enter the following configuration and ",
+        "description": "Figma MCP server — это сервис, который делает дизайн‑файлы Figma доступными для AI‑агентов, позволяя им получать контекст проекта и генерировать код непосредственно из выбранных фреймов. При подключении к серверу через MCP‑клиент (VS Code, Cursor и др.) агент может извлекать переменные, компоненты и данные автолэйаута, а также создавать и изменять объекты на холсте: фреймы, компоненты, переменные и автолэйаут, используя ваш дизайн‑системный источник правды. Кроме того, сервер поддерживает генерацию заглушечных изображений через Figma AI и, при необходимости, переключение на сторонние провайдеры, а также экспериментальную функцию преобразования веб‑страницы в дизайн Figma.\n\nДля пользователя это значит, что после настройки (в VS Code — добавление сервера в mcp.json, в Cursor — установка плагина) можно в чате агента вызвать команды вроде #get_design_context, #generate_code или #write_to_canvas, получив готовый код, синхронизированный с реальными компонентами через Code Connect. Ограничения: на тарифах Starter и на бесплатных местах доступно лишь до 6 вызовов инструмента в месяц, а более продвинутые планы подпадают под минутные лимиты, аналогичные REST‑API Figma; запись на холст пока бесплатна в бета‑версии, но планируется как платная функция. Требуется активный аккаунт GitHub Copilot для VS Code и соблюдение условий Figma Developer Terms.",
+        "joke": "AI‑агент, который рисует в Figma, наконец-то получит шанс стать настоящим дизайнером… без кофе.",
+        "evidence_quote": "The Figma MCP server brings Figma directly into your workflow by providing important design information and context to AI agents generating code from Figma design files."
       },
       "finiteloop/truss": {
         "policy_version": 7,
@@ -1409,6 +1420,14 @@
         "joke": "Сканировать код так же просто, как запустить `cs scan .` – только без кофе‑брейка.",
         "evidence_quote": "Codex Security helps you find, investigate, and fix vulnerabilities in your code.\nUse its security workflows in Codex, or automate them with the\n`@openai/codex-security` CLI and TypeScript SDK."
       },
+      "openai/mcpfs": {
+        "policy_version": 7,
+        "source_description": "MCP Filesystem Tools",
+        "source_readme": "# mcpfs\n\nExpose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input.\n\n**mcpfs is a developer demo and is not production ready. Only use it with MCP servers you trust.** Mounting a server processes its catalog immediately, before you open a file or run a tool. A slow or faulty server can delay startup for every server on the same mount.\n\n## Build\n\nFrom the repository root on Linux, build all three binaries with Rust and Cargo. The TLS backend needs a C compiler, `pkg-config`, and OpenSSL development headers.\n\n```sh\ncargo build --workspace --locked --release\n```\n\nThe binaries are `target/release/mcpfs-fusefs` (local mounts), `target/release/mcpfs-virtiofs` (VM backend), and `target/release/mcpfs` (guest helper).\n\n## Examples\n\nTo try mcpfs on a FUSE-capable host, run the single-server demo. It mounts the bundled Python fixture, reads a resource and a skill, invokes a tool, and unmounts on exit.\n\n```sh\n./examples/fuse-single/run.sh\n```\n\n| Adapter | One MCP server | Multiple MCP servers |\n| --- | --- | --- |\n| FUSE | [fuse-single](examples/fuse-single/README.md) | [fuse-multi](examples/fuse-multi/README.md) |\n| QEMU virtio-fs | [qemu-single](examples/qemu-single/README.md) | [qemu-multi](examples/qemu-multi/README.md) |\n\n## Mount with FUSE\n\nRun these commands from the repository root on Linux. For an unprivileged mount, the user needs access to `/dev/fuse` and the FUSE 3 `fusermount3` helper. The mounted tool scripts use Bash.\n\n```bash\nmkdir -p /tmp/openai-docs\ntarget/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs\n```\n\nThe mount runs in the foreground. In another terminal, read the tool's manual, run a search, and unmount it.\n\n```bash\nls /tmp/openai-docs/tools\n/tmp/openai-docs/tools/list_api_endpoints --help\n/tmp/openai-docs/tools/list_api_endpoints\n/tmp/openai-docs/tools/search_openai_docs --pretty --query 'Responses API streaming' --limit=1\nfusermount3 -u -- /tmp/openai-docs\n```\n\nThis example uses the public documentation server. [OpenAI Docs MCP](https://developers.openai.com/learn/docs-mcp)\n\n| Server | Arguments after `mount` |\n| --- | --- |\n| Streamable HTTP, including request-scoped SSE | `https://host.example/mcp /tmp/mcp` |\n| Local stdio, including authenticated bridges | `stdio:// /tmp/mcp -- program arg1 arg2` |\n| Concrete resource from a template or an unlisted URI | `https://host.example/mcp /tmp/mcp --resource 'records://team/42'` |\n\nFor the single-server syntax above, set `MCPFS_BEARER_TOKEN` in the mounting process's environment for an HTTP bearer token. Have the server's auth client acquire or refresh the token and remount after replacing it. Stdio launches the supplied argv directly.\n\n### Recommendation\n\nUse an `https://` endpoint whenever you supply a bearer token, whether through `MCPFS_BEARER_TOKEN` or a named server's `--bearer-token-env` option. With `http://`, mcpfs sends the token in the clear.\n\n### Mount multiple servers\n\n```bash\nmkdir -p /tmp/mcp\ntarget/release/mcpfs-fusefs mount /tmp/mcp \\\n  --server docs https://developers.openai.com/mcp \\\n  --server local stdio:// --command /path/to/mcp-server\n```\n\nRepeat `--server NAME URI` to add a server. Put its `--resource URI` and `--bearer-token-env VAR` options before `--command`. For stdio, `--command` takes the program and its arguments up to the next `--server`. In a named mount, HTTP bearer tokens come from each server's explicit `--bearer-token-env` option.\n\nThe example exposes `docs/tools/` and the namespaces provided by `local/`. The mount also provides merged `tools/`, `resources/`, and `skills/` directories wherever there are entries. Unique names keep their paths. If two servers both have a tool named `search`, the merged directory exposes `tools/docs:search` and `tools/local:search`. Resources collide at the same relative path. Skill directory collisions receive the prefix on the directory, so each skill keeps its own `SKILL.md` and supporting files. A server named `search`, `tools`, `resources`, or `skills` gets a `~server-` prefix on its top-level directory.\n\n## Serve a virtio-fs share\n\nInstall the `mcpfs` binary and Bash inside the Linux guest for executable tool and search scripts. On the host, run the virtio-fs backend with that guest binary's path and a socket in a private runtime directory.\n\n```bash\nsocket=\"$XDG_RUNTIME_DIR/mcpfs.sock\"\ntarget/release/mcpfs-virtiofs \\\n  --guest-helper /usr/local/bin/mcpfs --uid 1000 --gid 1000 \\\n  https://developers.openai.com/mcp \"$socket\"\n```\n\nPass the socket to a VMM's vhost-user virtio-fs device. For QEMU, these options add the device with the tag `mcpfs` to a VM configured with 2 GiB of RAM. Adjust the guest UID, GID, and memory size to fit your VM.\n\n```text\n-object memory-backend-memfd,id=mem,size=2G,share=on\n-machine memory-backend=mem\n-charde",
+        "description": "mcpfs превращает один или несколько MCP‑серверов в обычную файловую систему только для чтения. С помощью Linux FUSE его можно смонтировать локально, а через vhost‑user virtio‑fs – предоставить доступ гостевой ОС в виртуальной машине. После монтирования файлы ресурсов, навыков и инструментов открываются привычными Unix‑утилитами, а каждый инструмент можно запустить как отдельную команду с параметрами или JSON‑вводом. Инструменты работают в режиме демо и не предназначены для продакшн: при монтировании каталог сервера обрабатывается сразу, поэтому медленный или ошибочный сервер задерживает старт всех подключённых серверов.\n\nДля локального использования достаточно собрать три бинарных файла (mcpfs‑fusefs, mcpfs‑virtiofs, mcpfs) и выполнить команду mount, указав URL MCP‑сервера и точку монтирования. Пример с публичным сервером OpenAI Docs демонстрирует просмотр списка инструментов, запуск их справки и поиск по документации через простые shell‑команды. При работе с несколькими серверами можно задать им имена, объединяя их каталоги: инструменты, ресурсы и навыки появляются в общих директориях, а при конфликте имён добавляются префиксы, позволяя различать источники.\n\nДля виртуальных машин требуется запустить бекенд virtio‑fs на хосте, указав путь к вспомогательному бинарнику внутри гостя и сокет vhost‑user. После подключения к VMM (например, QEMU) гостевая система получает тот же read‑only доступ к MCP‑данным, что и локальный пользователь. Ограничения: только чтение, необходимость доверять серверу, отсутствие полной готовности к продакшн и требование наличия OpenSSL‑заголовков и C‑компилятора для сборки.",
+        "joke": "",
+        "evidence_quote": "Expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input."
+      },
       "openmoss/moss-image": {
         "policy_version": 7,
         "source_description": "Official repository for MOSS-Image, a 5B-parameter base DiT model with high-quality text rendering, layout generation, and efficient fine-tuning.",
@@ -1608,6 +1627,14 @@
         "description": "Cinecode – это локальный AI‑агент, который превращает текстовое описание в готовый видеоролик в формате MP4. Пользователь формулирует идею одной фразой, после чего агент генерирует сценарий, создает каждый кадр программным способом (используя three.js и ffmpeg), подбирает или синтезирует звук (через Gemini API, ElevenLabs или бесплатные турецкие голоса) и собирает всё в финальный файл. Инструмент поддерживает несколько режимов: короткие художественные фильмы, длительные документальные ролики, рекламные клипы, вертикальные объяснительные видео для соцсетей и музыкальные клипы, где ритм песни синхронно отображается визуально. При работе пользователь выбирает стиль визуализации (3D‑рендер, 2D‑анимация, живопись, клей, пиксель‑арт) и может предварительно одобрить первые сцены, а система избегает повторения уже созданных фильмов, сравнивая новые предложения с историей пользователя. Cinecode работает полностью на компьютере без обязательных платных сервисов; требуется лишь доступ к бесплатным API‑ключам для синтеза речи, если нужен внешний звук. Пример применения – маркетолог задаёт «презентация нового смартфона в стиле киберпанк», выбирает вертикальный формат 9:16, одобряет два первых кадра, а система генерирует полностью анимированный рекламный ролик с озвучкой и музыкальным сопровождением за несколько минут.",
         "joke": "Сгенерировал фильм за 3 минуты – теперь у меня больше времени на попкорн.",
         "evidence_quote": "Kendi bilgisayarında, **Claude Code** (masaüstü uygulaması, VS Code eklentisi, terminal) ya da **Cursor** içinde çalışır. Ücretli bir servis gerekmez; dış ses, yalnızca istersen, kendi Gemini anahtarını (ücretsiz kotası var), ElevenLabs'i ya da ücretsiz bir Türkçe sesi kullanır."
+      },
+      "seearms/keystone": {
+        "policy_version": 7,
+        "source_description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
+        "source_readme": "# Keystone\n\n**A free, virtual AI Key and AI Port for UniFi Protect.**\n\n**[Website](https://keystone.armstr.ng)** · [Dashboard demo](https://keystone.armstr.ng/demo/) · [Install](#quick-start) · [Turn on features](#after-adopting-in-protect) · [Hardware](#hardware--sizing) · [FAQ](https://keystone.armstr.ng/#faq)\n\n[![Latest Keystone release](https://img.shields.io/github/v/release/seeARMS/keystone)](https://github.com/seeARMS/keystone/releases/latest)\n[![CI status on main](https://github.com/seeARMS/keystone/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/seeARMS/keystone/actions/workflows/ci.yml?query=branch%3Amain)\n[![Apache 2.0 license](https://img.shields.io/badge/License-Apache_2.0-blue)](LICENSE)\n[![Sponsor Keystone](https://img.shields.io/badge/Sponsor-Keystone-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/seeARMS)\n\nUniFi Protect's best AI features — plain-English search, detailed event descriptions, face and license plate recognition, and smart detections on third-party cameras — normally require Ubiquiti's AI Key ($799) and AI Port ($199 for up to three HD cameras). **Keystone** is free software that takes their place: run it on a computer you already own, and open models do the same jobs on your own network.\n\nProtect adopts Keystone in **UniFi Protect → UniFi Devices** as a virtual AI Key (and optionally a virtual AI Port), just like real Ubiquiti hardware. No database hacks, no patched Protect files, and no cloud subscriptions.\n\n**Works with both UniFi and third-party cameras.** UniFi cameras with smart detections (G4 and newer) get plain-English search and event descriptions, and G4/G5 cameras also get face and license plate recognition. Third-party ONVIF cameras (Reolink, Amcrest, or Nest through Scrypted) and older UniFi cameras without smart detections pair with the optional virtual AI Port to get all of that plus Protect's smart detections.\n\n> Unofficial community project; not affiliated with or endorsed by Ubiquiti Inc. No vendor firmware, proprietary binaries, or vendor model weights are included. Tested on **UniFi Protect 7.3.74, 7.4.112, and 7.4.114**.\n\n![UniFi Protect showing Keystone adopted as a virtual AI Key and AI Port](docs/images/protect-devices.png)\n\n## What you get\n\nThese defaults describe the sample `config.yaml`. The guided installers prompt for feature choices, and the [Home Assistant OS app](#home-assistant-os) has its own defaults.\n\n- **Plain-English & photo search (Find Anything)** — *on by default*\n  Type *\"red Tesla today\"* or *\"person with a backpack last hour\"* — or upload a reference photo — right in Protect's native search bar. Works locally on CPU with no extra setup.\n\n- **Event descriptions** — *needs a vision model (Ollama or API)*\n  Turn vague *\"Vehicle detected\"* alerts into sentences like *\"White sedan driving past on the driveway\"* or *\"UPS driver carrying a cardboard box to the front porch.\"* Checks multiple moments in each clip so passing cars aren't called parked, shares recent context across cameras, and supports one-click summaries on any event.\n\n- **Smart detections on third-party cameras (virtual AI Port)** — *off by default*\n  Pair up to **10 HD** ONVIF cameras (Reolink, Amcrest, or Nest via Scrypted) to get native person, vehicle, animal, package, and audio detections, plus custom zones, line crossing, and loitering — all inside Protect.\n\n- **Face recognition & Enhance Face** — *off by default*\n  Recognize people on G4, G5, and paired third-party cameras directly in Protect's **Faces**, optionally use household names in captions (*\"Alex walks up to the front door\"*), and sharpen blurry face crops with **Enhance Face**. Unknown people stay unnamed.\n\n- **License plate recognition** — *off by default*\n  Read plates locally on G4, G5, and paired third-party cameras and file them under Protect's **Known Vehicles**. Optionally map plates in `config.yaml` so captions say *\"Alice's sedan pulls into the driveway.\"*\n\n- **Speech transcripts & smart audio** — *off by default*\n  Transcribe what was said on audio-capable cameras into Protect's event timeline (speech-to-text, *not* spoken narration of descriptions). Paired third-party cameras also support all 9 Protect Smart Audio alarms (speech, barking, baby crying, smoke/CO alarms, sirens, burglar/car alarms, car horns, and glass break).\n\n- **Native Protect filters, alarms & Home Assistant**\n  Descriptions automatically map to Protect's built-in tags (`tesla`, `ups`, `dog`, `backpack`, `red`, …) so Protect filters and automations work out of the box. Optional webhooks and MQTT send descriptions to Home Assistant or ntfy.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/images/dashboard.png\">\n  <img alt=\"Keystone's local status dashboard: overall health, service cards, paired cameras and the activity feed\" src=\"docs/images/dashboard-light.png\">\n</picture>\n\n## Quick start\n\nPick the install method that matches your setup. Every method se",
+        "description": "Keystone – это бесплатное программное обеспечение, которое заменяет фирменные AI‑Key ($799) и AI‑Port ($199) от Ubiquiti, позволяя использовать функции искусственного интеллекта в UniFi Protect без покупки оборудования. Проект работает как виртуальный AI‑Key и, при необходимости, как виртуальный AI‑Port, интегрируясь в интерфейс Protect без изменения базовых файлов или подписок на облако. Пользователь просто устанавливает Keystone на собственный компьютер, выбирает нужные модели (например, Ollama или внешние API) и получает локальную обработку видеопотоков.\n\nВключённые возможности охватывают поиск по описанию и фото, генерацию подробных текстовых описаний событий, распознавание лиц и номерных знаков, а также умные детекции (люди, транспорт, животные, пакеты, аудио) для камер UniFi G4/G5 и сторонних ONVIF‑устройств (Reolink, Amcrest, Nest через Scrypted). По умолчанию активен только поиск по описанию; остальные функции можно включить через конфигурацию, а результаты автоматически попадают в теги Protect, что упрощает создание фильтров и автоматизаций, а также позволяет отправлять данные в Home Assistant, MQTT или ntfy.\n\nДля работы требуется компьютер с поддержкой выбранных моделей, а также доступ к камерам через локальную сеть. Keystone поддерживает до 10 HD‑камер в режиме виртуального AI‑Port и не использует проприетарные бинарные файлы Ubiquiti. Ограничения включают отсутствие официальной поддержки от производителя, необходимость самостоятельного выбора и настройки моделей ИИ, а также совместимость только с проверенными версиями UniFi Protect (7.3.74, 7.4.112, 7.4.114).",
+        "joke": "",
+        "evidence_quote": "**A free, virtual AI Key and AI Port for UniFi Protect.**"
       },
       "seedds/nxnative": {
         "policy_version": 7,
@@ -1940,6 +1967,7 @@
     },
     "daily_retry_at": {
       "0marcontreras/gta6recomp": "2026-11-21T20:27:29.807016775Z",
+      "9bie/php2shell-bypass-aslr-exp": "2026-12-06T22:17:20.468482271Z",
       "ajncsystem/shadowofthecolossus-pc": "2026-11-25T23:53:04.868392775Z",
       "alchaincyf/huashu-motion": "2026-11-27T23:38:19.510615273Z",
       "alex314618-create/jevrev": "2026-11-13T20:02:20.546398057Z",
@@ -1947,11 +1975,13 @@
       "anthropics/claude-plugins-official": "2026-11-21T20:29:53.521660875Z",
       "anthropics/formal-math": "2026-12-05T22:26:00.379526672Z",
       "appwrite/appwrite": "2026-11-19T20:37:32.811716638Z",
+      "arnasdon/wacrm": "2026-12-06T22:11:36.303216250Z",
       "ashhart/tensorfold": "2026-11-13T19:59:48.883787201Z",
       "asokurasu/text-humanizer": "2026-11-09T11:17:54.878005713Z",
       "baidu/unlimited-svg": "2026-12-03T12:55:54.429225488Z",
       "belobug/victory-belobug-amd": "2026-11-26T23:29:04.697259678Z",
       "bitcoin/bitcoin": "2026-12-05T22:25:01.617143615Z",
+      "bittersecurity/decepticon": "2026-12-06T22:12:57.893016374Z",
       "blader/humanizer": "2026-11-09T17:58:40.009103841Z",
       "bothaggsigym1988/frameglide": "2026-11-21T20:26:37.640274392Z",
       "boykopovar/anyps5": "2026-11-20T20:47:54.593281360Z",
@@ -1967,6 +1997,8 @@
       "dgreenheck/tidewater": "2026-11-09T11:17:51.623830033Z",
       "echostretch/kstuff-ng": "2026-12-03T12:59:16.947150021Z",
       "egoist/mygo-music": "2026-11-09T18:00:31.425299177Z",
+      "fastapi/fastapi": "2026-12-06T22:15:59.558622659Z",
+      "gamingwithhomie/larp": "2026-12-06T22:14:57.779750332Z",
       "ggml-org/llama.cpp": "2026-11-13T19:58:35.437090720Z",
       "graphify-labs/graphify": "2026-11-30T22:08:49.621860851Z",
       "haleclipse/cometixcode": "2026-11-11T21:19:00.056816704Z",
@@ -1981,6 +2013,7 @@
       "jhaizhou-ops/s2arm": "2026-11-10T19:54:55.651603211Z",
       "joshpuckett/allo": "2026-11-18T16:07:06.763012023Z",
       "jquery/jquery": "2026-11-19T20:36:31.448159587Z",
+      "jundot/omlx": "2026-12-06T22:11:50.401759206Z",
       "kryvora-network/kryvora-node": "2026-11-09T10:32:41.310378426Z",
       "lemxy/winrust": "2026-11-21T20:27:43.926264373Z",
       "leonxlnx/earshot": "2026-11-23T19:49:43.161185942Z",
@@ -1991,6 +2024,7 @@
       "ly05010419/macnativegames": "2026-11-26T23:35:01.984562973Z",
       "marvisak/victory": "2026-11-25T23:47:26.785871697Z",
       "marycache/imozuru": "2026-11-26T23:33:21.597361835Z",
+      "meloong-git/pcl": "2026-12-06T22:15:19.748157450Z",
       "morluto/rea": "2026-11-20T20:47:26.896588247Z",
       "msitarzewski/agency-agents": "2026-11-30T22:09:09.296441125Z",
       "mvanhorn/last30days-skill": "2026-11-17T19:40:54.429510665Z",
@@ -2020,6 +2054,7 @@
       "sveltejs/svelte": "2026-11-17T19:41:15.903845038Z",
       "sybil-solutions/inference-optimisation-skill": "2026-11-18T16:08:33.979943993Z",
       "tailscale/tailcat": "2026-11-14T19:45:30.200898326Z",
+      "tek-sys-hub/rubix-lang": "2026-12-06T22:16:33.950952626Z",
       "tencent/loopforge": "2026-11-15T18:08:36.228165601Z",
       "thealgorithms/java": "2026-11-12T17:12:28.707679944Z",
       "toeverything/affine": "2026-11-20T20:43:29.766294537Z",
@@ -2028,6 +2063,7 @@
       "twentyhq/twenty": "2026-12-03T13:00:34.298010645Z",
       "universidade-livre/ciencia-da-computacao": "2026-12-05T22:24:45.221038422Z",
       "unreallabsai/unreal-agent": "2026-11-09T10:32:33.474270488Z",
+      "unslothai/unsloth": "2026-12-06T22:11:22.344442264Z",
       "wangmingxuan666/tiersense": "2026-11-17T19:44:49.204812568Z",
       "we-promise/sure": "2026-11-11T21:13:57.235114239Z",
       "withmarbleapp/os-taxonomy": "2026-11-19T20:42:16.838120213Z",
@@ -371778,7 +371814,8 @@
     "daily-20261201T053443Z": 232,
     "daily-20261202T125546Z": 242,
     "daily-20261203T170340Z": 249,
-    "daily-20261204T222203Z": 259
+    "daily-20261204T222203Z": 259,
+    "daily-20261205T221112Z": 267
   },
   "sent_slots": {
     "2026-09-30-pm": 61,
@@ -371809,7 +371846,8 @@
     "daily:2026-11-30": 232,
     "daily:2026-12-01": 242,
     "daily:2026-12-03": 249,
-    "daily:2026-12-04": 259
+    "daily:2026-12-04": 259,
+    "daily:2026-12-05": 267
   },
   "pending_digests": {},
   "llm_daily_requests": {
@@ -371846,7 +371884,8 @@
     "2026-12-01": 19,
     "2026-12-02": 14,
     "2026-12-03": 15,
-    "2026-12-04": 14
+    "2026-12-04": 14,
+    "2026-12-05": 22
   },
   "delivery_progress": {
     "20260930T143510Z": {
