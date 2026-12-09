@@ -1,0 +1,3863 @@
+{
+  "catalogue": [],
+  "coverage": {
+    "archive": {
+      "available": true,
+      "captures_without_manifest": [],
+      "directories_without_manifest": [],
+      "filtered_captures": [],
+      "invalid_manifests": [],
+      "manifest_capture_count": 14,
+      "manifests_without_snapshots": [],
+      "metadata_failure_records": 0,
+      "source_failure_records": 0
+    },
+    "cadence": {
+      "empty_window": false,
+      "interval_count": 13,
+      "intervals_over_two_hours": [
+        {
+          "from": "2026-12-02T05:54:02Z",
+          "seconds": 93081,
+          "to": "2026-12-03T07:45:23Z"
+        },
+        {
+          "from": "2026-12-03T07:45:23Z",
+          "seconds": 83210,
+          "to": "2026-12-04T06:52:13Z"
+        },
+        {
+          "from": "2026-12-04T06:52:13Z",
+          "seconds": 36839,
+          "to": "2026-12-04T17:06:12Z"
+        },
+        {
+          "from": "2026-12-04T17:06:12Z",
+          "seconds": 28651,
+          "to": "2026-12-05T01:03:43Z"
+        },
+        {
+          "from": "2026-12-05T01:03:43Z",
+          "seconds": 35326,
+          "to": "2026-12-05T10:52:29Z"
+        },
+        {
+          "from": "2026-12-05T10:52:29Z",
+          "seconds": 35259,
+          "to": "2026-12-05T20:40:08Z"
+        },
+        {
+          "from": "2026-12-05T20:40:08Z",
+          "seconds": 23938,
+          "to": "2026-12-06T03:19:06Z"
+        },
+        {
+          "from": "2026-12-06T03:19:06Z",
+          "seconds": 37222,
+          "to": "2026-12-06T13:39:28Z"
+        },
+        {
+          "from": "2026-12-06T13:39:28Z",
+          "seconds": 29827,
+          "to": "2026-12-06T21:56:35Z"
+        },
+        {
+          "from": "2026-12-06T21:56:35Z",
+          "seconds": 20316,
+          "to": "2026-12-07T03:35:11Z"
+        },
+        {
+          "from": "2026-12-07T03:35:11Z",
+          "seconds": 43448,
+          "to": "2026-12-07T15:39:19Z"
+        },
+        {
+          "from": "2026-12-07T15:39:19Z",
+          "seconds": 48531,
+          "to": "2026-12-08T05:08:10Z"
+        },
+        {
+          "from": "2026-12-08T05:08:10Z",
+          "seconds": 48913,
+          "to": "2026-12-08T18:43:23Z"
+        }
+      ],
+      "leading_gap_seconds": 16928,
+      "max_interval_seconds": 93081,
+      "median_interval_seconds": 36839.0,
+      "min_interval_seconds": 20316,
+      "nominal_cron": "17 */2 * * *",
+      "nominal_slot_boundary": "start_exclusive_end_inclusive",
+      "nominal_slots_in_window": 84,
+      "scheduled_capture_count": null,
+      "target_interval_seconds": 7200,
+      "trailing_gap_seconds": 23310,
+      "trigger_note": "Historical snapshots do not identify manual versus scheduled runs; capture counts are not schedule completion counts."
+    },
+    "format_version": 1,
+    "observed": {
+      "capture_count": 14,
+      "duplicate_snapshot_rows": 0,
+      "first_capture_at": "2026-12-02T05:54:02Z",
+      "ignored_future_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "last_capture_at": "2026-12-08T18:43:23Z",
+      "snapshot_rows": 790,
+      "unique_repositories": 168
+    },
+    "scope": {
+      "global_coverage_known": false,
+      "missing_intervals_reconstructed": false,
+      "note": "No observations are invented, interpolated or restored from aggregated weekly candidates. Leading and trailing gaps describe the observed window, not proven failed triggers.",
+      "search_first_page_limit": 30,
+      "trending": "first returned weekly and daily pages"
+    },
+    "window": {
+      "end": "2026-12-09T01:11:53Z",
+      "kind": "rolling_seven_days",
+      "start": "2026-12-02T01:11:53Z"
+    }
+  },
+  "dedup_excluded": [
+    {
+      "full_name": "NVIDIA/flare-local-inference",
+      "reason": "daily explanation retry deferred; retained in pending queue",
+      "retry_at": "2026-12-09T04:07:30.639404749Z"
+    },
+    {
+      "full_name": "Renhuai123/ziwei-doushu",
+      "reason": "daily explanation retry deferred; retained in pending queue",
+      "retry_at": "2026-12-09T04:08:36.545683945Z"
+    },
+    {
+      "full_name": "sai2fast/zword",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "EL4CTEO/rust-blender-mcp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "shengshu-ai/Vidu-S3",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "BilibiliSponsorBlock/plugin",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "liebridunin1973/meshmuse",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "QwinkleTee/fastsh",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "aporiafox/AI-Xue",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "l0K1ngg/how-to-train-your-gpt-zh",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sidharthrajaram/walle",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "PIE-xu/WCDuoGlass",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "wesbos/3d-model-anything",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "EthanArbuckle/fairplay-decrypt",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Jakeschincariol/day-trader-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "xevrion/hatchzip",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Zagitta/gpu-unlock",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Snapintosh/Snapintosh",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "aicodeking/pandacode",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "dominikmartn/harp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Nutlope/hallmark",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "makecindy/cindy",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "pollen-robotics/microduck",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jbiaojerry/ebook-treasure-chest",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "google-gemini/gemini-cli",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "aws/agent-toolkit-for-aws",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "assetnote/php2shell-scanner",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JustAResearcher/gpu-unlock-ada",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "VictorTaelin/uniichat",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "pingdotgg/t3code",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TauricResearch/TradingAgents",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JetBrains/thinkrail",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "multica-ai/andrej-karpathy-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AgriciDaniel/claude-seo",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "coollabsio/coolify",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nthnclrk/CleanFrame",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rddmwmddr/android-ad-cleaner",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "morganlinton/BeautifulRust",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "designfuchen/word-atlas",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "lyramakesmusic/neuron-explorer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "udhaykumarbala/cleanyourtv-app",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mizorewww/gdirect",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nightly-labs/openbot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "gitroomhq/postiz-app",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Panniantong/Agent-Reach",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "alchaincyf/huashu-design",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "NVIDIA/SkillSpector",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "t3dotgg/tstack",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "enesozturk/dimensional-drawing",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "DenisSergeevitch/ex-ussr-kinship-research",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "KillaBoi/StealMyBitcoin-PoC",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "impacifist/Windows-GPU-UNLOCK",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "unclebob/ub-mode",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "andyhuo520/digital-human-koubo",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "torrentplayer/torrentplayer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "HKUDS/DeepTutor",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "togg53192-cmd/jailbreaks",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "LNPANDY/NX2Apple",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "surendrapandar/minilytics",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "elayadesign/ai-design-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "anhao/ai-pose-gallery-zh",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "interplains/Zero-Breach-Toolkit",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "DLSS-5-Swaper-New/.github",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ZiChuanLan/agent-purge",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kargulstudio/calender-app-design",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zita-ch/supermimic_vibed",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "CopilotKit/OpenDuet",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "hmjz100/LinkSwift",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ruvnet/RuView",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "macro-inc/macro",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "xiaolai/the-craft-of-selfteaching",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "expo/skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jakubkrehel/skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Motionsites-AI/claude-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Leonxlnx/taste-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "oosexgang/hakios-xnu-kernel",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "anonnerdfrenzy/survival-llm",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "daveebbelaar/bama",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "DrWhax/unfairplay",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "yaojingang/GEOInflow",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "man15h/tellyscope",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Marker284/yandex-station-extended",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "blakeandersonw/ai-app-playbook",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rossark0/rossark-motion-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mirkobrombin/raven",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "songjianyang/xss-audit",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "smithjohn78390/tongjiang-lab",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "milind-soni/OpenMausBot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "thedotmack/claude-mem",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Donchitos/Claude-Code-Game-Studios",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "CopilotKit/OpenBot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "qybaihe/bla",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "aschmelyun/print-my-profile-pic",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "hugohe3/ppt-master",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "deepopen-com/deepopen-3d-webs",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "misshexa66/OunceCake",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "valentderah/totk-pc-recomp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ccch1mneyyy/dsh-Go",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "OpenBMB/MiniCPM-OCR",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "paipiange/nvzhuang",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "anthropics/skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "lightpanda-io/browser",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "heydamir/unslop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "wangzan101/Mika",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "lexifina/global-law",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "BryceYuuu/RUN",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kevinraymond/florilegium",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "HRuiCcc/RuiC-PoseAtlas",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Orkas-AI/Orkas",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "vorssaint/vorssaint-utils",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "bregman-arie/devops-exercises",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "THU-MAIC/OpenMAIC",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AstrBotDevs/AstrBot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Djihads80/Eglantine",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "deepseek-ai/dsh-superagent-prototype",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "patch-gg/pixelfx",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "haydenschmitty/floorplan",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "D3voz/openjutsu",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Arjun-Ingole/hop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "anomalyco/hex",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "patchy631/ai-engineering-hub",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "FlashML-org/FreeToken",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "hyprwm/Hyprland",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "beenuar/AiSOC",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kornia/kornia",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "cjpais/Handy",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "public-apis/public-apis",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ghostty-org/ghostty",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "physicsdolphin/nv-uefi-unlocker",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "elvarofficial/teardown",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "storytold/craft-anything",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "NiazMorshed2007/reanimate",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jacke-pp/open-yoki",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "BookracyFOS/bookracy",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "benderandrew069/deepseek-api-pricing-2026",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "modelflare-ai/AnyModelBot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "vercel-labs/agent-desktop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "D4Vinci/Scrapling",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JustVugg/colibri",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "p-e-w/heretic",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "max-sixty/worktrunk",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "karpathy/nanochat",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Verlintas/NOIR",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "caru-ini/stack-diagram",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mromidev/claude-animated-shorts",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "hyz317/HairDeck",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jackwener/DSH-Android",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "joeblau/subvox",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sleepy-zone/ai-ref-library-cn",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Pika-Labs/Pika-H3-Flex",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "floci-io/floci",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Usagi-org/ai-goofish-monitor",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "spotify/portal-ai-plugins",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "speridlabs/idol-sdk",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "RikiyaT/lm_understand-logs",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "KKKKhazix/agent-autoloop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "wquguru/cicada",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ramenvr/autopilot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AssassinCreator/steam-stash-value-report-card",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "NVIDIA/auto-ontology",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JiaFeiMiao-K-Cat/DiscImageStudio",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "github/spec-kit",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "scenario-labs/skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "garrytan/gstack",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "FareedKhan-dev/kimi-k3-in-c",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "The-PR-Agent/pr-agent",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "MichaelCade/90DaysOfDevOps",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Thysrael/Horizon",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "calesthio/OpenMontage",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "govijr/terminal-mac",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "N1nEmAn/sapper-v2",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "anthropics/FlashProve",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JuneYaooo/rea-video",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Minireel/HGhub",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zortos293/Lichii",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "worldonlyu/Google_AI_Pro_2Year_ZeroCost_Auto",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "s1dashu/quiet-md",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "vercel-labs/agent-browser",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "google/skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "lz4/lz4",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ConardLi/garden-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "microsoft/VibeVoice",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "UncensoredLabs/uncensored-ai-api",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "andrew-babo/muse4ai",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Minglink/dsh-jailbreak-workflow",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jxy333967/jianxunyun",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "alchaincyf/huashu-bird-sticker",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Gezine/CivSwitch",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "brightsongwrath/personal-data-deletor-osint",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Balanov/uncut",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "arpanjot-coding/AVault",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zed-industries/zed",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "astral-sh/ruff",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "prometheus/prometheus",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "microsoft/vscode",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "react/react",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rust-lang/rust",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nushell/nushell",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rails/rails",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "angular/angular",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "etcd-io/etcd",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "symfony/symfony",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mpv-player/mpv",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "openssl/openssl",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mmdoctor/google-pro-helper",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Sandflow-ai/sand3d",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "livliv-dev/player",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "chadyi/StudyOnTV",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sqlpxc/airhand",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jyotipmahes/ML-Interview-Prep",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JenkinWoo/sheeridVerify",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "libracoder/kiri",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zhanghao123vip/ai-manju-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WoYun520/pixel-gif-sticker-pack",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kevintngo/looseleaf",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Lee-xeo/Claude-Cage",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "smarkyie/NSP-Box",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sherlock-project/sherlock",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "meta/astryx",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ranxianglei/billion-context",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "dsx-ai-factory/nvke",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mbillow/localthings",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tailwindlabs/tailwindcss",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "NotRexed/Hookshot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WoYun520/gif-factory",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Leviidev/Henge",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "voyager-so/vork",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "shanselman/gputaskman",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JosssphZhou/poki",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "majorminorlabs/hermes-voice",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zeekk0/OpenAmika",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Th0rgal/satmux",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "DIYgod/pinky",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sassiestrhihno/boxshelf-beta",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AtomIllusionistDwell/watson-username-footprint-finder",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jev-chat/jev-chat-jarvis",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "unreallabsai/unreal-agent",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "newliver666/apk-reverse",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kryvora-network/kryvora-node",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "yukitorido/short-video-generator-AI",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "NVIDIA/Model-Optimizer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "dgreenheck/tidewater",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "asokurasu/text-humanizer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "blader/humanizer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "CzJam/gjgjxweb",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "egoist/mygo-music",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kubai087/kubai-icons",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ZhuLinsen/daily_stock_analysis",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jhaizhou-ops/S2Arm",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "huamidev/GestaltX",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "RolandoV3/metatrader-5-bot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "leanislizarzado/ibm-spss-desktop-suite",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ayanprob/coreldraw-desktop-installer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "SK-Dev666/rust-external-trainer-tool",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "bipro45/actual-multi-display-configurator",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "daiphu2708-crypto/melodyne-5-desktop-setup",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "shayannazar84-hero/honkai-star-rail-companion-suite",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Somenicehispanic/ashampoo-winoptimizer-desktop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AleRibeiro44/archicad-desktop-setup",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "PHISHER420/autodesk-inventor-desktop-config",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "CodeSouvik/clion-standalone-enhancement",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sajawal-12/cubase-studio-desktop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Arda313131882/aion-2-trainer-tool",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ebtsamalhakmy-sketch/desktop-backup-suite",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tss878/delta-executor-toolkit",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "IsaiaR09/daemon-pro-desktop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JasonCharb/directory-opus",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kcgeekedup-hash/delta-force-trainer-tool",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Elegantic/designcenter-nx-desktop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Vesuvio1/display-fusion",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Sanidhya0510/dvd-creator-game-enhancement",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tokio-rs/topcoat",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "we-promise/sure",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Haleclipse/CometixCode",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TheAlgorithms/Java",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "herdrdev/herdr",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "agentes-chat/agentes-chat",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Luk177Master/easy-worship-desktop",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "dikshantghimire321-droid/kontakt-8-config",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "janitoff0/ninjatrader-bot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "apex-compute/ANR",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "SirBonney/scrcpy-mirror-control",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ggml-org/llama.cpp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nvm-sh/nvm",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ashhart/TensorFold",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "OnlistTeam/ai-manager",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Alex314618-create/JevRev",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "adriadam10/mkw-recomp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "serveroshq/panel",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Goblinmine/homelab-diagram",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "kolbicz/WQFiles",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JDhruv14/line-art-animation",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "alexeyw/lot-map",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "dabingfy-dot/solo-to-team-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AIRzZ90/study-materials-fork",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Dodaios/ste80-humanizer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Goldoire/fefw-recomp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Robbyant/lingbot-touch",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "forcequitOS/worse_query",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "lxe/phoneuse",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "makepad/relax",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "LNPANDY/HGhub-MacOS-iOS-Version",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "luobinger/PerkRadar",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "21stware/bowel",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TooonyChen/finallyshell",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "opencoredev/islandcn",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rivet-dev/open-orange",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "faizfahmi77/ScanDot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "failsafe-security/artex",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tailscale/tailcat",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ChromeDevTools/chrome-devtools-mcp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zouyuxuan122/dsh-our-free-model",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "amitshekhariitbhu/ai-system-design",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ollaya-dev/ollaya",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Topkiflare74/ai--manus2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WarriorRemember/IPTV_Player_2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "trackboatwrightplan/GitHub-Copilot-app",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TrapAccountant/GitHub-Copilot-app",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TurquoiseDetective/IPTV_Player_2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tornadonovicewhirl40/IPTV_Player_2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WattBeetleLearn/IPTV_Player_2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Trapbraneedle/IPTV_Player_2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "topapothecarycanal/ai--manus2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "trackersnailgrip/GitHub-Copilot-app",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Titanlushrink/IPTV_Player_2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TradesmanRecord/GitHub-Copilot-app",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "toppatronweave/ai--manus2.0",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Tencent/LoopForge",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "deepseek-ai/chat-demo",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "imnotsharingmyname/pcportastrobot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Moh4696/cinematic-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "credoksopho1984/blender-ai-copilot-studio",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Noniv/abyssal-garden",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Liuziyu77/Valen",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "n4ze3m/tiny-voca",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "yetanotherbrowser/yab",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mit-han-lab/pear",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "higurashi-ai/Haru",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "BigPizzaV3/ClaudeMom",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "meshy-dev/ThreeRT",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "racdeufindurch198812/Blender-AI-MCP-Studio",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tiobeharxi1987/blender-ai-copilot-flow",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zovulrira1974/blender-ai-copilot-assets",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "huggingface/pybot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mvanhorn/last30days-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sveltejs/svelte",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "samyost1/3dicon",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "wangmingxuan666/Tiersense",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "chuanqisun/spaceship",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "boringmarketer/boring-marketing-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TensaikunYT/Videohub",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Hut-hzf/ung220z-tool",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zephyr4123/snug",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "CzzzzzzJ/mdldm-maitian",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "haziqahmedqasmi/PeakCut",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "joshpuckett/allo",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sybil-solutions/inference-optimisation-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Comfy-Org/ComfyUI",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "YuJunZhiXue/dsh-purge",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Illson/RustText",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "siliconjungle/shapeshift-labs-ink-studio",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "quer3q/kraken-mount",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "berkantay/gpucanvas",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AgenticOrgLab/ExecOrchestra",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "faizwashere/ScanDot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jquery/jquery",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "appwrite/appwrite",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ruvnet/ruflo",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "headroomlabs-ai/headroom",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "withmarbleapp/os-taxonomy",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nilbuild/stick-scene",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mankidev/antialgorithm",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "pixl27/ProjectReLink",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "YellowLaborerMarket/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "weightcashiercupola/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "MSNightmare/FastUnlock",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "oneamendez/crate-ios",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "toeverything/AFFiNE",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zhouxiaoka/autoclip",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "morluto/rea",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "storytold/artcraft",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "boykopovar/AnyPS5",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nataphong-lab/Open-Source-Face-Recognition-Ultimate",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WerewolfEmuHub/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WindowStaffGate11/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "TurtleReside/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WindGatorRise37/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "WyrmClimberManacle/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "weldbladesmithwharf/Gemini-Config-Checker-",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "hatsunemiku-ai/google-one-tools",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "replit/datacat",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sourmitocand1987/VividFrame-GPU",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "bothaggsigym1988/frameglide",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "0marContreras/gta6recomp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Lemxy/WinRust",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "anthropics/claude-plugins-official",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "os6/nospeaker",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "pierridotite/mobile-agent-testers",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "danielwh2/sprite-stacking",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sybil-solutions/skill-distill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ItsNotRexed/Hookshot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ThreatDefence/agentic-attack-detections",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "w01fb0ss/PiBot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "CoderL98/hghub-plugins",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "duwqijlk/google-trial-tool",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AFK-surf/xnulinux",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "R0Y00/Xbox2Windows",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "realdody/americas-recomp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "HeyPuter/everything",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Leonxlnx/earshot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "xikhar/papercraft",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Ahmet-Dedeler/awesome-gta6-reverse-engineering",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "erkamyaman/safe-anything",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nkjDSLcvanv/antigravity-codex-theme",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JimLiu/open-artifact",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "hoangsvit/google-ai",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sshkeda/minecraft-server-on-orange-cloud",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "qianyiai/KuroCat",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sous-labs/songe",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rowanbyte3329/stardew-valley-mod-manager",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Marvisak/VIctory",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ivall/xcl",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "deterministic-machines/deslop-please",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AjncSystem/ShadowOfTheColossus-PC",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "MyLuxy/overdrive",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "LiCinCan/blender-ai-mcp-addon",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "n8n-io/nod",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Belobug/VIctory-Belobug-AMD",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "crhywun/g1-acq",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "MaryCache/imozuru",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ly05010419/MacNativeGames",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "obsidianmd/obsidian-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "lsernau/grh-lean",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "deeplethe/solid-glass",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "alchaincyf/huashu-motion",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "peak85-sketch/stardew-valley-mod-manager",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "umbradev315/ffmpeg-video-audio-converter",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zortos293/XSEmu",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Basil0879/steam-game-idler",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Nebula4207/av1-video-encoder-gui",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "olive527/steam-library-manager-windows",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mist-8659/windows-mouse-keyboard-sharing-kvm",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "flint63-code/gitdesk-windows",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nocta1554/windows-video-downloader-gui",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Pixel679-cmyk/windows-titlebar-blur-customizer",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "trustno1-coder/VIctory-NVIDIA",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "xscreensaver-official/xscreensaver",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Zfinix/eleven",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sol1560/Captae",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "leaf7684/windows-modern-media-player",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Ash793318/windows-hardware-monitor",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "solana-classic/solana-classic",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "humblemuzzu/dumbtv",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Graphify-Labs/graphify",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "msitarzewski/agency-agents",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "QuixiAI/nvdriver",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "readmet3xt-lab/foxhound",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Nwflower/Reims-Go",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "beautifulrem/tdl-next",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "DoubleGhosty/cool_fox",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "linjiejim/ohmwork",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Kite725/doom-engine-windows",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "elkar84/openxcom-windows-strategy-game",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Willow-01409/windows-handheld-gaming-companion",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sickn33/agentic-awesome-skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "pengchujin/aerial-tv",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "zcbacxc/mcd-party-planner",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "wespreadjam/openaeo",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "antfu/img-auto-parallax",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Moh4696/inkworks-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "HSgod/ps5-fpsunlocker-gta6",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "stonemillkeystone33/nsp-box-emulator-x64",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "oatraven/pro-tools-audio-x64",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Robbyant/lingbot-map-v2",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "eelbaz/Recursive-Self-Improving-Loopers",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "erkamyaman/rea-games",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "AttilaHuff/roblox-executor-x64",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Dgkncn/g1-acq-plus",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Futureppo/fuck_baidunetdisk",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "forguse/ref-to-pptx-skill",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "0x1A6C1A9Y/focus-clock",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "DimitriFourny/fast-decomp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "baidu/Unlimited-SVG",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "lobomfz/VIctory-xmem",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ZiZc3/VI-Patch",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "EchoStretch/kstuff-ng",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "supabase/supabase",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "twentyhq/twenty",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jiwoochris/artex-global",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nvdriver/nvdriver",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "luka0x12/Lyra",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "LumineResearch/Lumine2",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "DEEIX-AI/cpui",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "MiniMax-AI/MiniMax-M4",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "RX-003/g1-multiline-research",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "NebuSec/ArtexPot",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tshadofr/Leila",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "mocasus/unprompted",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Danil0v3s/ui-catalogue",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nullmoth/daisy",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "firecrawl/yoji",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "wrong-nebula/forma",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "yc-software/qm",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "sarvarbekabdupattoyev/dictator-win",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ReTerryDavis/ReVIctory",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ctresb/leis",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "3kh0/portal-2",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "JamesDimachkie/make-the-film",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Henglie/Evihcra",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Swordpdf/ps5-mvfg",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Lilpez/LPZ-Framegen",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "RParagon/Launcher-do-rafa",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "okimesem1983/blender-ai-mcp-addon",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "GTA-Vl-Port-PC/.github",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ravindu644/Droidspaces-OSS",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Universidade-Livre/ciencia-da-computacao",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "bitcoin/bitcoin",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "anthropics/formal-math",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "stackedlol/ascii-sharks",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "unslothai/unsloth",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ArnasDon/wacrm",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jundot/omlx",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "BitterSecurity/Decepticon",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "gamingwithhomie/larp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Meloong-Git/PCL",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "fastapi/fastapi",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "tek-sys-hub/Rubix-lang",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "9bie/php2shell-bypass-aslr-exp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "jesdga95/basalt",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "larpcity/larp",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "HKUDS/Game-Anything",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "atomsprout/vphone-windows",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "huladabang/luci-theme-maofan",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "vercel-labs/tui",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "Kenzamn/lily",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "xuliang2024/wechat-notify-agent",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "datawhalechina/how-agentic",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "nvdriver/nvdriver-windows",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "ibelick/skills",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "xikhar/pixelcore",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "oosexgang/hackios-xnu-kernel",
+      "reason": "daily capacity; retained in pending queue"
+    },
+    {
+      "full_name": "rancher/rancher",
+      "reason": "AI explanation unavailable; retained for a later daily issue"
+    },
+    {
+      "full_name": "grafana/loki",
+      "reason": "AI explanation unavailable; retained for a later daily issue"
+    },
+    {
+      "full_name": "goharbor/harbor",
+      "reason": "AI explanation unavailable; retained for a later daily issue"
+    },
+    {
+      "full_name": "prettier/prettier",
+      "reason": "AI explanation unavailable; retained for a later daily issue"
+    },
+    {
+      "full_name": "nodejs/node",
+      "reason": "AI explanation unavailable; retained for a later daily issue"
+    },
+    {
+      "full_name": "elie222/rakazo",
+      "reason": "AI explanation unavailable; retained for a later daily issue"
+    }
+  ],
+  "delivery_slot": "daily:2026-12-08",
+  "edition": "daily",
+  "entries": [
+    {
+      "baseline": null,
+      "delta": 60,
+      "description": "Helm — это менеджер пакетов для Kubernetes, позволяющий работать с так называемыми Charts — готовыми наборами преднастроенных ресурсов кластера. Пользователь может искать готовые Charts в публичных репозиториях, публиковать свои, а также создавать воспроизводимые сборки приложений, где шаблоны манифестов автоматически рендерятся и отправляются в API Kubernetes. Инструмент работает как на локальной машине, так и в CI/CD‑конвейерах, что упрощает автоматизацию развертываний и управление версиями пакетов.\n\nТри ключевых возможности делают Helm практичным: 1) единый механизм установки, обновления и отката релизов, позволяющий быстро переключаться между версиями приложений; 2) поддержка как локального хранилища Charts, так и удалённых репозиториев, аналогично пакетным менеджерам apt или Homebrew; 3) возможность интеграции в любые среды за счёт простого бинарного клиента, который можно установить через популярные пакетные менеджеры (Homebrew, Chocolatey, Snap и др.). В типичном сценарии разработчик описывает приложение в виде шаблонов, упаковывает их в Chart, публикует в репозиторий и затем разворачивает в кластере одной командой helm install, получая полностью управляемый релиз с возможностью последующего обновления или отката.",
+      "evidence_kind": "provider_selected_exact_readme_quote",
+      "evidence_quote": "Helm is a tool for managing Charts. Charts are packages of pre-configured Kubernetes resources.",
+      "evidence_scope": "Exact source quotation confirms provenance only; factual accuracy and claim entailment are not automatically verified",
+      "full_name": "helm/helm",
+      "joke": "Helm: потому что без него ваш кластер будет как корабль без штурвала.",
+      "latest": {
+        "captured_at": "2026-12-08T18:43:23Z",
+        "created_at": "2015-10-06T01:07:32Z",
+        "default_branch": "main",
+        "description": "The Kubernetes Package Manager",
+        "forks": 7989,
+        "full_name": "helm/helm",
+        "html_url": "https://github.com/helm/helm",
+        "language": "Go",
+        "license": "Apache-2.0",
+        "observation": {
+          "first_seen": "2026-12-08T18:43:23Z",
+          "last_seen": "2026-12-08T18:43:23Z",
+          "observations": 1
+        },
+        "open_issues": 539,
+        "pushed_at": "2026-12-08T16:18:05Z",
+        "readme_excerpt": "# Helm\n\n[![Build Status](https://github.com/helm/helm/workflows/release/badge.svg)](https://github.com/helm/helm/actions?workflow=release)\n[![Go Report Card](https://goreportcard.com/badge/helm.sh/helm/v4)](https://goreportcard.com/report/helm.sh/helm/v4)\n[![GoDoc](https://img.shields.io/static/v1?label=godoc&message=reference&color=blue)](https://pkg.go.dev/helm.sh/helm/v4)\n[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/3131/badge)](https://bestpractices.coreinfrastructure.org/projects/3131)\n[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/helm/helm/badge)](https://scorecard.dev/viewer/?uri=github.com/helm/helm)\n[![LFX Health Score](https://insights.linuxfoundation.org/api/badge/health-score?project=helm)](https://insights.linuxfoundation.org/project/helm)\n\nHelm is a tool for managing Charts. Charts are packages of pre-configured Kubernetes resources.\n\nUse Helm to:\n\n- Find and use [popular software packaged as Helm Charts](https://artifacthub.io/packages/search?kind=0) to run in Kubernetes\n- Share your own applications as Helm Charts\n- Create reproducible builds of your Kubernetes applications\n- Intelligently manage your Kubernetes manifest files\n- Manage releases of Helm packages\n\n## Helm in a Handbasket\n\nHelm is a tool that streamlines installing and managing Kubernetes applications.\nThink of it like apt/yum/homebrew for Kubernetes.\n\n- Helm renders your templates and communicates with the Kubernetes API\n- Helm runs on your laptop, CI/CD, or wherever you want it to run.\n- Charts are Helm packages that contain at least two things:\n  - A description of the package (`Chart.yaml`)\n  - One or more templates, which contain Kubernetes manifest files\n- Charts can be stored on disk, or fetched from remote chart repositories\n  (like Debian or RedHat packages)\n\n## Helm Development and Stable Versions\n\nHelm v4 is the current stable release, developed on the `main` branch.\nHelm v3 is in support mode on the `dev-v3` branch: bug fixes until July 8th 2026, security fixes until November 11th 2026.\n\n## Install\n\nBinary downloads of the Helm client can be found on [the Releases page](https://github.com/helm/helm/releases/latest).\n\nUnpack the `helm` binary and add it to your PATH and you are good to go!\n\nIf you want to use a package manager:\n\n- [Homebrew](https://brew.sh/) users can use `brew install helm`.\n- [Chocolatey](https://chocolatey.org/) users can use `choco install kubernetes-helm`.\n- [Winget](https://learn.microsoft.com/en-us/windows/package-manager/) users can use `winget install Helm.Helm`.\n- [Scoop](https://scoop.sh/) users can use `scoop install helm`.\n- [Snapcraft](https://snapcraft.io/) users can use `snap install helm --classic`.\n- [Flox](https://flox.dev) users can use `flox install kubernetes-helm`.\n- [Mise-en-place](https://mise.jdx.dev/) users can use `mise use -g helm@latest`\n\nTo rapidly get Helm up and running, start with the [Quick Start Guide](https://helm.sh/docs/intro/quickstart/).\n\nSee the [installation guide](https://helm.sh/docs/intro/install/) for more options,\nincluding installing pre-releases.\n\n## Docs\n\nGet started with the [Quick Start guide](https://helm.sh/docs/intro/quickstart/) or plunge into the [complete documentation](https://helm.sh/docs).\n\n## Roadmap\n\nThe [Helm roadmap uses GitHub milestones](https://github.com/helm/helm/milestones) to track the progress of the project.\n\nHelm v4 development happens on the `main` branch. Helm v3 is in support mode on the `dev-v3` branch and receives only bug and security fixes.\n\n## Community, discussion, contribution, and support\n\nYou can reach the Helm community and developers via the following channels:\n\n- [Kubernetes Slack](https://kubernetes.slack.com):\n  - [#helm-users](https://kubernetes.slack.com/messages/helm-users)\n  - [#helm-dev](https://kubernetes.slack.com/messages/helm-dev)\n  - [#charts](https://kubernetes.slack.com/messages/charts)\n- Mailing List:\n  - [Helm Mailing List](https://lists.cncf.io/g/cncf-helm)\n- Developer Call: Thursdays at 9:30-10:00 Pacific ([meeting details](https://github.com/helm/community/blob/master/communication.md#meetings))\n\n### Contribution\n\nIf you're interested in contributing, please refer to the [Contributing Guide](CONTRIBUTING.md) **before submitting a pull request**.\n\n### Code of conduct\n\nParticipation in the Helm community is governed by the [Code of Conduct](code-of-conduct.md).\n",
+        "sources": [
+          {
+            "captured_at": "2026-12-08T18:43:23Z",
+            "description": "The Kubernetes Package Manager",
+            "full_name": "helm/helm",
+            "language": "Go",
+            "trending_stars_period": 60,
+            "trending_total_forks": null,
+            "trending_total_stars": 30691,
+            "type": "trending_daily"
+          }
+        ],
+        "stars": 30691,
+        "topics": [
+          "chart",
+          "charts",
+          "cncf",
+          "helm",
+          "kubernetes"
+        ],
+        "updated_at": "2026-12-08T18:28:15Z"
+      },
+      "llm_used": true,
+      "metric_captured_at": "2026-12-08T18:43:23Z",
+      "period": "GitHub Trending: максимум наблюдавшихся звёзд за день",
+      "rank": 1,
+      "source_kind": "trending_daily",
+      "total": 6,
+      "trending_source": true
+    },
+    {
+      "baseline": null,
+      "delta": 58,
+      "description": "Flux v2 — это решение для непрерывной поставки в Kubernetes, построенное на GitOps Toolkit. Оно поддерживает синхронизацию кластера с различными источниками конфигурации, включая Git‑репозитории и OCI‑артефакты, и автоматически применяет изменения при появлении нового кода. Интеграция с API‑расширениями Kubernetes позволяет управлять процессом доставки через кастомные ресурсы, а поддержка Prometheus и других компонентов экосистемы упрощает наблюдаемость и мониторинг.\n\nСреди ключевых возможностей Flux находятся многоагентный контроль (мульти‑тенантность), возможность синхронизации произвольного количества репозиториев и набор контроллеров для работы с Helm, Kustomize, образами контейнеров и уведомлениями. Пользователи могут расширять функциональность, используя GitOps Toolkit, либо создавать собственные системы доставки, опираясь на предоставленные API и CRD. Документация включает быстрый старт, рекомендации по структуре репозиториев, автоматическое обновление образов и управление секретами через SOPS.\n\nДля практического применения Flux подходит как для небольших команд, желающих внедрить GitOps‑подход, так и для крупных организаций, требующих масштабируемой, многоарендной инфраструктуры. Требования включают работающий кластер Kubernetes и доступ к выбранным источникам конфигурации; ограничения связаны с необходимостью сетевых запросов к внешним репозиториям и облачным провайдерам при использовании OCI‑артефактов.",
+      "evidence_kind": "provider_selected_exact_readme_quote",
+      "evidence_quote": "Flux is a tool for keeping Kubernetes clusters in sync with sources of\nconfiguration (like Git repositories and OCI artifacts),\nand automating updates to configuration when there i",
+      "evidence_scope": "Exact source quotation confirms provenance only; factual accuracy and claim entailment are not automatically verified",
+      "full_name": "fluxcd/flux2",
+      "joke": "",
+      "latest": {
+        "captured_at": "2026-12-08T18:43:23Z",
+        "created_at": "2020-04-24T09:38:21Z",
+        "default_branch": "main",
+        "description": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+        "forks": 864,
+        "full_name": "fluxcd/flux2",
+        "html_url": "https://github.com/fluxcd/flux2",
+        "language": "Go",
+        "license": "Apache-2.0",
+        "observation": {
+          "first_seen": "2026-12-08T18:43:23Z",
+          "last_seen": "2026-12-08T18:43:23Z",
+          "observations": 1
+        },
+        "open_issues": 252,
+        "pushed_at": "2026-12-07T10:20:22Z",
+        "readme_excerpt": "# Flux version 2\n\n[![release](https://img.shields.io/github/release/fluxcd/flux2/all.svg)](https://github.com/fluxcd/flux2/releases)\n[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/4782/badge)](https://bestpractices.coreinfrastructure.org/projects/4782)\n[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/fluxcd/flux2/badge)](https://scorecard.dev/viewer/?uri=github.com/fluxcd/flux2)\n[![FOSSA Status](https://app.fossa.com/api/projects/custom%2B162%2Fgithub.com%2Ffluxcd%2Fflux2.svg?type=shield)](https://app.fossa.com/projects/custom%2B162%2Fgithub.com%2Ffluxcd%2Fflux2?ref=badge_shield)\n[![Artifact HUB](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/flux2)](https://artifacthub.io/packages/helm/fluxcd-community/flux2)\n[![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://fluxcd.io/flux/security/slsa-assessment)\n\nFlux is a tool for keeping Kubernetes clusters in sync with sources of\nconfiguration (like Git repositories and OCI artifacts),\nand automating updates to configuration when there is new code to deploy.\n\nFlux version 2 (\"v2\") is built from the ground up to use Kubernetes'\nAPI extension system, and to integrate with Prometheus and other core\ncomponents of the Kubernetes ecosystem. In version 2, Flux supports\nmulti-tenancy and support for syncing an arbitrary number of Git\nrepositories, among other long-requested features.\n\nFlux v2 is constructed with the [GitOps Toolkit](#gitops-toolkit), a\nset of composable APIs and specialized tools for building Continuous\nDelivery on top of Kubernetes.\n\nFlux is a Cloud Native Computing Foundation ([CNCF](https://www.cncf.io/)) graduated project, used in\nproduction by various [organisations](https://fluxcd.io/adopters) and [cloud providers](https://fluxcd.io/ecosystem).\n\n## Quickstart and documentation\n\nTo get started check out this [guide](https://fluxcd.io/flux/get-started/)\non how to bootstrap Flux on Kubernetes and deploy a sample application in a GitOps manner.\n\nFor more comprehensive documentation, see the following guides:\n- [Ways of structuring your repositories](https://fluxcd.io/flux/guides/repository-structure/)\n- [Manage Helm Releases](https://fluxcd.io/flux/guides/helmreleases/)\n- [Automate image updates to Git](https://fluxcd.io/flux/guides/image-update/)  \n- [Manage Kubernetes secrets with Flux and SOPS](https://fluxcd.io/flux/guides/mozilla-sops/)  \n\nIf you need help, please refer to our **[Support page](https://fluxcd.io/support/)**.\n\n## GitOps Toolkit\n\nThe GitOps Toolkit is the set of APIs and controllers that make up the\nruntime for Flux v2. The APIs comprise Kubernetes custom resources,\nwhich can be created and updated by a cluster user, or by other\nautomation tooling.\n\n![overview](https://raw.githubusercontent.com/fluxcd/flux2/main/docs/diagrams/fluxcd-controllers.png)\n\nYou can use the toolkit to extend Flux, or to build your own systems\nfor continuous delivery -- see [the developer\nguides](https://fluxcd.io/flux/gitops-toolkit/source-watcher/).\n\n### Components\n\n- [Source Controllers](https://fluxcd.io/flux/components/source/)\n    - [GitRepository CRD](https://fluxcd.io/flux/components/source/gitrepositories/)\n    - [OCIRepository CRD](https://fluxcd.io/flux/components/source/ocirepositories/)\n    - [HelmRepository CRD](https://fluxcd.io/flux/components/source/helmrepositories/)\n    - [HelmChart CRD](https://fluxcd.io/flux/components/source/helmcharts/)\n    - [Bucket CRD](https://fluxcd.io/flux/components/source/buckets/)\n    - [ExternalArtifact CRD](https://fluxcd.io/flux/components/source/externalartifacts/)\n    - [ArtifactGenerator CRD](https://fluxcd.io/flux/components/source/artifactgenerators/)\n- [Kustomize Controller](https://fluxcd.io/flux/components/kustomize/)\n    - [Kustomization CRD](https://fluxcd.io/flux/components/kustomize/kustomizations/)\n- [Helm Controller](https://fluxcd.io/flux/components/helm/)\n    - [HelmRelease CRD](https://fluxcd.io/flux/components/helm/helmreleases/)\n- [Notification Controller](https://fluxcd.io/flux/components/notification/)\n    - [Provider CRD](https://fluxcd.io/flux/components/notification/providers/)\n    - [Alert CRD](https://fluxcd.io/flux/components/notification/alerts/)\n    - [Receiver CRD](https://fluxcd.io/flux/components/notification/receivers/)\n- [Image Automation Controllers](https://fluxcd.io/flux/components/image/)\n  - [ImageRepository CRD](https://fluxcd.io/flux/components/image/imagerepositories/)\n  - [ImagePolicy CRD](https://fluxcd.io/flux/components/image/imagepolicies/)\n  - [ImageUpdateAutomation CRD](https://fluxcd.io/flux/components/image/imageupdateautomations/)\n\n## Community\n\nNeed help or want to contribute? Please see the links below. The Flux project is always looking for\nnew contributors and there are a multitude of ways to get involved.\n\n- Getting Started?\n    - Look at our [Get Started guide](https://fluxcd.io/flux/get-started/) and give us feedback\n- Need help?\n    - First: Ask question",
+        "sources": [
+          {
+            "captured_at": "2026-12-08T18:43:23Z",
+            "description": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+            "full_name": "fluxcd/flux2",
+            "language": "Go",
+            "trending_stars_period": 58,
+            "trending_total_forks": null,
+            "trending_total_stars": 8651,
+            "type": "trending_daily"
+          }
+        ],
+        "stars": 8651,
+        "topics": [
+          "continuous-delivery",
+          "gitops",
+          "gitops-toolkit",
+          "helm",
+          "kubernetes",
+          "kustomize"
+        ],
+        "updated_at": "2026-12-08T18:33:31Z"
+      },
+      "llm_used": true,
+      "metric_captured_at": "2026-12-08T18:43:23Z",
+      "period": "GitHub Trending: максимум наблюдавшихся звёзд за день",
+      "rank": 2,
+      "source_kind": "trending_daily",
+      "total": 6,
+      "trending_source": true
+    },
+    {
+      "baseline": null,
+      "delta": 54,
+      "description": "Библиотека meshoptimizer предоставляет набор алгоритмов для уменьшения размеров треугольных мешей и ускорения их отрисовки на GPU. Она работает с данными вершин и индексов, позволяя реиндексировать, оптимизировать кэш вершин, уменьшать пере‑рисовку, упорядочивать доступ к вершинам, квантизировать их и фильтровать индексы. Последовательность этих шагов важна: сначала создаётся индексный буфер без дублирующих вершин, затем применяется оптимизация кэша, после чего (по желанию) уменьшается пере‑рисовка и оптимизируется загрузка вершин, а в конце может быть выполнена квантизация и фильтрация индексов. Библиотека реализована в виде заголовочного файла C/C++ и набора исходных файлов, которые можно подключить напрямую, собрать через CMake или включить в собственную сборку без изменения настроек компилятора. Для пользователей доступны готовые обёртки: командный инструмент gltfpack автоматически оптимизирует файлы glTF, а однопоточный заголовочный файл clusterlod.h реализует непрерывный уровень детализации. Библиотека имеет C‑совместимый API, что упрощает интеграцию из других языков через FFI (например, Rust‑crate meshopt или npm‑пакет meshoptimizer.js). Пакет доступен в популярных дистрибутивах Linux, а также через менеджеры Vcpkg и Conan, что упрощает установку в разных проектах.",
+      "evidence_kind": "provider_selected_exact_readme_quote",
+      "evidence_quote": "When a GPU renders triangle meshes, various stages of the GPU pipeline have to process vertex and index data. The efficiency of these stages depends on the data you feed to them; this library provides algorithms to help optimize meshes for these stages, as well as algorithms to reduce the mesh complexity and storage overhead.",
+      "evidence_scope": "Exact source quotation confirms provenance only; factual accuracy and claim entailment are not automatically verified",
+      "full_name": "zeux/meshoptimizer",
+      "joke": "",
+      "latest": {
+        "captured_at": "2026-12-08T18:43:23Z",
+        "created_at": "2016-09-09T05:24:56Z",
+        "default_branch": "master",
+        "description": "Mesh optimization library that makes meshes smaller and faster to render",
+        "forks": 823,
+        "full_name": "zeux/meshoptimizer",
+        "html_url": "https://github.com/zeux/meshoptimizer",
+        "language": "C++",
+        "license": "MIT",
+        "observation": {
+          "first_seen": "2026-12-08T18:43:23Z",
+          "last_seen": "2026-12-08T18:43:23Z",
+          "observations": 1
+        },
+        "open_issues": 6,
+        "pushed_at": "2026-12-08T17:39:42Z",
+        "readme_excerpt": "# 🐇 meshoptimizer [![Actions Status](https://github.com/zeux/meshoptimizer/workflows/build/badge.svg)](https://github.com/zeux/meshoptimizer/actions) [![codecov.io](https://codecov.io/github/zeux/meshoptimizer/coverage.svg?branch=master)](https://codecov.io/github/zeux/meshoptimizer?branch=master) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![GitHub](https://img.shields.io/badge/repo-github-green.svg)](https://github.com/zeux/meshoptimizer)\n\n## Purpose\n\nWhen a GPU renders triangle meshes, various stages of the GPU pipeline have to process vertex and index data. The efficiency of these stages depends on the data you feed to them; this library provides algorithms to help optimize meshes for these stages, as well as algorithms to reduce the mesh complexity and storage overhead.\n\nThe library provides a C and C++ interface for all algorithms; you can use it from C/C++ or from other languages via FFI (such as P/Invoke). If you want to use this library from Rust, you should use [meshopt crate](https://crates.io/crates/meshopt). JavaScript interface for some algorithms is available through [meshoptimizer.js](https://www.npmjs.com/package/meshoptimizer).\n\nTwo companion projects are developed and distributed alongside the library: [gltfpack](./gltf/README.md), a command-line tool that automatically optimizes glTF files, and [clusterlod.h](./demo/clusterlod.h), a single-header C/C++ library for continuous level of detail using clustered simplification.\n\n## Installing\n\nmeshoptimizer is hosted on GitHub; you can download the latest release using git:\n\n```\ngit clone -b v1.3 https://github.com/zeux/meshoptimizer.git\n```\n\nAlternatively you can [download the .zip archive from GitHub](https://github.com/zeux/meshoptimizer/archive/v1.3.zip).\n\nThe library is also available as a Linux package in several distributions ([ArchLinux](https://aur.archlinux.org/packages/meshoptimizer/), [Debian](https://packages.debian.org/libmeshoptimizer), [Fedora](https://packages.fedoraproject.org/pkgs/meshoptimizer/), [FreeBSD](https://www.freshports.org/misc/meshoptimizer/), [Nix](https://mynixos.com/nixpkgs/package/meshoptimizer), [Ubuntu](https://packages.ubuntu.com/libmeshoptimizer)), as well as a [Vcpkg port](https://github.com/microsoft/vcpkg/tree/master/ports/meshoptimizer) (see [installation instructions](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started)) and a [Conan package](https://conan.io/center/recipes/meshoptimizer).\n\n[gltfpack](./gltf/README.md) is available as a pre-built binary on [Releases page](https://github.com/zeux/meshoptimizer/releases) or via [npm package](https://www.npmjs.com/package/gltfpack). Native binaries are recommended since they are more efficient and support texture compression.\n\n## Building\n\nmeshoptimizer is distributed as a C/C++ header (`src/meshoptimizer.h`) and a set of C++ source files (`src/*.cpp`). To include it in your project, you can use one of two options:\n\n* Use CMake to build the library (either as a standalone project or as part of your project)\n* Add source files to your project's build system\n\nThe source files are organized in such a way that you don't need to change your build-system settings, and you only need to add the source files for the algorithms you use. They should build without warnings or special compilation options on all major compilers. If you prefer amalgamated builds, you can also concatenate the source files into a single `.cpp` file and build that instead.\n\nTo use meshoptimizer functions, simply `#include` the header `meshoptimizer.h`; the library source is C++, but the header is C-compatible.\n\n## Core pipeline\n\nWhen optimizing a mesh, to maximize rendering efficiency you should typically feed it through a set of optimizations (the order is important!):\n\n1. Indexing\n2. Vertex cache optimization\n3. (optional) Overdraw optimization\n4. Vertex fetch optimization\n5. Vertex quantization\n6. Index filtering\n7. (optional) Shadow indexing\n\n### Indexing\n\nMost algorithms in this library assume that a mesh has a vertex buffer and an index buffer. For algorithms to work well and also for GPU to render your mesh efficiently, the vertex buffer has to have no redundant vertices; you can generate an index buffer from an unindexed vertex buffer or reindex an existing (potentially redundant) index buffer as follows:\n\n> Note: meshoptimizer generally works with 32-bit (`unsigned int`) indices, however when using C++ APIs you can use any integer type for index data by using the provided template overloads. By convention, remap tables always use `unsigned int`.\n\nFirst, generate a remap table from your existing vertex (and, optionally, index) data:\n\n```c++\nsize_t index_count = face_count * 3;\nsize_t unindexed_vertex_count = face_count * 3;\nstd::vector<unsigned int> remap(unindexed_vertex_count); // temporary remap table\nsize_t vertex_count = meshopt_generateVertexRemap(&remap[0], NULL, index_count,\n    &unindexed_vertices[0], unindexed_vertex_count, sizeo",
+        "sources": [
+          {
+            "captured_at": "2026-12-08T18:43:23Z",
+            "description": "Mesh optimization library that makes meshes smaller and faster to render",
+            "full_name": "zeux/meshoptimizer",
+            "language": "C++",
+            "trending_stars_period": 54,
+            "trending_total_forks": null,
+            "trending_total_stars": 9266,
+            "type": "trending_daily"
+          }
+        ],
+        "stars": 9266,
+        "topics": [
+          "compression",
+          "gltf",
+          "gpu",
+          "mesh-processing",
+          "optimization",
+          "simplification"
+        ],
+        "updated_at": "2026-12-08T18:42:46Z"
+      },
+      "llm_used": true,
+      "metric_captured_at": "2026-12-08T18:43:23Z",
+      "period": "GitHub Trending: максимум наблюдавшихся звёзд за день",
+      "rank": 3,
+      "source_kind": "trending_daily",
+      "total": 6,
+      "trending_source": true
+    },
+    {
+      "baseline": null,
+      "delta": 1259,
+      "description": "COVEX Neuron — это форк проекта vllm‑neuron, ориентированный на повышение пропускной способности при работе с большими языковыми моделями на AWS Trainium. Авторы включают только те изменения, которые подтверждены ускорением минимум на 5 % по сравнению со стандартным vllm‑neuron при сохранении точности, а всё остальное оставляют без модификаций, что позволяет использовать проверенные бенчмарки для сравнения. В репозитории представлены результаты тестов на разных конфигурациях: от одного чипа до 16‑х Trainium2, где ускорение достигает +0,3 % P90 токенов на 32‑х репликах и +34,9 % (1,35×) на задаче ASR с моделью Qwen3‑ASR‑1.7B. Поддерживаются модели Llama‑3, GPT‑OSS, Qwen3 разных размеров и типов (текст, мультимодальность, эмбеддинги), все они прошли проверку корректности и производительности на железе Trn2/Trn3. Чтобы запустить сервис, требуется клонировать репозиторий, установить зависимости через pip с дополнительным индексом Neuron SDK и запустить vllm‑serve с указанием параметров параллелизма и длины контекста. Сценарий применения: компания, обучающая и обслуживающая крупные LLM‑модели, разворачивает их на кластере Trainium, используя COVEX Neuron для снижения времени отклика и повышения токенов в секунду без потери качества, что экономит вычислительные ресурсы и стоимость облака. Основные ограничения: ускорения достигаются только на поддерживаемом железе AWS Trainium, а любые изменения, не прошедшие проверку ≥5 % ускорения, не включаются, поэтому функциональность ограничена набором моделей, прошедших тесты, и требует соблюдения версии SDK, указанной в инструкциях.",
+      "evidence_kind": "provider_selected_exact_readme_quote",
+      "evidence_quote": "**COVEX Neuron** is a throughput-optimized fork of [vllm-project/vllm-neuron](https://github.com/vllm-project/vllm-neuron) by [Covex](https://github.com/Covex-Code) for AWS Trainium (`git clone https://github.com/Covex-Code/covex-neuron.git && cd covex-neuron && pip install --extra-index-url=https://pip.repos.neuron.amazonaws.com -e .`). Only changes verified at **≥5% faster** than stock `vllm-neuron` with matching accuracy are included; everything else runs stock `vllm-neuron` ([benchmarks](benchmarks/README.md)).",
+      "evidence_scope": "Exact source quotation confirms provenance only; factual accuracy and claim entailment are not automatically verified",
+      "full_name": "Covex-Code/covex-neuron",
+      "joke": "Если ваш LLM всё ещё медленно отвечает, значит, он, вероятно, ещё не пробовал COVEX Neuron.",
+      "latest": {
+        "captured_at": "2026-12-08T18:43:23Z",
+        "created_at": "2026-12-05T14:06:06Z",
+        "default_branch": "main",
+        "description": null,
+        "forks": 648,
+        "full_name": "Covex-Code/covex-neuron",
+        "html_url": "https://github.com/Covex-Code/covex-neuron",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "observation": {
+          "first_seen": "2026-12-08T18:43:23Z",
+          "last_seen": "2026-12-08T18:43:23Z",
+          "observations": 1
+        },
+        "open_issues": 2,
+        "pushed_at": "2026-12-08T04:32:22Z",
+        "readme_excerpt": "**COVEX Neuron** is a throughput-optimized fork of [vllm-project/vllm-neuron](https://github.com/vllm-project/vllm-neuron) by [Covex](https://github.com/Covex-Code) for AWS Trainium (`git clone https://github.com/Covex-Code/covex-neuron.git && cd covex-neuron && pip install --extra-index-url=https://pip.repos.neuron.amazonaws.com -e .`). Only changes verified at **≥5% faster** than stock `vllm-neuron` with matching accuracy are included; everything else runs stock `vllm-neuron` ([benchmarks](benchmarks/README.md)).\n\n## Amazon Ergo AgentX Baseline Curve\n\n16 Trainium2 chips (`trn2.48xlarge`, `TP=64, DCP=8`), 1 hour per point ([results](benchmarks/results/2026-12-05-ergo-agentx-baseline.md)):\n\n| Concurrency | Baseline build | Baseline (`P90 tok/s/u`) | COVEX `main` (`P90 tok/s/u`) | Gain |\n|---|---|---:|---:|---|\n| c1 | `TP=64, DCP=8`, `bf16` KV | 14.0 | 14.0 (baseline) | – |\n| c4 | `TP=64, DCP=8`, `bf16` KV | 11.5 | 11.5 (baseline) | – |\n| c8 | `TP=64, DCP=8`, `bf16` KV | 4.34 | 4.34 (baseline) | – |\n| c16 | `TP=64, DCP=8`, `bf16` KV | 0.97 | 0.97 (baseline) | – |\n| c24 | `TP=64, DCP=8`, `bf16` KV | – | – | – |\n| c32 | `TP=64, DCP=8`, `bf16` KV | – | – | – |\n\n## GLM-5.3-Flash AgentX Baseline Curve\n\n8 Trainium2 chips (half `trn2.48xlarge`, `TP=32` at `LNC=2`, [`covex-trnrt`](https://github.com/HolboxAI/covex-trnrt/tree/a7df0227) fork of [RunAnywhere `trnrt`](https://github.com/RunanywhereAI/trnrt)), 1 hour per point ([results](benchmarks/results/2026-11-30-glm-5.3-flash-agentx-c32.md)):\n\n| Concurrency | Baseline build | Baseline (`P90 tok/s/u`) | COVEX `main` (`P90 tok/s/u`) | Gain |\n|---|---|---:|---:|---|\n| c1 | `latency-golden` *(synthetic AL=2.519)* | 66.3 | 66.3 (baseline) | – |\n| c4 | `latency-golden` *(synthetic AL=2.519)* | 51.3 | 51.3 (baseline) | – |\n| c8 | `latency-golden` *(synthetic AL=2.519)* | 27.6 | 27.6 (baseline) | – |\n| c16 | `balanced` | 14.2 | 14.2 (baseline) | – |\n| c24 | `throughput` | 11.5 | 11.5 (baseline) | – |\n| c32 | `throughput` + `lpm` / `tlru` / `24G` / `strided=8192` | 10.80 | 10.83 | **+0.3% P90 (+7.8% tok/$)** |\n\n## Other Models (`vllm-neuron`)\n\n| Model | Stock `vllm-neuron` | COVEX Neuron | Gain |\n|---|---|---|---|\n| Llama-3.1-8B-Instruct | – | – | – |\n| gpt-oss-20b | – | – | – |\n| Qwen3-32B | – | – | – |\n| Qwen3-VL-32B-Instruct | – | – | – |\n| Qwen3-Embedding-8B | – | – | – |\n| Qwen3-ASR-1.7B (`trn2.48xlarge`, 2 chips, c8) | 565.9 ms P90 (`136.50 audio-s/s`) | 403.4 ms P90 (`184.08 audio-s/s`) | **+34.9% (1.35×)** ([recipe](examples/covex/qwen3_asr_two_replicas/serve.sh), [results](benchmarks/results/2026-11-28-qwen3-asr-1.7b-two-tp4-replicas.md)) |\n\n---\n\n# vLLM Neuron Plugin (Beta)\n\nThe vLLM Neuron plugin is the recommended serving solution for large language models on AWS Trainium. It extends [vLLM](https://docs.vllm.ai/) with a Neuron backend, providing the same vLLM APIs and configuration you are already familiar with.\n\n> **If you are using vLLM with NxD Inference (0.5.x plugin version),** see the [release-0.5.3 branch](https://github.com/aws-neuron/private-vllm-neuron/tree/release-0.5.3) and the [NxD Inference + vLLM documentation](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/libraries/nxd-inference/index.html). To migrate to the plugin based on 0.21.0+, see the [migration guide](docs/getting-started/migration-nxdi-to-vllm-neuron.md).\n\n## Installation\n\n```bash\ngit clone -b release-0.29.0.1.2.0 https://github.com/vllm-project/vllm-neuron.git\ncd vllm-neuron\npip install --extra-index-url=https://pip.repos.neuron.amazonaws.com -e .\n```\n\nThis installs the vLLM Neuron plugin from source along with vLLM and the required Neuron SDK packages. See [Version](#version) for the full compatibility matrix.\n\n**For detailed environment setup and instance selection**: See the [Setup guide](docs/getting-started/setup-guide.md).\n\n## Quick Start\n\nRun the following command from a shell terminal in the local or instance environment (`vllm` must be in the path) where vLLM is configured:\n\n```bash\nvllm serve openai/gpt-oss-20b \\\n    --tensor-parallel-size 8 \\\n    --max-model-len 8192 \\\n    --max-num-batched-tokens 4096 \\\n    --max-num-seqs 4\n```\n\n## Supported Models\n\nModels listed below are tested end-to-end on Neuron hardware with correctness validation and performance benchmarking.\n\n| Family | Model | Type | Instance | Correctness | Perf Test | Perf Tuning |\n|---|---|---|---|---|---|---|\n| Llama 3 | 1B, 8B, 70B | Text | Trn2, Trn3 | ✅ | ✅ | In progress |\n| GPT-OSS | 20B, 120B | Text | Trn2, Trn3 | ✅ | ✅ | In progress |\n| Qwen3 | 32B (Dense) | Text | Trn2, Trn3 | ✅ | ✅ | In progress |\n| Qwen3-VL | 32B (Dense) | Multimodal | Trn2, Trn3 | ✅ | ✅ | In progress |\n| Qwen3-Embedding | 8B | Embedding | Trn2, Trn3 | ✅ | ✅ | In progress |\n| Qwen3-ASR | 1.7B | Audio | Trn2, Trn3 | ✅ | ✅ | In progress |\n\n- **Correctness** — Accuracy validation passing (logit comparison, dataset accuracy validation)\n- **Perf Test** — Performance benchmark tests tracked across releases\n- **Perf Tuning** — Active o",
+        "sources": [
+          {
+            "captured_at": "2026-12-08T18:43:23Z",
+            "created_at": "2026-12-05T14:06:06Z",
+            "description": null,
+            "html_url": "https://github.com/Covex-Code/covex-neuron",
+            "stars": 1259,
+            "type": "new_repo_search"
+          }
+        ],
+        "stars": 1259,
+        "topics": [],
+        "updated_at": "2026-12-08T17:19:29Z"
+      },
+      "llm_used": true,
+      "metric_captured_at": "2026-12-08T18:43:23Z",
+      "period": "новый репозиторий: звёзды на момент среза",
+      "rank": 4,
+      "source_kind": "new_repo",
+      "total": 6,
+      "trending_source": false
+    },
+    {
+      "baseline": null,
+      "delta": 226,
+      "description": "claude-red — это готовая библиотека «навыков» (SKILL.md) для системы Claude Skills, позволяющая превратить Claude в контекстно‑осведомлённого оператора red‑team. Каждый файл описывает методику конкретного вектора атаки — от SQL‑инъекций и shellcode до обхода EDR и эксплуатации Active Directory, и при упоминании соответствующей темы в диалоге автоматически подгружается нужный навык без расхода контекста. Пользователь может установить всю коллекцию в каталог ~/.claude/skills/claude-red или выбрать отдельные категории через sparse‑checkout, а также загрузить отдельный навык вручную, передав его в системный промпт Claude. Библиотека охватывает 78 навыков, распределённых по 23 категориям, включая веб‑уязвимости, беспроводные протоколы, облако, контейнеры, эксплуатацию уязвимостей и пост‑эксплуатацию, что делает её полезной для авторизованных red‑team‑операций, баг‑баунти, CTF‑подготовки и обучения. Ограничения: навыки работают только в рамках Claude Skills — без этой интеграции они не активны, а их применение предполагает соблюдение правил легального использования и согласия на проведение атак.",
+      "evidence_kind": "provider_selected_exact_readme_quote",
+      "evidence_quote": "**Offensive security skills for Claude — drop-in `SKILL.md` files that turn Claude into a context-aware red team operator.**",
+      "evidence_scope": "Exact source quotation confirms provenance only; factual accuracy and claim entailment are not automatically verified",
+      "full_name": "SnailSploit/Claude-Red",
+      "joke": "Скилл по SQL‑инъекции в Claude: теперь ваш чат‑бот умеет «вставлять» не только слова, но и запросы.",
+      "latest": {
+        "captured_at": "2026-10-24T11:05:06Z",
+        "created_at": "2026-03-04T05:52:35Z",
+        "default_branch": "main",
+        "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR evasion to exploit development.",
+        "forks": 1123,
+        "full_name": "SnailSploit/Claude-Red",
+        "html_url": "https://github.com/SnailSploit/Claude-Red",
+        "language": "Python",
+        "license": "MIT",
+        "observation": {
+          "first_seen": "2026-10-23T11:42:49Z",
+          "last_seen": "2026-10-24T11:05:06Z",
+          "observations": 5
+        },
+        "open_issues": 32,
+        "pushed_at": "2026-10-12T15:02:40Z",
+        "readme_excerpt": "![claude-red banner](/assets/banner.png)\n\n<div align=\"center\">\n\n# claude-red\n\n**Offensive security skills for Claude — drop-in `SKILL.md` files that turn Claude into a context-aware red team operator.**\n\n[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)\n[![Skills](https://img.shields.io/badge/skills-78-red.svg)](#skill-index)\n[![Categories](https://img.shields.io/badge/categories-23-orange.svg)](#categories)\n[![Stars](https://img.shields.io/github/stars/SnailSploit/claude-red?style=social)](https://github.com/SnailSploit/claude-red)\n[![Forks](https://img.shields.io/github/forks/SnailSploit/claude-red?style=social)](https://github.com/SnailSploit/claude-red/network/members)\n<a href=\"https://trendshift.io/repositories/40579?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-40579\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/40579/weekly?language=Python\" alt=\"SnailSploit%2FClaude-Red | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n[Overview](#overview) &bull; [Quickstart](#quickstart) &bull; [Categories](#categories) &bull; [Skill Index](#skill-index) &bull; [Roadmap](#roadmap) &bull; [Contributing](#contributing)\n\n</div>\n\n---\n\n## Overview\n\n`claude-red` is a curated library of offensive security skills for the [Claude Skills system](https://docs.claude.com). Each skill is a structured `SKILL.md` file that primes Claude with expert-level methodology for a specific attack surface — from SQL injection to shellcode, EDR evasion to ADCS abuse.\n\nDrop a skill into your Claude environment and it behaves like a domain specialist: it knows the techniques, the tooling, the edge cases, and the escalation paths. Skills load on demand based on conversational triggers — you don't pay context for skills you aren't using.\n\n**Use cases:** authorized red team engagements, bug bounty triage, security research, CTF preparation, operator training, and methodical attack surface exploration.\n\n**for our actual research using skills -> https://snailsploit.com**\n---\n\n## Quickstart\n\n### Claude Skills System (Recommended)\n\n```bash\ngit clone https://github.com/SnailSploit/claude-red ~/.claude/skills/claude-red\n```\n\nClaude auto-loads matching skills based on conversational triggers (e.g., mentioning SQL injection loads `offensive-sqli`).\n\nTo install a single category:\n\n```bash\ngit clone --filter=blob:none --sparse https://github.com/SnailSploit/claude-red\ncd claude-red && git sparse-checkout set Skills/web Skills/active-directory\n```\n\n### Claude Code\n\n```bash\ncat Skills/web/offensive-sqli/SKILL.md | claude --system-file -\n\ncat Skills/active-directory/**/SKILL.md | claude --system-file -\n```\n\n### Claude.ai (Manual)\n\nPaste the contents of a `SKILL.md` into a Project's system prompt or prepend it to your conversation.\n\n### Install Script\n\n```bash\n./install.sh                           # interactive\n./install.sh --target ~/.claude/skills # explicit target\n./install.sh --category web            # single category\n```\n\n---\n\n## Categories\n\n| Category | Skills | Focus |\n|---|---:|---|\n| [Web Application](#web-application) | 16 | OWASP Top 10, business logic, advanced web vulnerability classes |\n| [Auth & Identity](#auth--identity) | 2 | JWT exploitation, OAuth/OIDC abuse |\n| [Active Directory](#active-directory) | 1 | On-prem AD attack methodology |\n| [Wireless](#wireless) | 14 | 802.11, WPA2/3, EAP, WPS, evil-twin, BLE, Zigbee, Z-Wave, LoRa, sub-GHz |\n| [Cloud](#cloud) | 1 | AWS, Azure, GCP attack paths |\n| [Mobile](#mobile) | 1 | Android and iOS application testing |\n| [IoT & Embedded](#iot--embedded) | 1 | Hardware, firmware, RTOS, ICS/OT |\n| [Infrastructure & Red Team](#infrastructure--red-team) | 7 | Initial access, EDR evasion, advanced red team operations, Windows internals |\n| [Exploit Development](#exploit-development) | 6 | Stack/heap corruption, ROP, mitigations, crash analysis, TOCTOU |\n| [Fuzzing & Vulnerability Research](#fuzzing--vulnerability-research) | 4 | libFuzzer, AFL++, coverage-guided fuzzing, vulnerability taxonomy |\n| [Reconnaissance](#reconnaissance) | 2 | OSINT tooling and structured intelligence collection |\n| [API Security](#api-security) | 2 | REST/gRPC/WebSocket testing, business logic abuse |\n| [Container & Kubernetes](#container--kubernetes) | 2 | Container escape, Kubernetes cluster exploitation |\n| [CI/CD & Pipeline](#cicd--pipeline) | 2 | Pipeline exploitation, secrets extraction |\n| [Cryptography](#cryptography) | 2 | Cryptographic implementation attacks, TLS/SSL |\n| [Privilege Escalation](#privilege-escalation) | 2 | Linux and Windows privilege escalation |\n| [Post-Exploitation](#post-exploitation) | 3 | Lateral movement, persistence mechanisms, data exfiltration |\n| [Forensics & C2](#forensics--c2) | 2 | Anti-forensics tradecraft, C2 framework operations |\n| [Supply Chain](#supply-chain) | 2 | Supply chain attacks, dependency confusion |\n| [Social Engineering](#social-engineering) | 2 | Phish",
+        "sources": [
+          {
+            "captured_at": "2026-10-24T11:05:06Z",
+            "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR evasion to exploit development.",
+            "full_name": "SnailSploit/Claude-Red",
+            "language": "Python",
+            "trending_stars_period": 226,
+            "trending_total_forks": null,
+            "trending_total_stars": 8762,
+            "type": "trending_daily"
+          }
+        ],
+        "stars": 8762,
+        "topics": [
+          "claude-ai",
+          "claude-pt",
+          "claude-skills",
+          "redteam",
+          "redteam-tools",
+          "skills"
+        ],
+        "updated_at": "2026-10-24T11:00:21Z"
+      },
+      "llm_used": true,
+      "metric_captured_at": "2026-10-24T11:05:06Z",
+      "period": "GitHub Trending: максимум наблюдавшихся звёзд за день",
+      "rank": 5,
+      "source_kind": "trending_daily",
+      "total": 6,
+      "trending_source": true
+    },
+    {
+      "baseline": null,
+      "delta": 150,
+      "description": "VoxCPM2 — это система синтеза речи без токенизатора, которая генерирует непрерывные акустические представления напрямую через сквозную диффузионно‑авторегрессионную архитектуру. Модель содержит 2 млрд параметров и обучена на более чем 2 млн часов мультиязычных аудио, что позволяет ей поддерживать 30 языков, включая региональные диалекты китайского, и выдавать звук в студийном качестве 48 kHz без внешних апскейлеров. Пользователь может просто ввести текст на любом из поддерживаемых языков, а система автоматически подбирает просодию и экспрессию, а также предлагает управление стилем: от описания голоса на естественном языке (пол, возраст, тон, эмоция) до клонирования голоса по короткому референс‑клипу с возможностью дальнейшего управления темпом и эмоциями.\n\nДля практического применения VoxCPM2 подходит как креативный инструмент создания озвучки рекламных роликов, аудиокниг и виртуальных ассистентов, так и как средство точного голосового клонирования в студиях, где требуется воспроизвести нюансы речи, включая ритм и эмоциональную окраску. Реализована поддержка реального времени: при работе на RTX 4090 достигается коэффициент реального времени около 0.3, а ускорение до 0.13 возможно через интеграцию с Nano‑vLLM или vLLM‑Omni, предоставляющих OpenAI‑совместимый API. Всё программное обеспечение и веса распространяются под лицензией Apache‑2.0, что делает проект готовым к коммерческому использованию.",
+      "evidence_kind": "provider_selected_exact_readme_quote",
+      "evidence_quote": "VoxCPM is a **tokenizer-free** Text-to-Speech system that directly generates continuous speech representations via an end-to-end **diffusion autoregressive architecture**, bypassing discrete tokenization to achieve highly natural and expressive synthesis.",
+      "evidence_scope": "Exact source quotation confirms provenance only; factual accuracy and claim entailment are not automatically verified",
+      "full_name": "OpenBMB/VoxCPM",
+      "joke": "С VoxCPM2 ваш голос‑ассистент может звучать так, будто он действительно живёт в вашем доме.",
+      "latest": {
+        "captured_at": "2026-10-24T11:05:06Z",
+        "created_at": "2025-09-16T03:41:49Z",
+        "default_branch": "main",
+        "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+        "forks": 4597,
+        "full_name": "OpenBMB/VoxCPM",
+        "html_url": "https://github.com/OpenBMB/VoxCPM",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "observation": {
+          "first_seen": "2026-10-23T11:42:49Z",
+          "last_seen": "2026-10-24T11:05:06Z",
+          "observations": 5
+        },
+        "open_issues": 155,
+        "pushed_at": "2026-10-08T03:26:41Z",
+        "readme_excerpt": "<h2 align=\"center\">VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning</h2>\n\n<p align=\"center\">\n  <b>English</b> | <a href=\"./README_zh.md\">中文</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/OpenBMB/VoxCPM/\"><img src=\"https://img.shields.io/badge/Project%20Page-GitHub-blue\" alt=\"Project Page\"></a>\n  <a href=\"https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo\"><img src=\"https://img.shields.io/badge/Live%20Playground-Demo-orange\" alt=\"Live Playground\"></a>\n  <a href=\"https://voxcpm.readthedocs.io/en/latest/\"><img src=\"https://img.shields.io/badge/Docs-ReadTheDocs-8CA1AF\" alt=\"Documentation\"></a>\n  <a href=\"https://huggingface.co/openbmb/VoxCPM2\"><img src=\"https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-VoxCPM2-yellow\" alt=\"Hugging Face\"></a>\n  <a href=\"https://modelscope.cn/models/OpenBMB/VoxCPM2\"><img src=\"https://img.shields.io/badge/ModelScope-VoxCPM2-purple\" alt=\"ModelScope\"></a>\n  <a href=\"https://openbmb.github.io/voxcpm2-demopage/\"><img src=\"https://img.shields.io/badge/DemoPage-Audio Samples-red\" alt=\"DemoPage\"></a>\n  <a href=\"https://arxiv.org/abs/2606.06928\"><img src=\"https://img.shields.io/badge/arXiv-VoxCPM2%20Technical%20Report-red\" alt=\"VoxCPM2 Technical Report\"></a>\n</p>\n\n<div align=\"center\">\n  <img src=\"assets/voxcpm_logo.png\" alt=\"VoxCPM Logo\" width=\"35%\">\n  <br><br>\n  <a href=\"https://trendshift.io/repositories/17704\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/17704\" alt=\"OpenBMB%2FVoxCPM | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n</div>\n\n<br>\n\n<p align=\"center\">\n  👋 Join our community for discussion and support!\n  <br>\n  <a href=\"./assets/feishu-group.png\" style=\"display:inline-block;vertical-align:middle; margin-left: 10px;\">\n    <img src=\"./assets/feishu-logo.png\" width=\"16\" height=\"16\" style=\"vertical-align:middle;\"> Feishu\n  </a>\n  &nbsp;|&nbsp;\n  <a href=\"https://discord.gg/KZUx7tVNwz\" style=\"display:inline-block;vertical-align:middle;\">\n    <img src=\"./assets/discord-logo.png\" width=\"16\" height=\"16\" style=\"vertical-align:middle;\"> Discord\n  </a>\n  &nbsp;|&nbsp;\n  <a href=\"https://openbmb.cn/docs/\" style=\"display:inline-block;vertical-align:middle;\">\n    📚 MiniCPM Wiki\n  </a>\n</p>\n\nVoxCPM is a **tokenizer-free** Text-to-Speech system that directly generates continuous speech representations via an end-to-end **diffusion autoregressive architecture**, bypassing discrete tokenization to achieve highly natural and expressive synthesis.\n\n**VoxCPM2** is the latest major release — a **2B** parameter model trained on **over 2 million hours** of multilingual speech data, now supporting **30 languages**, **Voice Design**, **Controllable Voice Cloning**, and **48kHz** studio-quality audio output. Built on a [MiniCPM-4](https://github.com/OpenBMB/MiniCPM) backbone.\n\n### ✨ Highlights\n\n- 🌍 **30-Language Multilingual** — Input text in any of the 30 supported languages and synthesize directly, no language tag needed\n- 🎨 **Voice Design** — Create a brand-new voice from a natural-language description alone (gender, age, tone, emotion, pace …), no reference audio required\n- 🎛️ **Controllable Cloning** — Clone any voice from a short reference clip, with optional style guidance to steer emotion, pace, and expression while preserving the original timbre\n- 🎙️ **Ultimate Cloning** — Reproduce every vocal nuance: provide both reference audio and its transcript, and the model continues seamlessly from the reference, faithfully preserving every vocal detail — timbre, rhythm, emotion, and style (same as VoxCPM1.5)\n- 🔊 **48kHz High-Quality Audio** — Accepts 16kHz reference audio and directly outputs 48kHz studio-quality audio via AudioVAE V2's asymmetric encode/decode design, with built-in super-resolution — no external upsampler needed\n- 🧠 **Context-Aware Synthesis** — Automatically infers appropriate prosody and expressiveness from text content\n- ⚡ **Real-Time Streaming** — RTF as low as ~0.3 on NVIDIA RTX 4090, and ~0.13 accelerated by [Nano-vLLM](https://github.com/a710128/nanovllm-voxcpm) or [vLLM-Omni](https://github.com/vllm-project/vllm-omni) — official vLLM omni-modal serving for VoxCPM2 with PagedAttention and an OpenAI-compatible API\n- 📜 **Fully Open-Source & Commercial-Ready** — Weights and code released under the [Apache-2.0](LICENSE) license, free for commercial use\n\n**🌍 Supported Languages (30)**  \nArabic, Burmese, Chinese, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Malay, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish, Vietnamese\n\nChinese Dialect: 四川话, 粤语, 吴语, 东北话, 河南话, 陕西话, 山东话, 天津话, 闽南话\n\n### News\n\n- **[2026.04]** 🔥 We release **VoxCPM2** — 2B, 30 languages, Voice Design & Controllable Voice Cloning, 48kHz audio output! [Weights](https://huggingface.co/openbmb/VoxCPM2) | [Docs](https://voxcpm.readthedocs.io/en/latest/) | [Playground]",
+        "sources": [
+          {
+            "captured_at": "2026-10-24T11:05:06Z",
+            "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+            "full_name": "OpenBMB/VoxCPM",
+            "language": "Python",
+            "trending_stars_period": 150,
+            "trending_total_forks": null,
+            "trending_total_stars": 40468,
+            "type": "trending_daily"
+          }
+        ],
+        "stars": 40468,
+        "topics": [
+          "audio",
+          "deeplearning",
+          "minicpm",
+          "multilingual",
+          "python",
+          "pytorch",
+          "speech",
+          "speech-synthesis",
+          "text-to-speech",
+          "tts",
+          "tts-model",
+          "voice-cloning",
+          "voice-design",
+          "voxcpm"
+        ],
+        "updated_at": "2026-10-24T11:01:00Z"
+      },
+      "llm_used": true,
+      "metric_captured_at": "2026-10-24T11:05:06Z",
+      "period": "GitHub Trending: максимум наблюдавшихся звёзд за день",
+      "rank": 6,
+      "source_kind": "trending_daily",
+      "total": 6,
+      "trending_source": true
+    }
+  ],
+  "format_version": 3,
+  "generated_at": "2026-12-09T01:11:53Z",
+  "joke": "",
+  "llm_budget": {
+    "actual_requests": 16,
+    "all_descriptions_complete": false,
+    "card_failures": [
+      {
+        "disposition": "retained_for_later_issue",
+        "id": "rancher/rancher",
+        "initial_error": "named product or integration is absent from the supplied primary sources",
+        "repair_error": "named product or integration is absent from the supplied primary sources",
+        "stage": "project_description_schema_repair"
+      },
+      {
+        "disposition": "retained_for_later_issue",
+        "id": "prettier/prettier",
+        "initial_error": "named product or integration is absent from the supplied primary sources",
+        "repair_error": "named product or integration is absent from the supplied primary sources",
+        "stage": "project_description_schema_repair"
+      },
+      {
+        "disposition": "retained_for_later_issue",
+        "id": "nodejs/node",
+        "initial_error": "named product or integration is absent from the supplied primary sources",
+        "repair_error": "named product or integration is absent from the supplied primary sources",
+        "stage": "project_description_schema_repair"
+      }
+    ],
+    "daily_deferred": [
+      {
+        "id": "rancher/rancher",
+        "reason": "description_rejected_after_repair",
+        "retry_at": "2026-12-10T01:13:58.303374092Z"
+      },
+      {
+        "id": "grafana/loki",
+        "reason": "readme_quote_rejected",
+        "retry_at": "2026-12-10T01:15:02.031726993Z"
+      },
+      {
+        "id": "goharbor/harbor",
+        "reason": "readme_quote_rejected",
+        "retry_at": "2026-12-10T01:15:18.207185381Z"
+      },
+      {
+        "id": "prettier/prettier",
+        "reason": "description_rejected_after_repair",
+        "retry_at": "2026-12-10T01:15:43.041454717Z"
+      },
+      {
+        "id": "nodejs/node",
+        "reason": "description_rejected_after_repair",
+        "retry_at": "2026-12-10T01:18:28.996638949Z"
+      },
+      {
+        "id": "elie222/rakazo",
+        "reason": "readme_quote_rejected",
+        "retry_at": "2026-12-10T01:18:45.913156912Z"
+      }
+    ],
+    "evidence_scope": "Primary metadata and stored README excerpts contain author claims and may be incomplete. Exact README quotation matching checks provenance only, not claim entailment, factual accuracy, runtime behavior, privacy, security, performance or license rights. Human factual review remains required.",
+    "expected_requests": 12,
+    "factual_review_performed": false,
+    "grounding_failures": [
+      {
+        "additional_requests": 0,
+        "fallback": "source metadata",
+        "id": "grafana/loki",
+        "reason": "Model evidence_quote is not an exact substring of the stored README excerpt"
+      },
+      {
+        "additional_requests": 0,
+        "fallback": "source metadata",
+        "id": "goharbor/harbor",
+        "reason": "README quotation length is outside 24..=600"
+      },
+      {
+        "additional_requests": 0,
+        "fallback": "source metadata",
+        "id": "elie222/rakazo",
+        "reason": "Model evidence_quote is not an exact substring of the stored README excerpt"
+      }
+    ],
+    "local_inference": false,
+    "max_requests_per_run": 40,
+    "max_requests_per_utc_day": 100,
+    "max_requests_with_retries": 40,
+    "paid_fallback": false,
+    "providers": [
+      {
+        "model": "openai/gpt-oss-120b",
+        "name": "Groq"
+      }
+    ],
+    "readme_gaps": [],
+    "reason": "3 project descriptions rejected; first rancher/rancher: named product or integration is absent from the supplied primary sources; findings remain queued",
+    "source_gaps": []
+  },
+  "llm_requested": true,
+  "llm_used": true,
+  "manifest": {
+    "api_repositories": [
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:28Z",
+        "forks": 51,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 771,
+        "status": "included",
+        "url": "https://api.github.com/repos/BilibiliSponsorBlock/plugin"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:28Z",
+        "forks": 1823,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 9082,
+        "status": "included",
+        "url": "https://api.github.com/repos/BitterSecurity/Decepticon"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:28Z",
+        "forks": 5258,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 62142,
+        "status": "included",
+        "url": "https://api.github.com/repos/ChromeDevTools/chrome-devtools-mcp"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:29Z",
+        "forks": 648,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1259,
+        "status": "included",
+        "url": "https://api.github.com/repos/Covex-Code/covex-neuron"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:29Z",
+        "forks": 107,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 897,
+        "status": "included",
+        "url": "https://api.github.com/repos/DimitriFourny/vibeOS"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:30Z",
+        "forks": 68,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 976,
+        "status": "included",
+        "url": "https://api.github.com/repos/EL4CTEO/rust-blender-mcp"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:30Z",
+        "forks": 356,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 3468,
+        "status": "included",
+        "url": "https://api.github.com/repos/HKUDS/Game-Anything"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:30Z",
+        "forks": 2924,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 33338,
+        "status": "included",
+        "url": "https://api.github.com/repos/Infisical/infisical"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:31Z",
+        "forks": 196,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 2298,
+        "status": "included",
+        "url": "https://api.github.com/repos/MiniMax-AI/MFlashKV"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:31Z",
+        "forks": 56,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1223,
+        "status": "included",
+        "url": "https://api.github.com/repos/MiniMax-AI/MiniMax-M4"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:31Z",
+        "forks": 39,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 737,
+        "status": "included",
+        "url": "https://api.github.com/repos/QwinkleTee/fastsh"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:32Z",
+        "forks": 474,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1181,
+        "status": "included",
+        "url": "https://api.github.com/repos/RX-003/g1-multiline-research"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:32Z",
+        "forks": 959,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 9859,
+        "status": "included",
+        "url": "https://api.github.com/repos/RinDig/icm-architect"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:33Z",
+        "forks": 89,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 719,
+        "status": "included",
+        "url": "https://api.github.com/repos/VRonGitHub/RustCord"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:33Z",
+        "forks": 15011,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 137403,
+        "status": "included",
+        "url": "https://api.github.com/repos/VoltAgent/awesome-design-md"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:33Z",
+        "forks": 3285,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 22098,
+        "status": "included",
+        "url": "https://api.github.com/repos/andrewyng/openworker"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:34Z",
+        "forks": 287,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 2303,
+        "status": "included",
+        "url": "https://api.github.com/repos/anthropics/formal-math"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:34Z",
+        "forks": 76,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 686,
+        "status": "included",
+        "url": "https://api.github.com/repos/aporiafox/AI-Xue"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:34Z",
+        "forks": 133,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1256,
+        "status": "included",
+        "url": "https://api.github.com/repos/atomsprout/vphone-windows"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:35Z",
+        "forks": 39864,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 92210,
+        "status": "included",
+        "url": "https://api.github.com/repos/bitcoin/bitcoin"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:35Z",
+        "forks": 5556,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 80742,
+        "status": "included",
+        "url": "https://api.github.com/repos/cathrynlavery/diagram-design"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:35Z",
+        "forks": 2662,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 22525,
+        "status": "included",
+        "url": "https://api.github.com/repos/cursor/plugins"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:36Z",
+        "forks": 109,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1161,
+        "status": "included",
+        "url": "https://api.github.com/repos/datawhalechina/how-agentic"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:36Z",
+        "forks": 26173,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 79055,
+        "status": "included",
+        "url": "https://api.github.com/repos/elastic/elasticsearch"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:37Z",
+        "forks": 864,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 8651,
+        "status": "included",
+        "url": "https://api.github.com/repos/fluxcd/flux2"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:37Z",
+        "forks": 5493,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 29973,
+        "status": "included",
+        "url": "https://api.github.com/repos/goharbor/harbor"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:38Z",
+        "forks": 162,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1385,
+        "status": "included",
+        "url": "https://api.github.com/repos/google-deepmind/formal-papers"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:38Z",
+        "forks": 4265,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 29463,
+        "status": "included",
+        "url": "https://api.github.com/repos/grafana/loki"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:38Z",
+        "forks": 7989,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 30691,
+        "status": "included",
+        "url": "https://api.github.com/repos/helm/helm"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:39Z",
+        "forks": 70,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 719,
+        "status": "included",
+        "url": "https://api.github.com/repos/huladabang/luci-theme-maofan"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:39Z",
+        "forks": 3292,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 32676,
+        "status": "included",
+        "url": "https://api.github.com/repos/jackwener/OpenCLI"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:40Z",
+        "forks": 901,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 4509,
+        "status": "included",
+        "url": "https://api.github.com/repos/jesdga95/basalt"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:40Z",
+        "forks": 2594,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 25134,
+        "status": "included",
+        "url": "https://api.github.com/repos/jundot/omlx"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:40Z",
+        "forks": 1399,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 12722,
+        "status": "included",
+        "url": "https://api.github.com/repos/kunkundi/crossdesk"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:41Z",
+        "forks": 52,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 624,
+        "status": "included",
+        "url": "https://api.github.com/repos/l0K1ngg/how-to-train-your-gpt-zh"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:41Z",
+        "forks": 1928,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 11523,
+        "status": "included",
+        "url": "https://api.github.com/repos/larpcity/larp"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:41Z",
+        "forks": 10,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 746,
+        "status": "included",
+        "url": "https://api.github.com/repos/liebridunin1973/meshmuse"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:42Z",
+        "forks": 227,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1869,
+        "status": "included",
+        "url": "https://api.github.com/repos/luka0x12/Lyra"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:42Z",
+        "forks": 1086,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 12846,
+        "status": "included",
+        "url": "https://api.github.com/repos/magnitudedev/magnitude"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:43Z",
+        "forks": 7485,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 82307,
+        "status": "included",
+        "url": "https://api.github.com/repos/mvanhorn/last30days-skill"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:43Z",
+        "forks": 362,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 5665,
+        "status": "included",
+        "url": "https://api.github.com/repos/mxhm11cr/WSM"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:43Z",
+        "forks": 37992,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 123711,
+        "status": "included",
+        "url": "https://api.github.com/repos/nodejs/node"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:44Z",
+        "forks": 46,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 877,
+        "status": "included",
+        "url": "https://api.github.com/repos/nvdriver/nvdriver-windows"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:44Z",
+        "forks": 177,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 3177,
+        "status": "included",
+        "url": "https://api.github.com/repos/openai/mcpfs"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:44Z",
+        "forks": 9225,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 46404,
+        "status": "included",
+        "url": "https://api.github.com/repos/p-e-w/heretic"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:45Z",
+        "forks": 291,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1409,
+        "status": "included",
+        "url": "https://api.github.com/repos/paipiange/uncensored-nsfw-ai-zh"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:45Z",
+        "forks": 5116,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 52610,
+        "status": "included",
+        "url": "https://api.github.com/repos/prettier/prettier"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:46Z",
+        "forks": 11151,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 68359,
+        "status": "included",
+        "url": "https://api.github.com/repos/prometheus/prometheus"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:46Z",
+        "forks": 3277,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 26177,
+        "status": "included",
+        "url": "https://api.github.com/repos/rancher/rancher"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:46Z",
+        "forks": 14883,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 82306,
+        "status": "included",
+        "url": "https://api.github.com/repos/rohitg00/ai-engineering-from-scratch"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:47Z",
+        "forks": 9852,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 83309,
+        "status": "included",
+        "url": "https://api.github.com/repos/ruvnet/ruflo"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:47Z",
+        "forks": 131,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1108,
+        "status": "included",
+        "url": "https://api.github.com/repos/sai2fast/zword"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:47Z",
+        "forks": 5,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 818,
+        "status": "included",
+        "url": "https://api.github.com/repos/sarvarbekabdupattoyev/dictator-win"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:48Z",
+        "forks": 150,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1366,
+        "status": "included",
+        "url": "https://api.github.com/repos/seeARMS/keystone"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:48Z",
+        "forks": 114,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 799,
+        "status": "included",
+        "url": "https://api.github.com/repos/shengshu-ai/Vidu-S3"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:48Z",
+        "forks": 10671,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 166111,
+        "status": "included",
+        "url": "https://api.github.com/repos/stablyai/orca"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:49Z",
+        "forks": 1680,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 21378,
+        "status": "included",
+        "url": "https://api.github.com/repos/thesysdev/openui"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:49Z",
+        "forks": 7943,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 82464,
+        "status": "included",
+        "url": "https://api.github.com/repos/unslothai/unsloth"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:50Z",
+        "forks": 32,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 669,
+        "status": "included",
+        "url": "https://api.github.com/repos/vercel-labs/tui"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:50Z",
+        "forks": 1121,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 13717,
+        "status": "included",
+        "url": "https://api.github.com/repos/wrong-nebula/sculta"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:50Z",
+        "forks": 160,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 1888,
+        "status": "included",
+        "url": "https://api.github.com/repos/xikhar/pixelcore"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:51Z",
+        "forks": 823,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 9266,
+        "status": "included",
+        "url": "https://api.github.com/repos/zeux/meshoptimizer"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:51Z",
+        "forks": 3028,
+        "pagination": "single repository response",
+        "reason": "metadata captured",
+        "source": "GitHub REST repository metadata",
+        "stars": 23320,
+        "status": "included",
+        "url": "https://api.github.com/repos/zhouxiaoka/autoclip"
+      }
+    ],
+    "candidate_count": 63,
+    "candidate_policy": "All identities returned by configured Trending pages and bounded Search page are retained, including covered repositories and metadata failures; weekly selection happens later; not a global GitHub census.",
+    "captured_at": "2026-12-08T18:43:23Z",
+    "excluded_candidates": [],
+    "publication_from_retained": true,
+    "retained_capture_run": "20261208T184323Z",
+    "sources": [
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:25Z",
+        "pagination": "HTML first page as returned; no pagination",
+        "parsed_candidates": 15,
+        "reason": "repository rows parsed from first page",
+        "source": "GitHub Trending weekly",
+        "status": "included",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "complete": true,
+        "fetched_at": "2026-12-08T18:43:26Z",
+        "pagination": "HTML first page as returned; no pagination",
+        "parsed_candidates": 21,
+        "reason": "repository rows parsed from first page",
+        "source": "GitHub Trending daily",
+        "status": "included",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "complete": false,
+        "fetched_at": "2026-12-08T18:43:27Z",
+        "incomplete_results": false,
+        "pagination": "per_page=30; first page only; Search API result cap applies",
+        "query": "created:>=2026-12-01",
+        "reason": "first page ingested as candidate source only",
+        "returned": 30,
+        "source": "GitHub REST Search repositories created in last 7 days",
+        "status": "included",
+        "total_count": 2901790,
+        "url": "https://api.github.com/search/repositories?q=created%3A%3E%3D2026-12-01&sort=stars&order=desc&per_page=30"
+      },
+      {
+        "candidate": "helm/helm",
+        "chars": 4410,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:53Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/helm/helm/main/README.md"
+      },
+      {
+        "candidate": "fluxcd/flux2",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:53Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/fluxcd/flux2/main/README.md"
+      },
+      {
+        "candidate": "rancher/rancher",
+        "chars": 3863,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:53Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/rancher/rancher/main/README.md"
+      },
+      {
+        "candidate": "zeux/meshoptimizer",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:53Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/zeux/meshoptimizer/master/README.md"
+      },
+      {
+        "candidate": "grafana/loki",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:53Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/grafana/loki/main/README.md"
+      },
+      {
+        "candidate": "goharbor/harbor",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:53Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/goharbor/harbor/main/README.md"
+      },
+      {
+        "candidate": "prettier/prettier",
+        "chars": 3383,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:53Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/prettier/prettier/main/README.md"
+      },
+      {
+        "candidate": "Covex-Code/covex-neuron",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:54Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/Covex-Code/covex-neuron/main/README.md"
+      },
+      {
+        "candidate": "SnailSploit/Claude-Red",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:54Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/SnailSploit/Claude-Red/main/README.md"
+      },
+      {
+        "candidate": "OpenBMB/VoxCPM",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:54Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/OpenBMB/VoxCPM/main/README.md"
+      },
+      {
+        "candidate": "nodejs/node",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:54Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/nodejs/node/main/README.md"
+      },
+      {
+        "candidate": "elie222/rakazo",
+        "chars": 5000,
+        "complete": true,
+        "fetched_at": "2026-12-09T01:11:54Z",
+        "pagination": "root README.md on default branch; excerpt capped at 5000; transfer capped at 1MB",
+        "reason": "raw README captured; bounded excerpt used for model",
+        "source": "GitHub raw README.md",
+        "status": "included",
+        "url": "https://raw.githubusercontent.com/elie222/rakazo/main/README.md"
+      }
+    ],
+    "validation_notes": [],
+    "weekly_observed_repositories": 554,
+    "weekly_selected_repositories": 12
+  },
+  "new_repositories_by_total_stars": [
+    {
+      "created_at": "2026-12-05T11:09:19Z",
+      "full_name": "larpcity/larp",
+      "stars": 11523,
+      "url": "https://github.com/larpcity/larp"
+    },
+    {
+      "created_at": "2026-12-02T18:09:07Z",
+      "full_name": "wrong-nebula/forma",
+      "stars": 11435,
+      "url": "https://github.com/wrong-nebula/forma"
+    },
+    {
+      "created_at": "2026-12-05T11:09:19Z",
+      "full_name": "gamingwithhomie/larp",
+      "stars": 5441,
+      "url": "https://github.com/gamingwithhomie/larp"
+    },
+    {
+      "created_at": "2026-12-06T05:12:35Z",
+      "full_name": "HKUDS/Game-Anything",
+      "stars": 3468,
+      "url": "https://github.com/HKUDS/Game-Anything"
+    },
+    {
+      "created_at": "2026-12-04T00:52:37Z",
+      "full_name": "xikhar/pixelcore",
+      "stars": 1888,
+      "url": "https://github.com/xikhar/pixelcore"
+    },
+    {
+      "created_at": "2026-12-02T20:52:39Z",
+      "full_name": "luka0x12/Lyra",
+      "stars": 1869,
+      "url": "https://github.com/luka0x12/Lyra"
+    },
+    {
+      "created_at": "2026-12-04T15:18:15Z",
+      "full_name": "okimesem1983/blender-ai-mcp-addon",
+      "stars": 1582,
+      "url": "https://github.com/okimesem1983/blender-ai-mcp-addon"
+    },
+    {
+      "created_at": "2026-12-04T15:01:52Z",
+      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+      "stars": 1405,
+      "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api"
+    },
+    {
+      "created_at": "2026-12-05T14:06:06Z",
+      "full_name": "Covex-Code/covex-neuron",
+      "stars": 1259,
+      "url": "https://github.com/Covex-Code/covex-neuron"
+    },
+    {
+      "created_at": "2026-12-06T02:37:02Z",
+      "full_name": "atomsprout/vphone-windows",
+      "stars": 1256,
+      "url": "https://github.com/atomsprout/vphone-windows"
+    }
+  ],
+  "official_github_trending_weekly": [
+    {
+      "full_name": "morluto/rea",
+      "stars": 379528,
+      "url": "https://github.com/morluto/rea",
+      "weekly_trending_stars": 229268
+    },
+    {
+      "full_name": "pingdotgg/t3code",
+      "stars": 56045,
+      "url": "https://github.com/pingdotgg/t3code",
+      "weekly_trending_stars": 17100
+    },
+    {
+      "full_name": "storytold/artcraft",
+      "stars": 34649,
+      "url": "https://github.com/storytold/artcraft",
+      "weekly_trending_stars": 16379
+    },
+    {
+      "full_name": "sherlock-project/sherlock",
+      "stars": 113263,
+      "url": "https://github.com/sherlock-project/sherlock",
+      "weekly_trending_stars": 14381
+    },
+    {
+      "full_name": "boykopovar/AnyPS5",
+      "stars": 45675,
+      "url": "https://github.com/boykopovar/AnyPS5",
+      "weekly_trending_stars": 14224
+    },
+    {
+      "full_name": "vercel-labs/agent-desktop",
+      "stars": 23524,
+      "url": "https://github.com/vercel-labs/agent-desktop",
+      "weekly_trending_stars": 13712
+    },
+    {
+      "full_name": "meta/astryx",
+      "stars": 34798,
+      "url": "https://github.com/meta/astryx",
+      "weekly_trending_stars": 13660
+    },
+    {
+      "full_name": "Nutlope/hallmark",
+      "stars": 51876,
+      "url": "https://github.com/Nutlope/hallmark",
+      "weekly_trending_stars": 12062
+    },
+    {
+      "full_name": "NVIDIA/auto-ontology",
+      "stars": 12683,
+      "url": "https://github.com/NVIDIA/auto-ontology",
+      "weekly_trending_stars": 10159
+    },
+    {
+      "full_name": "thedotmack/claude-mem",
+      "stars": 115926,
+      "url": "https://github.com/thedotmack/claude-mem",
+      "weekly_trending_stars": 9318
+    }
+  ],
+  "period_end": "2026-12-09T01:11:53Z",
+  "period_start": "2026-12-08T01:11:53Z",
+  "queue": {
+    "ack_policy": "Only completed delivery acknowledges this format. Previews, failures and caps acknowledge nothing.",
+    "carried_from_earlier_periods": 536,
+    "catalogue": 0,
+    "detailed": 6,
+    "pending_after_success": 548,
+    "pending_before": 554
+  },
+  "ranking": "Up to 8 discoveries first seen within the last 24 hours, ranked by daily Trending peak, weekly peak, then Search, plus 4 oldest due backlog findings. Either group uses spare capacity, up to 12 total. Backlog order uses first-seen or retry time; local explanation failures wait 24 hours. Deferred and overflow findings stay queued. Daily publication does not exclude weekly publication.",
+  "trend_summary": "До восьми находок, впервые замеченных за последние 24 часа, по популярности в дневном Trending, недельном Trending и поиске; ещё четыре места — для старых находок по времени очереди или повторной попытки. Свободные места передаются другой группе, всего до 12 карточек. Новые для нашей ленты, не обязательно недавно созданные. Дневная публикация не исключает проект из недельного обзора.",
+  "trends": {
+    "forks": [
+      {
+        "delta": 10342,
+        "full_name": "morluto/rea"
+      },
+      {
+        "delta": 9230,
+        "full_name": "debpalash/VoiceStudio"
+      },
+      {
+        "delta": 6463,
+        "full_name": "Niko1221/Strata"
+      },
+      {
+        "delta": 5945,
+        "full_name": "mattpocock/skills"
+      },
+      {
+        "delta": 5467,
+        "full_name": "stablyai/orca"
+      },
+      {
+        "delta": 5163,
+        "full_name": "affaan-m/ECC"
+      },
+      {
+        "delta": 4922,
+        "full_name": "p-e-w/heretic"
+      },
+      {
+        "delta": 4661,
+        "full_name": "rohitg00/ai-engineering-from-scratch"
+      },
+      {
+        "delta": 3702,
+        "full_name": "storytold/craft-anything"
+      },
+      {
+        "delta": 3625,
+        "full_name": "obra/superpowers"
+      }
+    ],
+    "percent": [
+      {
+        "delta": 86602,
+        "full_name": "stablyai/orca"
+      },
+      {
+        "delta": 84495,
+        "full_name": "debpalash/VoiceStudio"
+      },
+      {
+        "delta": 67618,
+        "full_name": "mattpocock/skills"
+      },
+      {
+        "delta": 55589,
+        "full_name": "Niko1221/Strata"
+      },
+      {
+        "delta": 50213,
+        "full_name": "cloudflare/security-audit-skill"
+      },
+      {
+        "delta": 45072,
+        "full_name": "morluto/rea"
+      },
+      {
+        "delta": 40830,
+        "full_name": "obra/superpowers"
+      },
+      {
+        "delta": 39060,
+        "full_name": "affaan-m/ECC"
+      },
+      {
+        "delta": 33314,
+        "full_name": "pbakaus/impeccable"
+      },
+      {
+        "delta": 30397,
+        "full_name": "elementalsouls/Claude-BugHunter"
+      }
+    ]
+  }
+}
