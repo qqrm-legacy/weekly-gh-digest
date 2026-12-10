@@ -1,0 +1,842 @@
+<h1 align="center">HatchZip</h1>
+
+<p align="center">
+  Extract huge archives in place. The archive shrinks as your files hatch,<br>
+  so you only need free space for the output, not for the output <em>and</em> the archive.
+</p>
+
+<h4 align="center">
+  <a href="https://hatchzip.dev">hatchzip.dev</a> |
+  <a href="#installation">Installation</a> |
+  <a href="#usage">Usage</a> |
+  <a href="#is-hatchzip-safe">Safety</a> |
+  <a href="docs/how-it-works.md">How it works</a> |
+  <a href="CONTRIBUTING.md">Contributing</a>
+</h4>
+
+<p align="center">
+  <a href="https://trendshift.io/repositories/316745"><img src="https://trendshift.io/api/badge/trendshift/repositories/316745/daily" alt="#10 Repository Of The Day on Trendshift" width="250" height="55" /></a>
+  <a href="https://trendshift.io/repositories/316745"><img src="https://trendshift.io/api/badge/trendshift/repositories/316745/daily?language=Rust" alt="#2 Rust Repository Of The Day on Trendshift" width="250" height="55" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/xevrion/hatchzip/actions/workflows/ci.yml"><img src="https://github.com/xevrion/hatchzip/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/xevrion/hatchzip"><img src="https://api.scorecard.dev/projects/github.com/xevrion/hatchzip/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="MIT or Apache-2.0 licensed" /></a>
+  <img src="https://img.shields.io/badge/platform-linux%20%7C%20windows%20%7C%20macos-blue.svg" alt="Linux, Windows and macOS" />
+</p>
+
+<p align="center">
+  <img src="docs/media/hatchzip.gif" width="720" alt="HatchZip extracts the last part of the archive, then cuts it off the archive file, so the disk never holds the archive and all the files at once" />
+</p>
+
+HatchZip is a free, open-source archive extractor for Windows, macOS and Linux, with a desktop app and a command line tool. It extracts ZIP, 7z, RAR, tar and split archives in place, for when there is not enough disk space to extract an archive next to itself, such as a large game download on a nearly full disk. Download it from [hatchzip.dev](https://hatchzip.dev).
+
+A 180 GB game download that unpacks to 200 GB needs 380 GB of disk with WinRAR, 7-Zip or `unzip`, because the archive and everything extracted from it have to exist at the same time. HatchZip needs a little over 200 GB. It extracts the archive from the end and cuts each finished part off the archive file as it goes, so the space the archive gives back is reused for the next files.
+
+It checks that the extraction will fit before it changes anything, keeps a safety margin of free space the whole way through, and can be stopped or crash at any moment and pick up where it left off. It reads ZIP, 7z, tar, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, RAR volume sets and split archives.
+
+### Get it
+
+> [!IMPORTANT]
+> HatchZip is only distributed from this repository's [releases](https://github.com/xevrion/hatchzip/releases) and its site, [hatchzip.dev](https://hatchzip.dev). Other sites using the name, such as hatchzip.com, are not affiliated with this project.
+
+No coding needed. **[Download for Windows](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-setup.exe)** (Windows 10 and 11), or for [macOS (Apple Silicon)](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-aarch64.dmg), [macOS (Intel)](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x86_64.dmg) and [Linux](#installation).
+
+1. Run the installer. Windows may show "Windows protected your PC" because the Windows downloads are not code-signed yet: choose **More info**, then **Run anyway**. On a Mac the app is signed and notarized, so at most macOS asks once whether to open an app downloaded from the internet.
+2. Right-click the archive, choose **HatchZip**, then **Extract here**. On Windows 11 the menu is under **Show more options**. On macOS the entries are under **Quick Actions**, once the menu is [turned on](#right-click-menu-on-macos) and the HatchZip actions are ticked once under **Quick Actions**, **Customize…** (macOS adds them turned off). To pick the destination folder first, choose **Extract files…** instead.
+3. Or open HatchZip from the Start menu, open the archive, and choose **Extract**.
+
+HatchZip shows whether the files will fit before it changes anything. The archive is used up as the files come out, so when it finishes, only the extracted files are left.
+
+**Extract here** puts an archive with one folder or one file at its top next to the archive. An archive with several files or folders at its top goes into a new folder named after it, so its files never mix with what is already there. The progress window closes when the extraction completes; to keep it open, clear **Close the progress window when extraction completes** in the app's [settings](#settings).
+
+To take only some files or folders out, select them in the app's contents list (Ctrl+click or Cmd+click adds a row, Shift+click a range, Space the row under the cursor), then choose **Extract selected…** and the destination folder. Only those are extracted, and the archive is always kept.
+
+On Windows and macOS, rows can also be dragged from the contents list into a folder in Explorer or the Finder. Dragging a selected row takes the whole selection; any other row goes alone. The archive is kept, as with **Extract selected…**. On Windows the entries are extracted when they are dropped, into a temporary folder that Explorer copies from and that is removed when HatchZip closes; up to 1 GB can be dragged at once. On macOS the Finder has each entry written straight into the folder it was dropped in. Linux has no drag out yet.
+
+To keep the archive when there is room for both, choose **Extract here (keep archive)** in the right-click menu. To always keep archives, as other extractors do, clear **Remove the archive during extraction** in the app's [settings](#settings); every right-click entry then keeps the archive too. That is a normal extraction: the archive is not changed, and space is required for all extracted files.
+
+### Settings
+
+Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
+
+The app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**.
+
+| Section | Setting | Default |
+|---|---|---|
+| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese, Swedish or Turkish | The system language |
+| General | **Appearance**: System, Light or Dark | System |
+| General | **After extracting**: do nothing, or open the destination folder | Do nothing |
+| General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
+| Extraction | **Remove the archive during extraction** | On |
+| Extraction | **Verify archive before extracting** | Off |
+| Extraction | **Reserved space**: free space left untouched on the destination drive, in GB | 2 GB |
+| Extraction | **Default destination**: next to the archive, or always inside a chosen folder, each archive in a folder named after it. **Extract here** in the right-click menu still extracts next to the archive. A chosen folder that no longer exists, or is on a drive that is not connected, is not used: the archive is extracted next to itself | Next to the archive |
+| Extraction | **When a file already exists**: ask, replace (as `--replace`), or skip (as `--skip-existing`) | Ask |
+| Integration | **Show in the Explorer context menu** on Windows, **Show in the Finder context menu** on macOS, **Show in the file manager's context menu** on Linux: the right-click menu entries. macOS adds its Quick Actions turned off, so tick them once under **Quick Actions**, **Customize…** in Finder | As installed |
+| Advanced | The settings file's location, and **Reset all settings** | |
+
+The settings file is `%APPDATA%\HatchZip\settings.json` on Windows, `~/Library/Application Support/HatchZip/settings.json` on macOS and `~/.config/hatchzip/settings.json` on Linux. A missing or damaged file, or a value the app does not recognize, means the default for that setting.
+
+## When there is not enough disk space to extract
+
+The same 200 MB of game data (21 files), packed by the real tools, extracted on a 220 MiB disk with about 50 MB free:
+
+| Archive | `unzip` / 7-Zip | HatchZip |
+|---|---|---|
+| ZIP, 180 MB | `unzip` ran out of space at file 6 of 21 | Finished, every file byte-identical |
+| 7z from 7-Zip 25.01, `-ms=20m` (10 solid blocks) | Needs 380 MB | Finished in 0.64 s, every file byte-identical |
+| 7z split into 5 volumes of 40 MB | Needs 380 MB | Finished; volumes deleted one at a time, peak 210 MB used |
+| tar from GNU tar, 200 MB | Needs 400 MB | Finished in 0.12 s, every file byte-identical |
+| 7z from 7-Zip with default settings (1 solid block) | Needs 380 MB | Refused before touching anything: one solid block can't be freed until all of it is out, so it needs 200 MB free |
+
+| | Result |
+|---|---|
+| ZIP extraction speed, same data | 0.25 to 0.35 s, against 1.48 to 1.50 s for `unzip` 6.00, including an fsync `unzip` skips |
+| Crash safety | Killed at both unsafe moments of a batch at many points of each format's run; every resume finished with identical output |
+| Works on | Any filesystem that can shrink a file: ext4, btrfs, XFS, NTFS, APFS, and also exFAT and FAT32 USB drives |
+
+Measured on Fedora 43, Intel Core i7-14700HX, SK Hynix NVMe SSD, warm page cache; the disk-space runs used a 220 MiB tmpfs to stand in for a full laptop disk, the speed runs ext4. Speed comes from decompressing files in parallel, so an archive holding one giant file extracts at the speed of a single core.
+
+The extra space HatchZip needs beyond the output is about the size of the largest single unit it can free at once: one file for ZIP and tar, one solid block for 7z. On filesystems that can punch holes (ext4, XFS, btrfs, tmpfs, NTFS and APFS), a large file stored or deflated in a ZIP, or in a tar, frees its archive bytes every 256 MiB while it is extracted: a ZIP holding one 600 MiB stored file extracted on a 950 MiB tmpfs with 367 MB free, where it needed 629 MB before. `hatchzip check` computes the exact figure for any archive.
+
+## Installation
+
+### Desktop app
+
+Download from the [latest release](https://github.com/xevrion/hatchzip/releases/latest):
+
+| System | File |
+|---|---|
+| Windows 10 and 11 (x64) | [`HatchZip-x64-setup.exe`](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-setup.exe): installs per user, no admin rights, adds the right-click menu |
+| Windows 10 and 11 (x64), MSI | [`HatchZip-x64.msi`](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64.msi): the same app and install as the setup, as a Windows Installer package for deployment tools and `msiexec /i HatchZip-x64.msi /qn`. Install one or the other |
+| Windows 10 and 11 (x64), portable | [`HatchZip-x64-portable.zip`](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-portable.zip): the same app and command line tool with nothing to install. Unzip it anywhere and run `hatchzip-gui.exe`; Settings > Integration, "Show in the Explorer context menu" adds the right-click entries for that location |
+| macOS, Apple Silicon | [`HatchZip-aarch64.dmg`](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-aarch64.dmg) |
+| macOS, Intel | [`HatchZip-x86_64.dmg`](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x86_64.dmg) |
+| Debian, Ubuntu (x64) | [`hatchzip_amd64.deb`](https://github.com/xevrion/hatchzip/releases/latest/download/hatchzip_amd64.deb): install with `sudo apt install ./hatchzip_amd64.deb` |
+| Debian, Ubuntu (ARM64) | [`hatchzip_arm64.deb`](https://github.com/xevrion/hatchzip/releases/latest/download/hatchzip_arm64.deb): install with `sudo apt install ./hatchzip_arm64.deb` |
+| Fedora, openSUSE | [`hatchzip-x86_64.rpm`](https://github.com/xevrion/hatchzip/releases/latest/download/hatchzip-x86_64.rpm) |
+| Any Linux | [`HatchZip-x86_64.AppImage`](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x86_64.AppImage) |
+
+The installers also put the `hatchzip` command (and its short name `hz`) on your `PATH`. From 0.1.12 the macOS app, the dmg and the command line tool are signed with a Developer ID and notarized by Apple, so they open without a warning beyond the usual question about an app downloaded from the internet (macOS 11 or later). The first update from an earlier build may ask once more for access to protected folders, because the signature changed. The Windows installers are not code-signed yet: choose **More info**, then **Run anyway**.
+
+### Right-click menu on macOS
+
+The macOS app adds its Finder entries when asked: move HatchZip to Applications, open it, and turn on **Show in the Finder context menu** in the Settings menu. The setting refuses while HatchZip runs from the disk image or from the temporary copy macOS makes of an app that was never moved, since the entries would stop working once that copy is gone. Right-click or Control-click an archive in Finder, then choose **Quick Actions** to find **HatchZip: Extract here**, **HatchZip: Extract here (keep archive)**, **HatchZip: Extract files…**, **HatchZip: Extract to a new folder** and **HatchZip: Test archive**. macOS adds these turned off, and HatchZip leaves that system setting alone. Turn them on once: right-click an archive in Finder, choose **Quick Actions**, then **Customize…**, and tick the HatchZip actions.
+
+The entries are Quick Action workflows in `~/Library/Services`, one per entry. They open HatchZip by its bundle identifier, so they keep working after the app is moved or updated. Turning the setting off, or running `/Applications/HatchZip.app/Contents/MacOS/hatchzip-gui --unregister-shell`, removes them, and so does `brew uninstall --cask hatchzip`. Before deleting the app by hand, turn the setting off; entries left behind can be removed by deleting `~/Library/Services/hatchzip-*.workflow`.
+
+If the entries do not appear, check that they are turned on:
+
+- macOS 11 and 12: System Preferences, Extensions, Finder.
+- macOS 13 and 14: System Settings, Privacy & Security, Extensions, Finder.
+- macOS 15 and later: System Settings, General, Login Items & Extensions, Extensions, Finder.
+
+Services can also be turned off in System Settings (System Preferences on macOS 11 and 12), Keyboard, Keyboard Shortcuts, Services, Files and Folders.
+
+### Command line only
+
+Linux and macOS:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/xevrion/hatchzip/main/install.sh | sh
+```
+
+Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/xevrion/hatchzip/main/install.ps1 | iex
+```
+
+Both download the build for your machine from the latest release, check it against its published SHA-256 checksum, and install `hatchzip` and `hz` for your user only, with the man page and shell completions. No root or administrator rights.
+
+Every release file from 0.1.3 on carries signed build provenance. To check that a download really was built from this repository by its release workflow, wherever you got it:
+
+```sh
+gh attestation verify HatchZip-x64-setup.exe --repo xevrion/hatchzip
+```
+
+### Package managers
+
+Homebrew, Scoop and Chocolatey are live. winget is in review, and the AUR packages are coming soon; until they are listed as live here, a package under those names does not come from this project.
+
+| System | Command | Installs |
+|---|---|---|
+| Arch Linux (AUR) | Not published yet. Until then, use the AppImage or the install script | App and CLI |
+| Windows (winget) | In review; until it is accepted, use the setup | App and CLI, same as the setup |
+| Linux and macOS (Nix) | `nix run github:xevrion/hatchzip` (add `#hatchzip-rar` for RAR) | CLI |
+| Linux, macOS and Windows (pip) | `pipx install hatchzip` | CLI, with RAR |
+| Windows (Chocolatey) | `choco install hatchzip` | App and CLI, same as the setup |
+| Windows (Scoop) | `scoop bucket add xevrion https://github.com/xevrion/scoop-bucket`, then `scoop install xevrion/hatchzip` | CLI |
+| macOS and Linux (Homebrew) | `brew install xevrion/tap/hatchzip` | CLI |
+| macOS (Homebrew) | `brew install --cask xevrion/tap/hatchzip` | App and CLI |
+
+### Updating
+
+**Help > Check for updates** opens the download for the install the app is running: the setup, the MSI or the portable zip on Windows, the dmg for the Mac's architecture, and the AppImage when the app was started from one. Anywhere else it opens the [latest release](https://github.com/xevrion/hatchzip/releases/latest) so you can pick the file. The app itself makes no network connections; the browser it opens does the download.
+
+The setup, the MSI, the portable zip, the deb and the rpm update by downloading the new file and installing or unpacking it over the old one. Replace the old AppImage with the new one, and run the install script again to update a command line installed that way.
+
+Package manager installs update through the manager:
+
+```sh
+winget upgrade Xevrion.HatchZip          # once winget accepts the package
+choco upgrade hatchzip
+scoop update hatchzip
+pipx upgrade hatchzip
+brew upgrade xevrion/tap/hatchzip        # command line
+brew upgrade --cask xevrion/tap/hatchzip # app
+```
+
+winget and Chocolatey install the same setup as a manual install, so the app cannot tell them apart and opens the setup too.
+
+### With Cargo
+
+```sh
+cargo install hatchzip
+```
+
+This builds the command line tool from [crates.io](https://crates.io/crates/hatchzip). The engine is a library too: [`hatchzip-core`](https://crates.io/crates/hatchzip-core). It reads every format but RAR; `cargo install hatchzip --features rar` adds RAR support, which compiles UnRAR's C++ source under its own [license](#license) and needs a C++ compiler.
+
+With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall hatchzip` downloads the release build for your system instead of compiling it, with RAR support, on Linux, macOS and Windows (x64; Arm on Linux and macOS).
+
+### With pip
+
+```sh
+pipx install hatchzip
+```
+
+This installs the command line tool from [PyPI](https://pypi.org/project/hatchzip/), with RAR support, on Linux (x64 and Arm, glibc and musl), macOS and Windows (x64). `uv tool install hatchzip` and `pip install hatchzip` in a virtual environment work too. The package holds the program itself, built from the same source with the same features as the other downloads, and runs no Python code.
+
+### With Nix
+
+Run HatchZip directly:
+
+```sh
+nix run github:xevrion/hatchzip
+```
+
+Or install it into your profile:
+
+```sh
+nix profile install github:xevrion/hatchzip
+```
+
+The default package does not include RAR support. To enable it use the
+`hatchzip-rar` variant, which includes UnRAR under its own [license](./LICENSE-UNRAR).
+
+Run it with:
+
+```sh
+nix run github:xevrion/hatchzip#hatchzip-rar
+```
+
+You can also install it into your profile:
+
+```sh
+nix profile install github:xevrion/hatchzip#hatchzip-rar
+```
+
+### From source
+
+With [Rust](https://rustup.rs) (the version is pinned in `rust-toolchain.toml` and installed automatically):
+
+```sh
+git clone https://github.com/xevrion/hatchzip.git
+cd hatchzip
+cargo build --release
+```
+
+The binaries are `target/release/hatchzip` and `target/release/hatchzip-gui` (`.exe` on Windows). Building the desktop app on Linux needs the fontconfig headers (`libfontconfig1-dev` or `fontconfig-devel`). `cargo build --release --features rar` adds RAR support, as in the release builds; it needs a C++ compiler.
+
+### Shell completions and man page
+
+```sh
+hatchzip completions bash > ~/.local/share/bash-completion/completions/hatchzip
+hatchzip completions zsh > "${fpath[1]}/_hatchzip"
+hatchzip completions fish > ~/.config/fish/completions/hatchzip.fish
+hatchzip completions powershell >> $PROFILE
+
+hatchzip man > ~/.local/share/man/man1/hatchzip.1    # then: man hatchzip
+```
+
+## Android
+
+There is no official HatchZip app for Android yet. Work on one is in progress and has no release date: [hatchzip.dev/android.html](https://hatchzip.dev/android.html) has the status, and progress is posted in [#117](https://github.com/xevrion/hatchzip/issues/117).
+
+### Community ports
+
+Other people have built Android apps on HatchZip or on its idea:
+
+- [KaiHatch](https://github.com/biplov13b/KaiHatch) by [biplov13b](https://github.com/biplov13b)
+- [CronosZip](https://github.com/jacojayy/cronoszip) by [jacojayy](https://github.com/jacojayy)
+- [HatchDroid](https://github.com/rsshir60/hatchdroid) by [rsshir60](https://github.com/rsshir60)
+- [Hatch](https://github.com/Xnick417x/hatchzip-android) by [Xnick417x](https://github.com/Xnick417x)
+- [HatchZip-Android-fan-project](https://github.com/gamingwithrevals-arch/HatchZip-Android-fan-project) by [gamingwithrevals-arch](https://github.com/gamingwithrevals-arch)
+
+These ports are unofficial. This project has not reviewed or tested them, so questions and bug reports about a port belong in its own repository.
+
+## Usage
+
+### See whether it fits
+
+```sh
+hatchzip check game.zip
+```
+
+```
+game.zip  180.2 MB zip, 200.0 MB uncompressed in 22 entries
+  available                    50.5 MB
+  standard extraction needs    200.0 MB
+  required                     29.9 MB (+5.0 MB reserved)
+  available after              30.6 MB
+```
+
+`check` reads the archive's index and the disk's free space and changes nothing. "Standard extraction needs" is what extracting while keeping the archive requires; when that fits too, `check` says so. `hatchzip check game.zip --keep-archive` shows the plan for keeping it. For a 7z archive with a solid block of 512 MiB of output or more, `check` adds a note on whether the block holds restart points, places where decoding could begin with nothing saved. The block is released only after it is fully extracted either way. Finding them means reading the block, so `check` spends at most one second per archive on it and, when that is not enough for the whole block, says how far it searched and reports what it found as "at least". With `--keep-archive` the blocks are not searched and there is no note.
+
+### Extract
+
+```sh
+hatchzip extract game.zip                 # into ./game/
+hatchzip extract game.zip -o D:\Games\Foo # somewhere else
+hatchzip x game.7z.001                    # split archive; any part's name works
+hatchzip x game.z01                       # split ZIP (game.z01, ..., game.zip); any part works
+hatchzip x --parts C:\Dl\game.7z.001 E:\More\game.7z.003   # parts on two drives
+```
+
+HatchZip prints the same space plan, asks for confirmation, then extracts. When the extraction is complete, the archive has been removed and the files are in the output folder. For a split archive, each volume is deleted as soon as everything in it is extracted.
+
+When the parts of a split archive (`.7z.001`, `.zip.001`, `.z01` ... `.zip`, or RAR volumes) are in different folders or on different drives, give them with `--parts`, in any order. The first part must be among them; a part not given is found by name next to the first part or next to a part given. A part found nowhere, or two files for one part, stops the run before anything is modified. Each part is deleted on its own drive once everything in it is extracted, and the space plan counts only what is freed on the destination's drive. The progress files are kept next to the first part, and a resume uses the parts where the run found them, so `hatchzip x C:\Dl\game.7z.001` alone continues it. `check --parts` shows the plan. A compressed tar split across folders is refused. In the desktop app, only missing RAR volumes can be picked from other folders so far.
+
+| Option | Effect |
+|---|---|
+| `-o, --output <dir>` | Output folder. Defaults to a folder named after the archive, next to it. It may hold other files, but none where the archive's files go, unless `--replace` is given. |
+| `--keep-archive` | Keep the archive: a normal extraction that removes nothing. Space is required for all extracted files. No confirmation is asked. |
+| `--only <path>` | Extract only this entry, or everything in this folder, and keep the archive. Repeat it for several. See [Extract some entries](#extract-some-entries). |
+| `--replace` | Replace files that already exist in the output folder. See [Extract over existing files](#extract-over-existing-files). |
+| `--skip-existing` | Keep files that already exist in the output folder instead of the archive's copies. |
+| `--keep-free <size>` | Free space HatchZip never uses, such as `500MB` or `10GB`. Default `2GB`, so the disk never fills to zero. |
+| `--wait-for-space[=<time>]` | When the disk fills during an extraction that has started, wait for free space instead of exiting, then resume as running the command again would. Checks every few seconds and gives up when one wait has lasted the time (it starts again at each stop), such as `30m`, `2h` or `90` (seconds); default `1h`. The time is attached with `=`. `Ctrl+C` stops waiting with the progress saved. An extraction that has not started because the plan does not fit is not waited for. |
+| `--verify-first` | Read the whole archive and check every file's checksum before deleting anything. Takes extra time, recommended for downloads you can't easily get again. |
+| `--sha256 <hex>` | Read the whole archive first and stop, with nothing modified, unless its SHA-256 is `<hex>`, as a download page lists it. For a split set it is the hash of all volumes joined in order (what `cat game.7z.* \| sha256sum` prints). Skipped, with a note, when an extraction is being resumed, since the archive has been cut by then. Takes a single archive. |
+| `--no-checksum-file` | Do not look for a checksum file next to the archive. Without `--sha256`, `<archive>.sha256`, `SHA256SUMS` or `sha256sums.txt` (the first of them that lists the archive by name) is checked the same way: lines as `sha256sum` writes them, `<hex>  name` or `<hex> *name`, or the hash alone in `<archive>.sha256`. For a split set, a line for a volume is that volume's hash, and a line for the name without the volume number (`game.7z` for `game.7z.001`) is the hash of all volumes joined. Volumes the file does not list are not checked. |
+| `--skip-damaged` | Go past damaged entries instead of stopping: what decodes of each is saved as `NAME.damaged`, and its data is then removed from the archive like the rest. Never applied unasked. See [Damaged entries](#damaged-entries). |
+| `--salvage` | Recover the complete entries of a ZIP whose end is missing or whose index is damaged, such as a download that stopped early. The archive is only read. See [Salvage a cut-off ZIP](#salvage-a-cut-off-zip). |
+| `-y, --yes` | Skip the confirmation prompt. Required when not run from a terminal, unless `--keep-archive` is given. |
+| `--nested` | After extracting, also extract the archives among the files it wrote, one level deep. See [Archives inside an archive](#archives-inside-an-archive). |
+| `-q, --quiet` | Print only errors and prompts. |
+
+### Keep the archive
+
+```sh
+hatchzip extract game.zip --keep-archive
+```
+
+When the disk has room for the archive and all its files, `--keep-archive` extracts like any other tool and leaves the archive byte for byte as it was, for when it is needed again. The space check, path and collision checks, checksums and password handling are the same as for an extraction in place. If keeping the archive does not fit, HatchZip says so, by how much, and what extracting in place would require instead.
+
+An interrupted run resumes like any other, and goes on keeping the archive even when resumed without `--keep-archive`. An extraction that started in place cannot switch to keeping the archive, since part of it is already removed. `hatchzip restore` on an archive being kept only discards the progress: the archive was never changed.
+
+### Damaged entries
+
+An entry whose data does not decode stops the extraction where it is: the entries after it in the archive are out, that entry and everything before it are still in the archive, and the progress is saved. One failed decoding does not show that the archive is damaged there, so the message says to run the same command again: if it stops at the same entry, the entry is damaged in the archive. From there, `hatchzip restore` turns what is left back into an archive other programs can open, the damaged entry included. The one case where it cannot is a large entry that was being extracted while its archive bytes were freed behind it: part of it is out and its archive data released, `restore` refuses that state, and the ways on are `--skip-damaged` or leaving everything as it is.
+
+```sh
+hatchzip extract game.zip --skip-damaged
+```
+
+With `--skip-damaged` the extraction goes on instead. What decoded of a damaged entry is saved as `NAME.damaged`, never under the entry's own name and never over an existing file, and every other entry is extracted as usual. The run ends with a list of every damaged entry and how many of its bytes were saved, leaves the same list in the output folder as `hatchzip-damaged-entries.txt`, and exits with status 6:
+
+```
+2 entries are damaged in the archive and were not extracted whole:
+  game/data/deflated.bin: 196548 of 400000 bytes saved as game/data/deflated.bin.damaged (its data could not be decoded past that point)
+  game/data/stored.bin: all 200000 bytes saved as game/data/stored.bin.damaged (the data does not match its checksum, so part of it is wrong)
+Their data was removed from the archive with the rest, so the .damaged files are all that is left of them.
+This list is saved in out/hatchzip-damaged-entries.txt.
+```
+
+This cannot be undone. Extracting in place removes a damaged entry's data from the archive like every other entry's, so afterwards no other program can try to read it, and `restore` cannot bring it back. So the flag is never applied unasked, it is part of the confirmation, and an interrupted extraction goes past damage only when the flag is given again. With `--keep-archive` nothing is removed from the archive, so nothing is lost by it. A `.damaged` file holds what decoded and nothing more: a file that fails its checksum has wrong bytes somewhere in it, and one that stopped decoding ends shortly before the point where its data stops decoding: less than a kilobyte before it, or up to a megabyte for a large entry that was extracted while its archive bytes were freed. It is read back before its entry is removed from the archive, like every file a run writes.
+
+A solid 7z block is one stream that decodes only in order, and the rule there has two halves:
+
+- A file that decodes to its end and only fails its checksum does not end the block. It is saved whole as `NAME.damaged`, and every file after it is extracted and judged by its own checksum. This is what 7-Zip itself does with such a block.
+- Where the block's decoder itself fails, nothing after that point can be decoded. The files before it are extracted, the file it happened in is saved as far as it decoded, and the files after it in that block are lost with nothing saved. The confirmation says so before anything is removed, whenever the archive has solid blocks.
+
+Before an entry is given up on, its unit is decoded a second time, and it has to fail at the same entry, in the same way, at the same byte. That rules out a fault that does not repeat on a second read. It does not rule out one that does: the second pass reads through the operating system's cache, so a misread kept there is read again, and a failing drive can return the same wrong bytes every time. A large entry that was being extracted while its archive bytes were freed can only be decoded again from its last resume point, and its line in the list says from which byte. While going past damage, each solid block is decoded on one thread, which is slower for LZMA2 blocks that could use several: extracting a 287 MB solid LZMA2 7z in place with a release build took 6.85 to 7.07 s with the flag and 3.24 to 3.46 s without it, about 2.1 times as long. A 222 MB ZIP showed no measurable difference.
+
+What it covers:
+
+| Archive | With `--skip-damaged` |
+|---|---|
+| ZIP entries that are stored or deflated, also in split and self-extracting archives | Each damaged entry is saved, every other one extracted |
+| 7z, one file to a block, stored or in LZMA, LZMA2, bzip2, Deflate or PPMd, with or without a BCJ or Delta filter | The same |
+| 7z solid blocks in those methods | A file that only fails its checksum is saved whole and the rest of the block is extracted. A decoder failure loses the files after it in that block |
+| tar | Accepted, but a tar has no checksums, so damage in a file is not detected with or without it |
+| `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst` | Refused: the stream is checked whole before anything is extracted, so damage stops the run with the archive untouched |
+| RAR and encrypted archives | Refused |
+| Together with `--replace` or `--skip-existing` | Refused: the flags cannot be combined |
+
+A ZIP entry in another method (bzip2, zstd, LZMA and so on) and a 7z block in Zstandard, Brotli or LZ4 are never taken for damaged, and stop the run as before: those decoders can refuse valid data, which reads the same. Neither is a decoder that ran out of memory, or a read the system failed. Nor is a decoder failure in the read that would hand out the last bytes of an entry, or one after the last entry of a 7z block is out, such as in the end marker of its stream: the LZMA2 decoder reports a damaged end of its data in place of bytes it already decoded, so the entry may be whole, and 7-Zip then writes it whole. The run stops there as without the flag, with nothing removed. Damage to the archive's index or headers is refused before anything is extracted, with or without the flag, and a volume that goes missing during a run stops it as a failed read. With `--verify-first`, the damage is listed before the confirmation and before anything is removed. An archive that holds an entry named `hatchzip-damaged-entries.txt`, or an entry named like another one plus `.damaged`, refuses the flag. The desktop app has no setting for it, and does not continue an extraction that was run with it: such an extraction is completed from the command line.
+
+### Salvage a cut-off ZIP
+
+A ZIP keeps its index, the central directory, at the very end. When a download stops early, that index is the part that is missing, and archivers refuse the whole file ("unexpected end of archive"), though most of its entries are there. HatchZip refuses it too, and says that `--salvage` may help:
+
+```sh
+hatchzip extract partial.zip --salvage
+```
+
+With `--salvage`, the archive is read from the front, one local header after another, the way it was written. An entry is written out only when its header, its name and all of its data are in the file and its CRC-32 matches. Stored and deflated entries are decoded. When the header has no sizes, because the writer put them in a data descriptor after the data, the end of a deflated entry is where its stream ends and the descriptor there must match; for a stored entry, it is the first descriptor whose CRC-32 and sizes match the bytes before it. ZIP64 sizes are read from the header's ZIP64 field. A damaged entry in the middle does not stop the scan: the next header is where the entry's sizes say, or, when the sizes are unknown, the next one found by its signature.
+
+```
+Salvaged 2 files (300.0 KB) and 1 folder into partial.
+1 entry could not be salvaged:
+  d/b.txt (at byte 300242): the archive ends inside it
+The archive ends at byte 301000 without its index (central directory), so entries stored after that point are not in the file.
+This list is also in partial/hatchzip-damaged-entries.txt.
+The archive was not modified.
+```
+
+What is skipped is listed, on screen and in `hatchzip-damaged-entries.txt` in the output folder: entries the file ends inside, entries whose data does not decode or fails its CRC-32, encrypted entries, entries in another method (bzip2, zstd, LZMA and so on), and stretches of bytes that are not an entry header. Nothing of a skipped entry is written, not even under another name. The run exits with status 6 when anything was skipped, and also when the file ends before the index, since entries stored after that point are gone without a name to list. It exits with 0 only when every entry was written and the scan reached the index.
+
+The archive is opened for reading only and never changed, so `--salvage` always keeps it, and it cannot be combined with `--only`, `--replace`, `--skip-existing`, `--skip-damaged`, `--verify-first` or `--nested`. Each file is written under its name plus `.hatchzip-part`, flushed, and only then renamed to its own name, and nothing in the output folder is ever replaced: an entry whose path is taken is listed as skipped. Names are checked as in any extraction: a name that would leave the output folder (`../`), one this system cannot create, and a path through a link are refused and listed. Files get their modification time, but not the permissions and link types that only the missing index records, so a symbolic link comes out as a small file holding its target. Before each file, the free space must exceed `--keep-free` plus the file's size when the header gives it. Salvage reads one file: a split set's parts are not joined.
+
+### Extract some entries
+
+```sh
+hatchzip list game.zip
+hatchzip extract game.zip --only docs --only bin/tool.exe
+```
+
+`--only` takes a path as `list` shows it: a file, or a folder with everything inside it. Only those entries are extracted, with the folders above them; nothing else is written. `--only` implies `--keep-archive`, since the entries left out stay in the archive, so the archive is left byte for byte as it was and the space check counts only the selected files. A path that is not in the archive is refused before anything is written.
+
+A hard link brings its target along, since the link is made from the extracted target. A symbolic link is extracted as it is, even when what it points to is left out. An interrupted run resumes with the same entries, with or without `--only`; resuming with entries that are not part of the selection is refused. It takes one archive at a time.
+
+### Extract over existing files
+
+```sh
+hatchzip extract patch.zip -o "D:\Games\Foo" --replace
+```
+
+HatchZip does not overwrite files. When a file the archive contains already exists in the output folder, extraction is refused before anything is changed, unless `--replace` or `--skip-existing` is given, as for a game patch or a mod extracted over an installed game. In the desktop app, HatchZip asks about each file instead: **Replace**, **Skip**, which keeps the existing file, or **Keep both**, which adds the archive's copy beside it as `name (2).ext`, with an option to do the same for the rest.
+
+When the archive is removed during extraction, a skipped file's copy in the archive is not kept: it is extracted, then discarded, and the existing file stays.
+
+With `--replace`, before anything is extracted, every existing file or link at the path of a file in the archive is moved into a `.hatchzip-replaced` folder inside the output folder, keeping its relative path. The move is a rename on the same disk, so it needs no extra space and no data is copied; a link is moved, never followed. The replaced files are deleted when the extraction completes, and the ones to keep are moved back. The space plan is unchanged: the replaced files keep their space until the end.
+
+- An interrupted run resumes as usual, with or without `--replace`: the progress file records that files were moved aside.
+- `hatchzip restore` moves the replaced files back to where they were. An extraction in place is the exception: a file already extracted there is no longer in the archive, so the file it replaced stays in `.hatchzip-replaced`, and restore says how many did. With `--keep-archive`, every replaced file goes back.
+- A folder is never replaced: a folder where the archive has a file, or a file where it needs a folder, is refused as before. So is a link on the way to any path, and an archive that contains `.hatchzip-replaced` itself.
+
+### Several archives
+
+```sh
+hatchzip extract a.zip b.7z c.tar.gz
+```
+
+The archives are extracted one after another, each into its own folder, or all into the folder given with `-o`. The space for each one is checked just before it starts, so the space one archive frees is available to the next. The first archive that does not complete stops the run, and HatchZip lists which archives were extracted, which one stopped and whether its progress is saved, and which were not started; the exit status is that archive's. `check`, `test` and `list` also take several archives, go through all of them, and exit with the status of the first one that did not succeed. Naming every volume of a split archive, as a shell pattern like `game.7z.*` does, counts as that archive once.
+
+### Passwords
+
+For an encrypted archive, HatchZip asks for the password with hidden input and proves it on one file before anything is deleted. With several archives, a password typed at the prompt is tried first on each next encrypted archive, so archives that share a password are asked for once; the prompt comes back only for an archive it does not open. That password is kept in memory for the one command and never written anywhere, so a resumed run asks again.
+
+Without a terminal, the password comes from one of these, and only one can be given:
+
+```sh
+hatchzip extract a.zip b.7z --password-file ~/.config/backup-pass   # first line of a file
+printf '%s\n' "$PASS" | hatchzip extract a.zip --password-stdin --yes # first line of standard input
+HATCHZIP_PASSWORD="$PASS" hatchzip extract a.zip --yes               # environment variable
+hatchzip extract a.zip --password 'secret'                          # visible to other programs
+```
+
+Each is used for every archive of the command, and the line ending of the first line is dropped. On Linux and macOS, `--password-file` refuses a file that every user of the computer can read; `chmod 600` it. With `--password-stdin` HatchZip never prompts, so a wrong password ends the run with status 5, and extraction needs `--yes` or `--keep-archive`, since standard input can no longer confirm it. `--password-file` and `--password-stdin` take precedence over `HATCHZIP_PASSWORD`.
+
+### Archives inside an archive
+
+```sh
+hatchzip extract bundle.zip --nested
+```
+
+With `--nested`, once the archives given are extracted, HatchZip looks among the files they wrote for archives and extracts those too, each into its own folder next to it. A file counts as an archive only when its name has an archive extension and its contents start with that format's signature, so a `.jar` or a `.docx` is left alone. It goes one level deep: archives inside those are not looked for. A split set counts once, by its first volume. Only files the run wrote are considered, never files that were already in the output folder.
+
+HatchZip lists the archives it found and asks once before extracting them, since each one is removed during its extraction; `--yes` skips the question. With `--keep-archive`, they are kept too and nothing is asked. As with several archives, the first one that does not complete stops the run. The desktop app does not have this option.
+
+### From a pipe
+
+A tar, `.tar.gz`, `.tar.bz2`, `.tar.xz` or `.tar.zst` can be extracted from standard input as it downloads, so the archive is never stored on disk and only the extracted files need space:
+
+```sh
+curl -L https://example.com/src.tar.gz | hatchzip extract - -o src
+```
+
+HatchZip does not open the URL: the pipe brings the bytes. The format is told from the first bytes, and without `-o` the files go into the current folder. A ZIP or 7z keeps its index at its end, which a pipe delivers last, so it is refused with nothing written; save it to a file and extract that.
+
+A pipe cannot be resumed. Each file is written under its name plus `.hatchzip-pipe`, flushed, and only then renamed, so a file under its own name is always whole. Anything already at an entry's path is kept as it is and listed at the end. If a run stops (`Ctrl+C`, a dropped connection, a full disk), the same command downloads the stream again and adds only what is missing, without touching the files already there.
+
+The size of a stream is not known before it ends, so there is no space plan. Before each file, its size from the tar header plus `--keep-free` is checked against the free space. The run stops with status 3 at the first file that does not fit, or when the disk fills while a file is being written, and keeps the files before it. A stream that ends before the tar's end marker, or whose compression does not decode to its end, exits with status 4.
+
+### From a URL
+
+HatchZip itself never touches the network. To extract an archive straight from a URL, [HatchZip Link](https://github.com/xevrion/hatchzip-link) is a separate tool built on the same engine: it checks whether the archive fits before downloading it, resumes an interrupted download, verifies it, then extracts it in place.
+
+```sh
+cargo install hatchzip-link
+hatchzip-link --check https://example.com/dataset.zip -o data
+hatchzip-link https://example.com/dataset.zip -o data
+```
+
+### Stop and resume
+
+Press `Ctrl+C` and HatchZip finishes the files it is writing, saves its progress and exits. A second `Ctrl+C` quits immediately, which is also safe. To continue, run the same command again:
+
+```sh
+hatchzip extract game.zip
+```
+
+The same applies after a crash, a power cut, or running out of space because something else filled the disk. Progress lives in small files next to the archive: `game.zip.hatchzip` and `game.zip.hatchzip-tail`, and `game.zip.hatchzip-folders` when the archive's folders have permissions or times to set. **Do not delete them while an extraction is unfinished**: they hold the archive's index, which is no longer inside the archive itself.
+
+Anyone who supplies an archive could also supply progress files next to it, so HatchZip follows them only to the archive's own files, and only for an extraction started on this computer. Every extraction notes its output folder in your user profile, outside the archive's folder, so a resume on the same computer needs no options, and progress files without that note are refused. That includes an extraction HatchZip 0.1.5 or earlier started in the default folder, before the note existed, and one started on another computer: delete its progress files if you did not start it, or finish it with the release or computer that started it. An archive that holds files named like progress files is refused.
+
+### Stop for good
+
+To give up on an unfinished extraction instead, restore the archive:
+
+```sh
+hatchzip restore game.zip
+```
+
+What is left of the archive becomes a normal archive again, holding exactly the entries not yet extracted, which 7-Zip, WinRAR, `unzip` or `tar` open as usual. The files already extracted stay in the output folder. Restore only appends a new index, so it needs only the free space that index takes, and if it is interrupted, running it again finishes it.
+
+### List and test
+
+```sh
+hatchzip list game.7z    # what's inside, with sizes
+hatchzip test game.7z    # read every file and verify its checksum, writing nothing
+```
+
+Plain tar has no checksums for file contents, so `test` on a tar only proves every file can be read in full.
+
+### File names from Japanese, Chinese, Korean and Russian systems
+
+ZIPs made by Windows Explorer, WinRAR and older tools on Japanese, Chinese, Korean or Russian Windows store names in the system's code page without saying so. Most tools read such names as CP437 and show garbled text. HatchZip looks at every such name in the archive together and reads them as CP932 (Shift-JIS), GBK, Big5, EUC-KR or CP866 when the names leave no doubt; otherwise it keeps CP437, as before. Names marked as UTF-8, or carrying an Info-ZIP Unicode Path field that matches them, are always read as UTF-8. `check`, `extract` and `list` say which encoding was used when it is not CP437.
+
+To choose the encoding yourself:
+
+```sh
+hatchzip list old.zip --name-encoding cp932
+hatchzip extract old.zip --name-encoding gbk
+```
+
+`--name-encoding` takes `cp437`, `cp932` (or `shift_jis`), `gbk` (or `cp936`), `big5` (or `cp950`), `euc-kr` (or `cp949`), `cp866`, `cp1251` and `utf-8`. An interrupted extraction resumes with the encoding it started with, and refuses a different one. The desktop app detects the encoding the same way, but cannot change it yet.
+
+### Pack a folder into a ZIP
+
+`pack` writes a new ZIP from a folder. Every run names one of two modes. `--keep-source` keeps the folder unchanged, so free space is required for the whole archive. `--remove-sources` removes each file once it is safely in the archive, for a folder there is no room to copy; see [Pack a folder there is no room to copy](#pack-a-folder-there-is-no-room-to-copy). Neither is a backup: an archive on the same disk as its files is one copy of them, and after `--remove-sources` it is the only copy.
+
+```sh
+hatchzip pack old-site --keep-source --check            # what would be packed, and the space it needs
+hatchzip pack old-site --keep-source -o old-site.zip    # pack it; old-site is kept unchanged
+hatchzip pack old-site --keep-source --store            # store files without compressing them
+hatchzip pack old-site --keep-source --level 9          # deflate level, 1 (fastest) to 9 (smallest)
+```
+
+Every file, folder (empty ones included) and symbolic link inside the folder becomes an entry, with its path relative to the folder, its modification time and its Unix permissions. Files are compressed with deflate at level 6 unless `--store` or `--level` is given, and a file deflate would make larger is stored. ZIP64 is used where a file, the archive or the number of entries needs it. Without `-o`, the archive is the folder's name plus `.zip`, next to the folder. Before the archive gets its name, it is read back with the reader extraction uses, and every entry must come back at the path it was packed from, so HatchZip extracts the result in place like any other ZIP. 7-Zip, Info-ZIP `unzip`, `bsdtar`, macOS `ditto` and Python's `zipfile` read it too, ZIP64 included; Windows Explorer has not been tried yet.
+
+The archive is written as `old-site.zip.hatchzip-pack-part`, locked, flushed to disk, its index read back, and only then renamed to `old-site.zip` with a rename that never replaces a file, so an interrupted run or a crash never leaves a partial archive under the name given. The next run removes the leftover file, if it is empty or starts as a ZIP does and no other run holds it; any other file at that name is left alone and the run refused. An existing file is never overwritten. `Ctrl+C` stops the run and removes the partial archive.
+
+Refused before anything is written:
+
+- an archive inside the folder being packed;
+- the root of a drive, a mount point, the system's own folders (such as `/usr`, `/System`, `C:\Windows`, `Program Files`) and the home folder taken whole, or a folder that holds one of them; a folder inside the home folder is fine;
+- another drive mounted inside the folder, and on Windows junctions and reparse points other than symbolic links;
+- cloud placeholders whose data is not on the disk (OneDrive Files On-Demand and offline files on Windows, iCloud Drive placeholders on macOS);
+- devices, pipes and sockets, names that are not valid Unicode, and files named like HatchZip's progress files;
+- names that would not come back under the same name: a backslash, which ZIP readers take for a folder separator, a colon (a `/` in a Finder name), which they take for a drive, and names extraction refuses on this system.
+
+A symbolic link is stored as a link and never followed. Links whose targets are outside the folder, such as `/etc/hosts` or `../../elsewhere`, are stored as they are and listed, since the archive does not hold what they point to. With `--keep-source`, hard links are packed as separate files.
+
+`--check` lists the counts, the free space, and the most space the archive can take, which is the files' total size plus headers, since files that are already compressed don't shrink (at level 1, up to an eighth more, the most its fast encoder can grow incompressible data). It writes nothing, and exits with status 3 when that most does not fit.
+
+### Pack a folder there is no room to copy
+
+`pack --remove-sources` removes each file from the folder once it is safely in the archive, so the folder and its archive never have to exist in full at the same time. Free space is required for the largest file, the archive's index and the journal, not for the whole archive. **It removes your files**, directly and not to the trash, and when it is done the archive is the only copy. **This is not a backup.** Keep another copy of anything you cannot replace.
+
+```sh
+hatchzip pack old-site --remove-sources --check    # what it would do and need; changes nothing
+hatchzip pack old-site --remove-sources            # asks for the folder's name, then packs and removes
+hatchzip pack --restore old-site.zip               # stop for good and put the files back
+hatchzip pack --finish old-site.zip                # stop where it is; nothing more is removed
+```
+
+In a terminal the run says that the files are permanently removed and that the archive becomes the only copy, and goes ahead only when the folder's name is typed. `--yes` skips the question and is required outside a terminal.
+
+It works in batches sized to the free space:
+
+1. A batch of files is compressed into `old-site.zip.hatchzip-packing` and flushed to disk.
+2. Every entry of the batch is read back from the archive, decoded, and compared byte for byte with its file, read again.
+3. The journal `old-site.zip.hatchzip-pack` records the batch and is flushed.
+4. Only then are the batch's files removed, each only if it is still the file that was compared.
+
+When everything is packed, the index is written and read back, the archive gets its name, and the folders left empty are removed. After `Ctrl+C`, a crash or a full disk, run the same command again: it resumes from the journal, and compares every file an interrupted batch had not yet removed with the archive before removing it. Do not delete the two `old-site.zip.hatchzip-pack*` files while a pack is incomplete; the one ending in `-packing` holds the files already removed. `pack --restore old-site.zip` stops instead: the archive is completed with what was packed so far and extracted in place back into the folder. The folder is yours and may be in use meanwhile, so the restore never deletes or writes over a file it finds there unless that file holds exactly the bytes the archive holds for that name. A file that changed after it was packed, or that was put there since, keeps its name, and the archive's copy comes back next to it with a number added, as `report (2).pdf`. This holds when the restore is interrupted and run again, however much later.
+
+`pack --finish old-site.zip` stops where the pack is and removes nothing more: the archive becomes a normal ZIP of the files packed so far, and what is still in the folder stays there.
+
+A resume removes files, so it only follows a journal this computer recorded starting, in the profile of whoever started it. If that record is gone (the drive was moved to another computer, another user runs the command, the profile was reset), the pack and a plain `--restore` refuse and remove nothing. `pack --finish old-site.zip` still works, and so does `pack --restore old-site.zip --into old-site`, which names the folder to put the files back into. Neither deletes, writes over or changes anything already in a folder: `--finish` only reads the folder, and `--restore --into` adds the archive's files to it, keeps every file it finds there as it is (one that differs gets the archive's copy next to it, as `report (2).pdf`), and sets permissions and times only on the folders it creates. If the folder was moved, `pack --finish old-site.zip --into <folder>` names where it is now.
+
+Every file is read twice, once to compress it and once to compare it, and the archive is read back once. A file that changes while it is packed or cannot be read is left in the folder and listed at the end. So is, on Windows, a file another program holds open: one it does not share for reading is not packed, and one it does not share for deletion is packed and stays. The exit status is then 1, as it is for a file `--keep-hard-links` kept: 0 says the folder went into the archive whole. Status 3 from a disk that filled during the run does not mean nothing changed: the batches before it are packed and their files removed, and the same command goes on once space is free.
+
+Refused before anything is touched, besides what every pack refuses:
+
+- an archive on another drive than the folder, and a folder on a network or FUSE file system;
+- a folder on FAT or exFAT, which keep a file's time too coarsely to tell that it changed, and on Windows a folder on anything but NTFS or ReFS, the two known to keep the journal ahead of the removals it covers across a power cut;
+- a folder inside iCloud Drive, `~/Library/CloudStorage` or a folder OneDrive names, where removing a file can remove it from the cloud;
+- files with other hard links, unless `--keep-hard-links`, which packs them and keeps them;
+- anything, the folder itself included, with extended attributes (resource forks, Finder tags and comments, the mark of a downloaded file), access control lists, file flags (those `chattr` sets on Linux too), Windows attributes such as hidden or read-only, or alternate data streams, which a ZIP does not hold, unless `--drop-metadata`, which packs it without them and says, in `--check` and before the run, how many items lose each kind;
+- files that take much less room on disk than they hold (sparse files, or ones the file system compresses), since they extract back in full, unless `--allow-sparse`;
+- names in one folder that differ only in case where extraction would refuse them, symbolic links on Windows (extraction writes them back as text files there), and an archive that could pass 4 GiB on FAT;
+- too little free space for the largest file.
+
+Not kept for any file, and said by `--check` and before the run: creation and access times, the fraction of a second of a modification time, a link's own time and permissions, owners and groups, and setuid, setgid and sticky bits. The packed folder's own permissions and time come back with `--restore`, not with a later extraction, which makes the folder anew. `--keep-free` (2 GB unless given) is the space the run never uses.
+
+What it cannot guarantee:
+
+- On Linux and macOS, nothing keeps another program from writing to a file while it is packed. A change that alters the file's size or its times is noticed and the file kept. A change that alters neither is not, and a file renamed over a source in the instant between its last check and its removal is removed in its place.
+- A flush is as good as the drive's own promise that the data is on it. The comparison reads the archive back through the system, which may answer from memory. Only process kills are tested, not power cuts.
+- Sync folders are recognised by where they are: iCloud Drive, `~/Library/CloudStorage`, and the folders OneDrive names in its environment variables. Desktop and Documents kept in iCloud, and on Windows folders carrying the attributes of cloud files, are looked for too, but that could not be tried against a live sync client. Dropbox, Google Drive and others in a folder of their own are not recognised. Do not pack inside a synced folder.
+- Snapshots (Time Machine, APFS, Volume Shadow Copy, btrfs, ZFS) keep removed files, so space may not be freed. The run then stops when the next file does not fit, with everything packed so far kept.
+
+[How it works](docs/how-it-works.md#removing-sources) has the journal, the order of every step and what the tests kill.
+
+### Machine-readable output (JSON)
+
+The `list` and `check` commands support `--json` for scripts and other tools:
+
+```sh
+hatchzip list game.zip --json
+hatchzip check game.zip --json
+```
+
+Both commands emit one JSON document on stdout, using the same top-level envelope. The following is an example of a successful `list --json` result. A `check --json` result uses `space_plan` instead of `entries`:
+
+```json
+{
+  "version": 1,
+  "archives": [
+    {
+      "archive_path": "game.zip",
+      "state": "fresh",
+      "format": "zip",
+      "archive_size_bytes": 123456,
+      "entry_count": 1,
+      "remaining_uncompressed_size_bytes": 4096,
+      "entries": [
+        {
+          "path": "readme.txt",
+          "kind": "file",
+          "size_bytes": 4096,
+          "mode": null,
+          "modified_at": null,
+          "encrypted": false,
+          "hard_link_target": null
+        }
+      ],
+      "error": null
+    }
+  ]
+}
+```
+
+`version` identifies the JSON schema. `archives` contains one result for each distinct archive, in input order. A split archive appears once, with `archive_path` naming its first volume.
+
+The archive metadata fields are:
+
+| Field | Meaning |
+|---|---|
+| `archive_path` | Archive path, or the first volume of a split archive |
+| `state` | `fresh` or `resuming`; `null` when the archive could not be opened |
+| `format` | Archive format, or `null` when unavailable |
+| `archive_size_bytes` | Original archive size in bytes; `null` when resuming or unavailable |
+| `entry_count` | Number of entries still to extract |
+| `remaining_uncompressed_size_bytes` | Uncompressed size still to extract, in bytes |
+
+The `format` field can be `zip`, `split-zip`, `7z`, `tar`, `tar.gz`, `tar.bz2`, `tar.xz`, `tar.zst`, or `rar` when RAR support is enabled.
+
+Fields that are unavailable are present as `null`, rather than omitted. For a resumed archive, `entry_count` and `remaining_uncompressed_size_bytes` describe only the entries and data still to extract. The original archive size is not reported because parts may already have been removed.
+
+`list --json` adds an `entries` array. Each entry has:
+
+| Field | Meaning |
+|---|---|
+| `path` | Safe archive member path, using `/` separators |
+| `kind` | `file`, `directory`, `symlink` or `hard_link` |
+| `size_bytes` | The size recorded by HatchZip's archive model, in bytes |
+| `mode` | The mode as the archive stores it, as an integer, or `null` when unavailable. ZIP usually includes the file-type bits (`33188` for a plain file); tar usually stores only the permission bits (`420`) |
+| `modified_at` | Modification time in RFC 3339 UTC, or `null` |
+| `encrypted` | Whether the entry is encrypted |
+| `hard_link_target` | Target path for a hard link, otherwise `null` |
+
+Paths containing invalid UTF-8 are represented using U+FFFD, the Unicode replacement character, matching the paths HatchZip extracts.
+
+`size_bytes` reports the archive model's value without estimating or recalculating it. Its meaning can depend on the format and entry type. TAR and RAR directory entries have a size of zero. TAR symbolic links use the byte length of their target path. TAR hard links use the target file's size when it can be found, otherwise zero. ZIP and 7z report the size supplied by their respective archive readers.
+
+`check --json` adds a `space_plan` object:
+
+| Field | Meaning |
+|---|---|
+| `needed_bytes` | Space required by the selected extraction mode |
+| `available_bytes` | Usable available space |
+| `reserved_bytes` | Space reserved by `--keep-free` |
+| `fits_in_place` | Whether extraction fits while removing the archive |
+| `fits_with_archive_kept` | Whether extraction fits while keeping the archive |
+| `in_place_refusal_reason` | Why in-place extraction is unavailable, or `null` |
+
+A fit field is `null` when that extraction mode cannot be selected. For example, a resumed extraction must continue in the mode recorded in its journal, so the alternative mode is `null`. An orphaned archive has no remaining space plan and reports `space_plan: null`.
+
+When in-place extraction is refused, `check --json` exits with code `1`, sets `in_place_refusal_reason`, and leaves the archive result's `error` field as `null`. The archive can still be extracted with `--keep-archive` when that mode is supported.
+
+For a partially extracted archive, `check --json` has a `damaged_entries` list: the entries an earlier run went past with `--skip-damaged`, empty when there are none. It is `null` for an archive nothing was extracted from and for one that could not be read. Each object has `path`, `size_bytes`, `saved_bytes`, `saved_path` (the path plus `.damaged`, relative to the output folder, or `null` when nothing was saved) and `reason`: `checksum` (every byte decoded, the checksum does not match), `decode` (decoding stopped partway) or `after_damage` (it follows data that could not be decoded in the same solid block), and `reread_from_byte`: 0 when the whole entry was decoded a second time, otherwise the byte of the entry from which it was, for an entry whose archive bytes before that were already freed.
+
+`check --json` also has a `solid_blocks` list, with one object for every 7z solid block of 512 MiB of output or more, in archive order. It is empty for every other archive. It is `null` whenever `space_plan` is `null`, and with `--keep-archive` (or when resuming a run that keeps the archive), where the blocks are not searched: a kept archive is never released, so the list has no bearing on it. It describes the archive only: a solid block is released once it is fully extracted, whatever the list says.
+
+Searching a block means reading its packed data from the start, so `check` spends at most one second per archive on it. A block it could not finish in that time is reported as searched in part: `restart_points_complete` is `false`, and `restart_points` counts only the part that was searched. Whether the search finishes depends on the block's size and on how fast the disk reads it, so the same archive can give a complete answer on one run and a partial one on another.
+
+| Field | Meaning |
+|---|---|
+| `packed_size_bytes` | The block's size in the archive |
+| `uncompressed_size_bytes` | The size of the files the block holds |
+| `method` | The block's compression methods, such as `LZMA2` or `BCJ_X86 LZMA2` |
+| `restart_points` | Places inside the block where decoding could begin with nothing saved: LZMA2 chunks that reset the dictionary. `null` when the block was not searched. When `restart_points_complete` is `true`, all the block has (`0` when it has none). When it is `false`, the ones in the part that was searched: the block has at least that many |
+| `restart_points_complete` | `true` when the search reached the block's end, `false` when it stopped at the time limit, `null` when the block was not searched |
+| `searched_uncompressed_size_bytes` | How much of the block's output the search covered, counted from the block's start: `uncompressed_size_bytes` when the search is complete, less (down to `0`) when it is not, `null` when the block was not searched |
+| `max_restart_spacing_bytes` | The most output between two neighbouring restart points, counting the block's start and end. `null` when there are no restart points, and whenever `restart_points_complete` is not `true`: the widest gap may lie in the part that was not searched |
+| `no_restart_points_reason` | `null` when restart points were found. Otherwise `no_dictionary_resets` (LZMA2 written in one piece), `lzma`, `filter`, `bcj2`, `encrypted`, `other_method`, `invalid_chunks`, `too_many_chunks`, `read_error` or `time_limit` (the search stopped at the time limit before it found one, which does not mean the block has none); see the [format notes](docs/formats.md#7z-solid-blocks) |
+
+Each archive result has an `error` field containing an error message or `null`. If one archive in a multi-archive command cannot be read, the other results are still emitted. The command continues through the inputs and exits with the status of the first archive that did not succeed.
+
+JSON output is written only to stdout. Progress messages and errors are written to stderr. Existing exit codes are preserved, including exit code `3` for insufficient disk space.
+
+### Exit status
+
+| Code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | Failure. If extraction had started, progress is saved. |
+| 2 | Invalid command line |
+| 3 | Not enough free space. Nothing was changed, except by `pack --remove-sources` when the disk fills during the run: the batches before that are packed and their files removed from the folder. That progress is saved, and the same command goes on once space is free. |
+| 4 | The archive is damaged. Nothing was deleted. |
+| 5 | The archive is password protected and no correct password was given. |
+| 6 | The extraction completed, but with `--skip-damaged` it went past damaged entries, which are listed, on screen and in `hatchzip-damaged-entries.txt` in the output folder, and were not extracted whole. With `--salvage`: entries were skipped, listed the same way, or the archive ends before its index. |
+| 130 | Paused with Ctrl+C. Run the same command to continue. |
+
+With several archives, the status is that of the first archive that did not succeed.
+
+### Using HatchZip from AI agents
+
+[skills/hatchzip/SKILL.md](skills/hatchzip/SKILL.md) is an agent skill for Claude Code and other agents that read the Agent Skills format. It tells an agent to reach for HatchZip when an archive won't fit, to run `hatchzip check --json` first, to keep the archive when there is room, and to ask you before extracting in place, since that removes the archive. To install it in Claude Code, as a plugin that updates with HatchZip:
+
+```
+/plugin install hatchzip --marketplace xevrion/hatchzip
+```
+
+On Claude Code before 2.1.275, run `/plugin marketplace add xevrion/hatchzip`, then `/plugin install hatchzip@hatchzip`. To copy the skill by hand instead, or for another agent that reads skills from a folder:
+
+```sh
+mkdir -p ~/.claude/skills/hatchzip
+curl -fsSL https://raw.githubusercontent.com/xevrion/hatchzip/main/skills/hatchzip/SKILL.md -o ~/.claude/skills/hatchzip/SKILL.md
+```
+
+The skill only tells the agent how to use HatchZip; the agent still needs the `hatchzip` command (see [Installation](#installation)) and asks for it if it's missing.
+
+## Is HatchZip safe
+
+HatchZip destroys the archive as it extracts, so it is built around never losing a file that has not safely landed on disk.
+
+- **Nothing changes until the plan fits.** The space check runs before the first byte is touched, and it replays the whole extraction to find the moment that needs the most free space, not just the total.
+- **A file is written, flushed to the physical disk and renamed into place before the part of the archive holding it is cut off.** A crash at any point leaves either the file or its bytes in the archive, never neither.
+- **A file is read back before its bytes are cut.** After the flush, each file is opened again by its path and compared with what was written. A file that antivirus software blocked or quarantined, that another program removed or changed, or that does not read back as written stops the run before anything more is cut, and the message says what the archive still holds. For a file extracted whole that is all of it, and running the same command again extracts it again. A large file that frees its archive bytes while it is written keeps only what was written since its last resume point in the archive, so the file on disk has to be in place for the next run to go on. If antivirus software took or blocked a file and you trust the archive, allow the file or exclude the output folder in your antivirus software, then run the same command again. If you do not, `hatchzip restore` makes what is left a normal archive again, unless a large file was partly extracted, which has to be finished. This catches a file removed or changed before its bytes are cut, not one removed afterwards.
+- **Damage stops the run where it is.** Every file's CRC-32 is checked as it is extracted. A damaged file is not written, and it stays in the archive along with everything before it. Going past it takes `--skip-damaged`, which is never applied unasked, and even then a damaged file is never written under its own name (see [Damaged entries](#damaged-entries)).
+- **A SHA-256 you give is checked first.** With `--sha256 <hex>`, the archive is read once in full, with a progress bar, and the run stops with nothing modified if the hash differs, which usually means a partial or different download.
+- **A checksum file next to the archive is checked first.** Without `--sha256`, when `<archive>.sha256`, `SHA256SUMS` or `sha256sums.txt` in the archive's folder lists the archive by name, the archive is read once and compared with it before anything changes, and a mismatch stops the run with nothing modified. The file is only ever a reason to stop: a match skips no other check, and it says nothing about who made the archive, since anyone who can replace the archive can replace the file next to it. Not asked for an extraction that is resumed, including the resume `--wait-for-space` starts once space is free, nor by `--salvage`, which only reads an archive known to be incomplete. `--no-checksum-file` skips it. MD5 and SHA-1 files are not read.
+- **An `.sfv` file is checked first.** When one named after the archive is next to it, as split downloads often have, every volume is checked against it before anything changes. A damaged or missing volume stops the extraction with nothing modified.
+- **Hostile archives are refused before anything is deleted:** paths that escape the output folder, entries that overlap each other, entries that appear twice, names that differ only in case on a destination not known to keep them apart, and links where other entries need a folder. Setuid and setgid bits are never restored, and symlinks are created only after every regular file is written, so nothing can be written through one. Progress files found next to an archive are checked the same way: they may only name that archive's own volumes and links inside the output folder.
+- **A hard-linked archive is left alone.** Shrinking a file shrinks it under every name it has, so an archive or volume with another hard link is refused in place before anything changes. `--keep-archive` still extracts it.
+- **A kept archive stays as it was.** With `--keep-archive`, the code that shrinks, frees or deletes archive bytes refuses to run for the whole extraction, and its progress file has a format older versions refuse, so none of them can resume it in place.
+- **A replaced file is never deleted early.** With `--replace`, existing files are moved aside, and the moves flushed to disk, before the first file is extracted, and they are deleted only when the extraction completes. The progress file records the move in a format older versions refuse, since they would not put the files back.
+
+What it cannot protect against: if the download itself is damaged, the files before the damaged spot are extracted and the archive is partly gone. Use `--verify-first` when the archive can't be downloaded again and has no `.sfv` file. A run that stopped at damage can be turned back into an archive with `restore` (unless it stopped inside a large entry whose archive bytes were already being freed), or taken past the damage with `--skip-damaged`, which saves what decodes of the damaged files and then removes their data from the archive with the rest. On btrfs or APFS, space held by a snapshot that includes the archive is not freed until the snapshot is deleted.
+
+### Antivirus warnings
+
+HatchZip does not connect to the network. It has no networking code and no networking library, and CI fails if an HTTP, TLS or socket crate enters the dependency tree ([deny.toml](deny.toml)). It collects nothing and sends nothing.
+
+The Windows release files are not code-signed yet, and some antivirus engines that score files by machine learning or behaviour flag new, unsigned programs. From 0.1.12 the macOS downloads are signed with a Developer ID and notarized by Apple. On VirusTotal, the v0.1.3 Windows setup is flagged by 4 of 70 engines, all heuristic or machine-learning scores; Microsoft Defender reports it clean. What sandboxes list is what any installer does: it writes program files, adds the right-click menu and "Open with" entries, and runs Inno Setup's helper process. Windows code signing is planned through the [SignPath Foundation](https://hatchzip.dev/code-signing.html).
+
+To check that a download is genuine, compare its SHA-256 with the `.sha256` file next to it, or verify that this repository's release workflow built it:
+
+```sh
+gh attestation verify HatchZip-x64-setup.exe --repo xevrion/hatchzip
+```
+
+[Verify your download](https://hatchzip.dev/verify.html) has the commands for every system and the checksum of every release file, each with its VirusTotal report. Or build it yourself: `cargo install hatchzip`.
+
+## Supported formats
+
+| Format | Status | Freed in steps of |
+|---|---|---|
+| ZIP, ZIP64, self-extracting `.exe` ZIPs | Supported. Tested: Stored, Deflate, Deflate64, bzip2, LZMA, PPMd, XZ and Zstandard, including archives made by 7-Zip itself, and entries past the 4 GiB mark. Names not marked as UTF-8 are read in the code page they were written in; see [File names](#file-names-from-japanese-chinese-korean-and-russian-systems). | One file |
+| 7z, solid and non-solid | Supported. Tested with archives made by 7-Zip 25.01: LZMA2 (its default), LZMA, BCJ with LZMA2, bzip2, Deflate and PPMd; Zstandard with an archive made by py7zr, since 7-Zip has no Zstandard coder for the 7z format; and LZ4 and Brotli with archives made by 7-Zip ZS 25.01, the 7-Zip build that adds those coders. A coder this build has no decoder for is refused before anything is touched. | One solid block |
+| tar (uncompressed) | Supported, including long names, symlinks and hard links | One file |
+| `.tar.gz`, `.tgz` | Supported, including multi-member gzip (`bgzip`, `pigz -i`) and split `.tar.gz.001` sets. Extracted from the front, freeing the compressed bytes behind the decoder where the filesystem can punch holes; every gzip CRC-32 and length is checked before anything is touched. Tested with archives from GNU tar with gzip, and pigz. Elsewhere (FAT32, exFAT) it still extracts and resumes, but needs room for the archive and every file at once, and `check` says so. | 256 MiB of output |
+| `.tar.bz2`, `.tbz2`, `.tbz` | Supported, including concatenated bzip2 streams and split `.tar.bz2.001` sets. Extracted from the front, freeing bytes at CRC-checked block boundaries where hole punching is available. Every block and combined stream CRC is checked before anything is touched. Damage and a bare bzip2 file without a tar are refused before extraction. On FAT32 and exFAT it needs room for the archive and every file at once. | 256 MiB of output |
+| `.tar.xz` | Supported when the xz stream holds more than one block, which is xz's multithreaded default and what `xz -T4 -6 --block-size=8MiB` writes. Each block is decoded on its own and its CRC-32 or CRC-64 checked; an LZMA2 dictionary is not carried between blocks, so a point needs no window. A one-block archive (`xz -T1`) is refused in place, since nothing can be freed while it decodes, and extracts with `--keep-archive`. Refused before anything is touched: SHA-256 or unknown checks, unknown filters, concatenated xz streams, and dictionaries over 1 GiB. A stream with no checks (`--check=none`) is refused in place, since damage inside it could not be caught before the bytes are freed, and extracts with `--keep-archive`. | 256 MiB of output |
+| `.tar.zst`, `.tzst` | Supported when the zstd stream holds more than one frame, as `pzstd` and concatenated files write. Each frame is independent and decoded on its own, with its XXH64 checksum verified before the frame behind it is freed, so a point needs no window. Skippable frames are skipped, including the one `pzstd` writes before every frame and the seekable format's table. The `zstd` CLI writes one frame even with `-T0`, so most `.tar.zst` files are refused in place and extract with `--keep-archive`. Refused before anything is touched: frames that name a dictionary, and windows over 1 GiB (`--long=31`). A stream whose frames carry no checksum is refused in place, since damage inside it could not be caught before the bytes are freed, and extracts with `--keep-archive`. On FAT32 and exFAT it needs room for the archive and every file at once. | 256 MiB of output |
+| Split archives (`.001`, `.002`, ...) of ZIP or 7z, as 7-Zip makes them | Supported | One file or block; each volume is deleted once emptied |
+| Password-protected ZIP (ZipCrypto and AES) and 7z (AES, including encrypted file lists) | Supported. HatchZip asks for the password, once for several archives that share it, or takes `--password`, `--password-file`, `--password-stdin` or `HATCHZIP_PASSWORD` (see [Passwords](#passwords)), and proves it on one file before anything is deleted. It is never saved, so a resumed run asks again. | Same as unencrypted |
+| One huge solid 7z block | Works, but needs free space for the whole block, as the table above shows. Freeing space inside a block is the same planned technique. | |
+| RAR, RAR 5 and RAR 4, single files and volume sets (`.part1.rar`, `.part2.rar`, ... or `.rar`, `.r00`, ...) | Supported in the release builds, decoded by UnRAR (see [License](#license)); builds without the `rar` feature, such as `cargo install hatchzip`, refuse RAR before anything is touched. Password-protected files work as for ZIP: a RAR 5 password is proven by its check value, a RAR 4 one by decoding the smallest encrypted file, which for a large file can take a while. Archives with encrypted file names ("Encrypt file names", `rar -hp`) need the password even to be listed, and are freed file by file like any other. A large stored file is freed while it is written, as in tar. The desktop app can locate missing volumes in other folders or on other drives. It can keep the volumes or extract in place when the archive and filesystems support it. Refused before anything is touched: links, dictionaries over 4 GB, a volume that cannot be found, or a stray volume after the last. `restore` works, except for archives with encrypted file names, since it takes no password; such an extraction can only be completed. Tested with archives made by RAR 6.24 (RAR 5 and RAR 4) and archives written by the test suite; sets made by WinRAR 7.23 were tested on Windows when RAR support was first written. | One file; a volume once every file that reaches into it is out |
+| Solid RAR | Extracted only while the archive is kept (`--keep-archive`): a solid archive decodes front to back in one pass and UnRAR can't save its state, so it can't be freed as it goes or resumed mid-way. In place, it is refused before anything is touched. | |
+| Native split ZIP (`.z01`, `.z02`, ..., `.zip`), as Info-ZIP `zip -s`, WinZip and WinRAR write it | Supported. HatchZip reads the index in the last part itself, maps every offset in it to its part, and hands the zip library the same index for the joined parts, so decoding, CRC checks, passwords (ZipCrypto and AES) and freeing space inside a large file work as for any ZIP. Any part's name opens the set, `.zip` included. Refused before anything is touched: a part missing, a stray part after the last, the last part on its own, an empty part, an index that points outside its parts, and a part whose entries disagree with the index, such as one from another copy of the archive. `restore` works; once the `.zip` is gone, it writes a new `.zip` holding only the index. Sets on removable media whose parts all have the same name are not handled. The test suite builds sets itself and, where Info-ZIP is installed, with `zip -s`; sets from WinZip and WinRAR are not tested. | One file; a part once every file that reaches into it is out |
+
+## How it works
+
+ZIP, 7z and tar all store their contents as a sequence of independent pieces: files for ZIP and tar, solid blocks for 7z. ZIP and 7z keep their index at the very end. HatchZip saves that index to a side file, then extracts pieces starting from the last one in the archive. After each batch it truncates the archive to where that batch began, which every operating system and filesystem supports; for a split archive, that means deleting whole volumes and shortening one. RAR stores files one after another like tar, so it is freed file by file too, and a volume is deleted once every file reaching into it is out. A `.tar.gz`, `.tar.bz2`, `.tar.xz` or `.tar.zst` is one compressed stream that can only be decoded from the front, so HatchZip extracts it front to back and punches holes in the compressed bytes it has used, at resume points it can restart from after a crash. The full design, including the exact order of writes that makes a crash safe, is in [How it works](docs/how-it-works.md).
+
+## How it is built
+
+HatchZip is written with the help of AI coding assistants, and [AGENTS.md](AGENTS.md) is the rulebook they work under. It is the strict part of the project: the tool deletes its own input, so a change only lands with proof.
+
+- **More than 130 tests run on Linux, macOS and Windows** for every change, in CI on real machines of each kind.
+- **Crash tests kill the process at every step** where it writes a file, saves its progress or cuts the archive, then resume and compare every extracted file byte for byte.
+- **Freeing space is checked, not assumed.** CI fails if ext4, APFS or NTFS do not really give the space back.
+- **Damaged and hostile archives are part of the suite:** paths that escape the folder, overlapping entries, bad CRCs, truncated downloads, wrong passwords.
+- **Every number in this README was measured** on real hardware, and the conditions are written next to it.
+
+Pull requests and bug reports from people are held to the same rules, and are very welcome.
+
+## Star history
+
+<a href="https://star-history.com/#xevrion/hatchzip&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=xevrion/hatchzip&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=xevrion/hatchzip&type=Date" />
+    <img alt="Star history of xevrion/hatchzip" src="https://api.star-history.com/svg?repos=xevrion/hatchzip&type=Date" />
+  </picture>
+</a>
+
+## Sponsor HatchZip
+
+HatchZip is free and open source, and it stays that way: no paywall, no ads and no sponsor logos in the app. Sponsorship pays for part-time maintenance (reviews, releases and support), an independent security review of the code that frees archive space, and new formats such as single-frame `.tar.zst`.
+
+Sponsor through [GitHub Sponsors](https://github.com/sponsors/xevrion), or see [hatchzip.dev/sponsor.html](https://hatchzip.dev/sponsor.html) for every option, including company sponsorship. [SPONSORS.md](SPONSORS.md) has the sponsor policy and the list of sponsors.
+
+## License
+
+HatchZip is licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT), at your option.
+
+RAR archives are decoded by the UnRAR source code, which is freeware under its own [license](LICENSE-UNRAR): free to use for extracting RAR archives, but not to build a RAR compatible archiver. It is compiled in only with the `rar` cargo feature, which is off by default, so `cargo install hatchzip`, the crates on crates.io and distribution builds are open source throughout and need no C++ compiler. The release builds on the [releases page](https://github.com/xevrion/hatchzip/releases) have it on, and every release download includes `LICENSE-UNRAR`.
+
+## Contributing
+
+Bug reports, especially from filesystems and operating systems not covered by CI, are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in HatchZip by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
