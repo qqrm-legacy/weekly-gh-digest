@@ -26,6 +26,17 @@ paths = ['''^data/runs/[^/]+/readme-(?:OpenMOSS_MOSS-Image|t8y2_dbx|nexu-io_open
 regexTarget = "match"
 regexes = ['''^link_token=(?:30cvb14f\-a9b1\-4b12\-adb6\-2ff6d476a227|7a3m2007\-815f\-409b\-9c3d\-a4129f5c058e|b6cs46dc\-acb2\-48ed\-941d\-c45642ead841)"$''']
 
+# The copied UniXNU README advertises a public QQ group invitation. Its
+# busi_data parameter decodes to a payload whose only token is this exact
+# group-join value; it is not a credential of ours.
+# https://github.com/UniXNU/UniXNU/blob/main/README.md
+[[allowlists]]
+description = "Decoded token from the public QQ invitation in the copied UniXNU README"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "match"
+regexes = ['''^token":"pHrlP3uRsvV/23mtN2Qo0HpDfqJr9/eoHGUZZugoTWRqZRaAKOV3NNSX/f7lVbkH"$''']
+
 # The upstream tailcat README publishes these exact WireGuard public keys in
 # ServerPublic examples and the explicitly public output of genkey --client.
 # https://github.com/tailscale/tailcat/blob/main/README.md

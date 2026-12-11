@@ -25,3 +25,13 @@ updates:
       security:
         applies-to: "security-updates"
         patterns: ["*"]
+
+  - package-ecosystem: "rust-toolchain"
+    directory: "/"
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "12:00"
+      timezone: "Europe/Moscow"
