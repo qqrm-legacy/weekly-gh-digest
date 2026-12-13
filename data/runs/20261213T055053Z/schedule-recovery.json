@@ -1,0 +1,15 @@
+{
+  "slot": "daily:2026-12-12",
+  "mode": "daily-digest",
+  "send": true,
+  "llm": true,
+  "reason": "daily-delivery-due",
+  "event": "schedule",
+  "cron": "0 15 * * *",
+  "edition": "daily",
+  "delivery_enabled": true,
+  "daily_delivery_enabled": true,
+  "issue_due_at": "2026-12-12T15:00:00+00:00",
+  "selected_at": "2026-12-13T05:50:53.009948+00:00",
+  "issue_age_seconds": 53453
+}
