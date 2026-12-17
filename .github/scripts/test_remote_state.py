@@ -48,7 +48,8 @@ class RemoteStateTests(unittest.TestCase):
         for error in (urllib.error.URLError('offline'),
                       urllib.error.HTTPError('https://invalid', 403, 'denied', {}, None),
                       TimeoutError()):
-            with patch.object(state.urllib.request, 'urlopen', side_effect=error):
+            with patch.object(state.time, 'sleep'), \
+                    patch.object(state.urllib.request, 'urlopen', side_effect=error):
                 with self.assertRaises(RuntimeError): self.operation('restore')
         for value in ([], 'not state'):
             with patch.object(state, 'api', return_value=remote(value)):
@@ -58,12 +59,36 @@ class RemoteStateTests(unittest.TestCase):
     def test_stale_writer_and_missing_receipt_cannot_overwrite(self):
         with patch.object(state, 'api', return_value=remote()): self.operation('restore')
         for value in (None, remote({'newer': True}, 'new-sha')):
-            with patch.object(state, 'api', return_value=value) as api:
+            with patch.object(state.time, 'sleep'), \
+                    patch.object(state, 'api', return_value=value) as api:
                 with self.assertRaisesRegex(RuntimeError, 'changed since restore'): self.operation('save')
-                self.assertEqual(api.call_count, 1)
+                # Initial GET plus every CAS poll, then refusal.
+                self.assertEqual(api.call_count, 1 + state.CAS_RETRIES)
         state.receipt(self.path).unlink()
         with patch.object(state, 'api', return_value=remote()):
             with self.assertRaises(FileNotFoundError): self.operation('save')
+
+    def test_cas_mismatch_settles_when_read_after_write_lags(self):
+        with patch.object(state, 'api', return_value=remote()): self.operation('restore')
+        self.path.write_text(json.dumps({'cursor': 2}))
+        responses = [remote({'newer': True}, 'stale-read'), remote(), {'content': {'sha': 'saved'}}]
+        with patch.object(state.time, 'sleep'), patch.object(state, 'api', side_effect=responses):
+            self.operation('save')
+        self.assertEqual(state.receipt(self.path).read_text(), 'saved')
+
+    def test_transient_http_errors_on_get_are_retried(self):
+        class FakeResponse:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return b'{"sha": "blob-sha", "content": ""}'
+
+        errors = [urllib.error.HTTPError('https://invalid', 503, 'busy', {}, None),
+                  urllib.error.HTTPError('https://invalid', 429, 'slow down',
+                                         {'Retry-After': '0'}, None)]
+        with patch.object(state.time, 'sleep'), \
+                patch.object(state.urllib.request, 'urlopen',
+                             side_effect=[*errors, FakeResponse()]):
+            self.assertEqual(state.api('/contents/x?ref=delivery-state')['sha'], 'blob-sha')
 
     def test_intent_and_ack_use_previous_blob_and_update_receipt(self):
         with patch.object(state, 'api', return_value=remote()): self.operation('restore')
