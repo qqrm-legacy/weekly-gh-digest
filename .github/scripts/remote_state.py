@@ -4,12 +4,22 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 BRANCH = 'delivery-state'
 BOOTSTRAP = 'confirmed-absent'
+# The Contents API does not guarantee read-after-write visibility: a GET
+# issued seconds after a checkpoint PUT can still return the previous blob.
+# Poll briefly before declaring a genuine concurrent writer; a mismatch
+# that persists past the window is still refused (CAS safety preserved).
+CAS_RETRIES = 5
+CAS_DELAYS = (1, 2, 4, 8, 16)
+API_RETRIES = 3
+API_DELAYS = (1, 2, 4)
+RETRYABLE_HTTP = (403, 429, 500, 502, 503, 504)
 
 
 def receipt(path):
@@ -26,6 +36,17 @@ def remember(path, sha):
     temporary.replace(destination)
 
 
+def _retry_delay(error, attempt):
+    headers = getattr(error, 'headers', None) or getattr(error, 'hdrs', None)
+    retry_after = headers.get('Retry-After') if headers else None
+    if retry_after is not None:
+        try:
+            return min(float(retry_after), 60.0)
+        except (TypeError, ValueError):
+            pass
+    return API_DELAYS[min(attempt, len(API_DELAYS) - 1)]
+
+
 def api(endpoint, method='GET', payload=None):
     request = urllib.request.Request(
         'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + endpoint,
@@ -33,15 +54,25 @@ def api(endpoint, method='GET', payload=None):
         headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                  'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'},
     )
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return json.load(response)
-    except urllib.error.HTTPError as error:
-        if error.code == 404 and method == 'GET':
-            return None
-        raise RuntimeError(f'Checkpoint API failed: HTTP {error.code}') from None
-    except (urllib.error.URLError, TimeoutError):
-        raise RuntimeError('Checkpoint API connection failed') from None
+    for attempt in range(API_RETRIES + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code == 404 and method == 'GET':
+                return None
+            # Only GETs are retried on HTTP errors: a retried PUT with the
+            # pre-write sha would conflict with the write it repeats.
+            if (method == 'GET' and error.code in RETRYABLE_HTTP
+                    and attempt < API_RETRIES):
+                time.sleep(_retry_delay(error, attempt))
+                continue
+            raise RuntimeError(f'Checkpoint API failed: HTTP {error.code}') from None
+        except (urllib.error.URLError, TimeoutError):
+            if attempt < API_RETRIES:
+                time.sleep(API_DELAYS[min(attempt, len(API_DELAYS) - 1)])
+                continue
+            raise RuntimeError('Checkpoint API connection failed') from None
 
 
 def decode(remote):
@@ -80,8 +111,15 @@ def main():
     if operation != 'save':
         raise RuntimeError('Unknown checkpoint operation')
     expected = receipt(path).read_text()
-    if (remote is None and expected != BOOTSTRAP) or (remote is not None and remote['sha'] != expected):
-        raise RuntimeError('Checkpoint changed since restore; refusing stale state')
+    attempts = 0
+    while not ((remote is None and expected == BOOTSTRAP)
+               or (remote is not None and remote['sha'] == expected)):
+        if attempts >= CAS_RETRIES:
+            raise RuntimeError('Checkpoint changed since restore; refusing stale state')
+        time.sleep(CAS_DELAYS[min(attempts, len(CAS_DELAYS) - 1)])
+        attempts += 1
+        remote = api(endpoint + '?ref=' + BRANCH)
+        content = None if remote is None else decode(remote)
     local = path.read_bytes()
     if not isinstance(json.loads(local), dict):
         raise RuntimeError('Invalid local checkpoint state')
