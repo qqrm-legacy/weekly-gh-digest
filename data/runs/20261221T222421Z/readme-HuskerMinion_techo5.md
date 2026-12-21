@@ -1,0 +1,325 @@
+<p align="center">
+  <img src="logo/TECHO5_logo.png" alt="TECHO5" width="220">
+</p>
+
+<h3 align="center">Your Echo, rebuilt. Linux inside, Home Assistant in charge, no Amazon cloud.</h3>
+
+<p align="center">
+  <a href="https://github.com/HuskerMinion/techo5/releases/latest"><img src="https://img.shields.io/github/v/release/HuskerMinion/techo5?label=release&color=e9a23b" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Linux-Alpine-0D597F?logo=alpinelinux&logoColor=white" alt="Alpine Linux">
+  <img src="https://img.shields.io/badge/Android-none-3a2c22" alt="No Android">
+  <img src="https://img.shields.io/badge/Alexa-none-3a2c22" alt="No Alexa">
+  <img src="https://img.shields.io/badge/Home%20Assistant-ESPHome%20API-41BDF5?logo=homeassistant&logoColor=white" alt="Home Assistant">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://buymeacoffee.com/huskerminion"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#supported-devices">Devices</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#whats-new">What's new</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#stock-vs-techo5">Stock vs TECHO5</a> ·
+  <a href="#made-possible-by">Credits</a>
+</p>
+
+---
+
+**TECHO5** turns Amazon Echos and a few other smart displays into fast, private Home Assistant devices.
+It replaces Fire OS and Alexa with a small Alpine Linux system and one program that runs the whole
+device. Your voice goes to your own Home Assistant, not to Amazon.
+
+It started on the Echo Show 5, which is where the name comes from (Tech Echo 5). It now runs on Echo
+Shows, Dots, the Spot and more. See [Supported devices](#supported-devices).
+
+**No unlock needed:** [TECHO5 Panel](https://github.com/HuskerMinion/techo5-panel) is an Android app
+with the same software inside, for the Meta Portal and Android tablets.
+
+It's a hobby project, not a product. Keep your backups and expect a few rough edges. :-)
+
+<p align="center">
+  <img src="docs/screenshots/sunrise-show.gif" alt="The screen turning into a sunrise over the twenty minutes before an alarm: a dark red sky warming through orange to a pale gold, a sun climbing into it, the time readable throughout" width="560">
+</p>
+
+## What it does
+
+- **A Home Assistant voice satellite.** Two wake words at once, each with its own assistant. Eleven
+  words come with it, including Alexa, Okay Nabu and Hey Jarvis, or train your own. Say "stop" with no
+  wake word to stop an alarm or the music. ([Voice](docs/setup.md#two-wake-words-two-assistants))
+- **No Amazon.** No Alexa, no Amazon account, no Amazon cloud. Voice and control keep working with the
+  internet down, as long as your Home Assistant pipeline is local.
+- **A useful screen.** Clock and weather, now playing with cover art and lyrics, your Home Assistant
+  dashboards, cameras, a calendar, timers and alarms, rain radar and weather alerts. 13 themes, 16 clock
+  styles and 15 languages.
+- **Music.** Music Assistant (Sendspin), AirPlay 2, Spotify Connect, DLNA, Bluetooth and internet
+  radio. Plus sleep sounds made on the device. ([Music](docs/setup.md#5-music))
+- **Your photos** behind the clock or as a screensaver, from Home Assistant, Immich or the device
+  itself. ([Photos](docs/setup.md#2-photos))
+- **Alarms that ring on their own**, even with Home Assistant down, with an optional sunrise on the
+  screen before the sound.
+- **The whole house.** Announcements, calls between devices, Drop In if you want it, and only the
+  nearest device answering a wake word. Works device to device, even with Home Assistant down.
+  ([Calls](docs/phone.md#calling-another-device-in-the-house))
+- **Phone calls** through your own SIP provider. ([Phone](docs/phone.md))
+- **A camera you control**, as a Home Assistant camera that's off unless something is watching.
+- **Add-ons** from a signed catalog on the setup page, or your own.
+  ([Add-ons](docs/setup.md#add-ons))
+- **Safe updates.** Signed releases install from Home Assistant's update card into a spare slot. If
+  the new one doesn't come up right, the device goes back to the old one by itself.
+- **Secure by default.** SSH is off and keys only, web pages start closed, and a firewall lets in only
+  what the device serves.
+- **Easy on the flash.** About 35 MB written a day on a Show 8 2nd gen, so an old Echo's storage lasts.
+
+There's a lot more: a stream deck, a baby monitor, videos, casting from a phone, voice without Home
+Assistant. [Setting it up](docs/setup.md) covers all of it.
+
+## Supported devices
+
+| Device | Model | Start here | Status |
+|---|---|---|---|
+| <img src="docs/images/badges/cronos.png" alt="" width="36" align="absmiddle"> **Echo Show 5, 2nd gen** (2021, `cronos`) | C76N8S | [Quick start](docs/show-quick-start.md) | In daily use; optional Linux 6.18 ([guide](docs/install.md#the-2nd-gen-show-5-on-linux-618)) |
+| <img src="docs/images/badges/checkers.png" alt="" width="36" align="absmiddle"> **Echo Show 5, 1st gen** (2019, `checkers`) | H23K37 | [Quick start](docs/show-quick-start.md) | In daily use |
+| <img src="docs/images/badges/crown.png" alt="" width="36" align="absmiddle"> **Echo Show 8, 1st gen** (2019, `crown`) | C7H6N3 | [Quick start](docs/show-quick-start.md) | In daily use |
+| <img src="docs/images/badges/athena.png" alt="" width="36" align="absmiddle"> **Echo Show 8, 2nd gen** (2021, `athena`) | A8H3N2 | [install-athena.md](docs/install-athena.md) | In daily use on two units |
+| <img src="docs/images/badges/rook.png" alt="" width="36" align="absmiddle"> **Echo Spot, 1st gen** (2017, `rook`) | VN94DQ | [TECHO5 Spot](https://github.com/HuskerMinion/techo5-spot) | In daily use |
+| <img src="docs/images/badges/biscuit.png" alt="" width="36" align="absmiddle"> **Echo Dot, 2nd gen** (2016, `biscuit`) | RS03QR | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) | In daily use |
+| <img src="docs/images/badges/radar.png" alt="" width="36" align="absmiddle"> **Echo, 2nd gen** (2017, `radar`) | XC56PY | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-2nd-gen) | Working on one unit |
+| <img src="docs/images/badges/donut.png" alt="" width="36" align="absmiddle"> **Echo Dot, 3rd gen** (2018, `donut`) | D9N29T | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-3rd-gen) | Working on two units |
+| <img src="docs/images/badges/cupcake.png" alt="" width="36" align="absmiddle"> **Echo Input** (2018, `cupcake`) | C1125P | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-input) | Working on one unit |
+| <img src="docs/images/badges/brownie.png" alt="" width="36" align="absmiddle"> **Echo Dot, 4th gen** (2020, `brownie`) | B7W64E | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-4th-gen) | Working on one unit |
+| **Echo, 4th gen** (2020, `laser`) | L4S3RE | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-4th-gen) | Working on one unit |
+| <img src="docs/images/badges/cannoli.png" alt="" width="36" align="absmiddle"> **Echo Dot, 5th gen** (2022, `cannoli`) | C2N6L4 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-5th-gen) | In daily use on several units |
+| <img src="docs/images/badges/churro.png" alt="" width="36" align="absmiddle"> **Echo Pop, 1st gen** (2023, `churro`) | C2H4R9 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-pop) | Working on one unit |
+| **Lenovo ThinkSmart View** | CD-18781Y | [install-thinksmart.md](docs/install-thinksmart.md) | Working on two units (ported by [@tfitts](https://github.com/tfitts)) |
+| **Skylight Calendar 15**, no unlock | 150-CAL | [install-skylight.md](docs/install-skylight.md) | Working on one unit; screen and speaker, no microphone |
+| **Meta Portal**, no unlock | Portal (2nd gen) | [TECHO5 Panel](https://github.com/HuskerMinion/techo5-panel) | Tested on one |
+| **Android tablets**, no unlock | Android 7.1 or later, ARM | [TECHO5 Panel](https://github.com/HuskerMinion/techo5-panel) | Tested on a Fire HD 8, a Galaxy Tab S6 Lite and a wall panel |
+
+Buying a Show 8 second-hand? Go by the model number on the label (C7H6N3 is the 1st gen, A8H3N2 the
+2nd). The listing or the box may not tell them apart.
+
+Hardware details for every device are in [docs/devices.md](docs/devices.md). How TECHO5 compares with
+EchoLocal, EchoMuse, echo-dot-assist, Kiosk Satellite and View Assist:
+[docs/comparison.md](docs/comparison.md).
+
+## Install
+
+Every Echo has to be unlocked first. The unlocks are other people's work, linked from each guide.
+
+- **New to this?** Start with [Getting started](docs/getting-started.md). It covers every device, in
+  order, with what to check after each step.
+- **Echo Show 5 or 1st gen Show 8?** [Putting TECHO5 on an Echo Show](docs/show-quick-start.md) is the
+  short version: four steps, from the unlock to Home Assistant.
+- **Dots, the Spot and the rest:** follow the "Start here" link in the [device table](#supported-devices).
+
+Once it's in Home Assistant, [Setting it up](docs/setup.md) covers photos, weather, cameras, music and
+the night settings. Every step by hand, and the fixes for what can go wrong, are in
+[docs/install.md](docs/install.md).
+
+## What's new
+
+**v1.6.85** (with spot-v1.4.85 and dot-v1.0.112):
+
+- The Echo Show 5 2nd gen can move to TECHO5's own Linux 6.18 kernel, with the GPU drawing the screen
+  and hardware video. One command moves it, one command takes it back to 4.9.
+  ([guide](docs/install.md#the-2nd-gen-show-5-on-linux-618))
+- Add-ons can read the weather the device shows.
+- The clock asks your router's time servers first.
+- Echo Dot 4th and 5th gen updates download only the files that changed.
+- The Spot's camera runs at about 29 frames a second, up from about 16.
+
+Older changes are in [docs/whats-new.md](docs/whats-new.md). Every
+[release](https://github.com/HuskerMinion/techo5/releases) has the full list.
+
+## Screenshots
+
+Straight from the device's own screen. [All of them](docs/screenshots/README.md), including the Echo
+Show 8 and the Echo Spot.
+
+| | |
+|---|---|
+| ![Clock with weather over a photo](docs/screenshots/clock.png) | ![An alarm ringing, with Stop and Snooze](docs/screenshots/ringing.png) |
+| **Clock**, weather and your own photos behind it | **Alarm ringing**, big enough to hit half awake |
+| ![Now playing from Music Assistant, with the album's cover](docs/screenshots/now-playing-cover.png) | ![The clock with a glance strip of chips from Home Assistant along the foot](docs/screenshots/clock-glance.png) |
+| **Now playing**, with the album's cover | **The glance strip**: chips from Home Assistant |
+| ![Weather with a five day forecast](docs/screenshots/weather.png) | ![Settings: Privacy & Security](docs/screenshots/settings-privacy.png) |
+| **Weather** for the week, with the rain radar a tap away | **Privacy**: every open door has a switch |
+
+## Stock vs TECHO5
+
+| | Stock Echo (Alexa) | TECHO5 |
+|---|---|---|
+| System | Fire OS (Android) | Alpine Linux and one program |
+| Assistant | Alexa, in Amazon's cloud | Home Assistant Assist, or your own speech servers and chat model |
+| Where your voice goes | Amazon | Your Home Assistant, encrypted |
+| Wake word | "Alexa" | Two at once: Alexa, Okay Nabu, Hey Jarvis and more, or your own |
+| Screen | Alexa cards and ads | Clock, weather, dashboards, cameras, now playing, timers |
+| Music | Amazon Music and skills | Music Assistant, AirPlay 2, Spotify Connect, DLNA, Bluetooth, radio |
+| Alarms | Alexa | Ring on the device, even with Home Assistant down |
+| Updates | Amazon's, whenever | From this repo, when you choose, with automatic fallback |
+| Shopping and skills | Yes | No. Those are Alexa cloud services. |
+
+## How well does it hear?
+
+| Device | Mics |
+|---|:---:|
+| Echo Show 5, 1st and 2nd gen | 2 |
+| Echo Show 8, 1st and 2nd gen | 4 |
+| Echo Spot | 4 |
+| Echo Dot 2nd gen, Echo 2nd gen | 7 |
+| Echo Dot 3rd and 4th gen, Echo Input | 4 |
+| Echo Dot 5th gen | 3 |
+| Lenovo ThinkSmart View | 2 |
+
+The wake word runs on the device. After that, what you say goes to your Home Assistant pipeline, so
+misheard words are mostly down to your speech-to-text, not the mics. Echo cancellation lets it hear you
+over its own music.
+
+On my Show 5 it hears me fine from across the room. With music playing I have to raise my voice. It
+won't match Alexa at its best, since it doesn't use Amazon's voice processing, but it gets better with
+every release. You can tune gain, mixing, noise reduction and more from Home Assistant:
+[Microphone settings](docs/setup.md#microphone-settings).
+
+Want a wake word that isn't in the list? Train one with
+[wakesmith](https://github.com/HuskerMinion/wakesmith), our wake word trainer
+([how](docs/training-wake-word.md)).
+
+## Under the hood
+
+| Layer | What |
+|---|---|
+| Boot | The unlocked bootloader, a rebuilt kernel (the LineageOS 4.9 kernel, or TECHO5's own mainline kernel on the newer ports), and a rescue system that picks a slot |
+| System | Alpine Linux in two read-only slots, with a trial-and-commit boot counter |
+| Daemon | `echod`, one Go program: audio, wake word, screen, touch, camera, Bluetooth, updates |
+| Home Assistant | The native ESPHome API: voice satellite, media player, camera, update, settings |
+
+- [docs/overview.md](docs/overview.md): how it all fits, on one page.
+- [docs/building.md](docs/building.md): building it yourself.
+- [docs/porting-plan.md](docs/porting-plan.md): how it was built, dead ends included.
+- [CONTRIBUTING.md](CONTRIBUTING.md): reporting problems and sending pull requests.
+
+## Built on EchoLocal
+
+TECHO5 started from **[EchoLocal](https://github.com/ygelfand/echolocal)** by Yuri Gelfand (MIT), which
+turns the Echo Dot 2 into an ESPHome Home Assistant satellite with one Go program. TECHO5's `echod` is
+that program, ported to the Show and grown from there. Much of it is still EchoLocal's code: the wake
+word engine, the audio client and the service framework. See [NOTICE](NOTICE) for the full attribution.
+
+## Sister projects
+
+- **[TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot)**: the Echo Dots, the Echo 2nd and 4th gen,
+  the Echo Input and the Echo Pop.
+- **[TECHO5 Spot](https://github.com/HuskerMinion/techo5-spot)**: the Echo Spot, on its round screen.
+- **[TECHO5 Panel](https://github.com/HuskerMinion/techo5-panel)**: the Android app for the Meta Portal
+  and tablets.
+- **[TECHO5 ATHENA](https://github.com/HuskerMinion/techo5-athena)**: the story of the 2nd gen Echo Show
+  8 port, which lives in this repository.
+
+All of them run the same daemon source, built per device.
+
+## Community projects
+
+Things people have built on or around TECHO5 and shared in
+[Show and tell](https://github.com/HuskerMinion/techo5/discussions/categories/show-and-tell). They're
+their authors' own projects, with their own licenses and support.
+
+- [techo5-openhab](https://github.com/patrik-dev/techo5-openhab) (patrik-dev,
+  [D1112](https://github.com/HuskerMinion/techo5/discussions/1112)): an Echo Show for openHAB instead of
+  Home Assistant.
+- [techo5-controller](https://github.com/gsotti/techo5-controller) (gsotti,
+  [D1108](https://github.com/HuskerMinion/techo5/discussions/1108)): one dashboard for a whole fleet of
+  devices.
+- [mira-app](https://github.com/miraassist/mira-app) (miraassist,
+  [D829](https://github.com/HuskerMinion/techo5/discussions/829)): an LLM voice agent with a character
+  per Echo.
+- [Techo5-Deck-Menu](https://github.com/aptonline/Techo5-Deck-Menu) (aptonline,
+  [D697](https://github.com/HuskerMinion/techo5/discussions/697)): a macOS menu bar app for
+  [TECHO5 Deck](docs/deck.md).
+- [WakeWordStudio_ha](https://github.com/Wadim-dev/WakeWordStudio_ha) (Wadim-dev,
+  [D583](https://github.com/HuskerMinion/techo5/discussions/583)): train wake words from Home Assistant.
+- [house-ava](https://github.com/chaoticdopey/house-ava) (chaoticdopey,
+  [D250](https://github.com/HuskerMinion/techo5/discussions/250)): an Alexa replacement that runs without
+  Home Assistant.
+
+Add-ons are listed in the catalog on each device's setup page.
+
+## Made possible by
+
+TECHO5 exists because of these projects and the people behind them. The codename badges in the device
+table are photos from Wikimedia Commons; who took each one, and its license, is in
+[docs/images/badges/CREDITS.md](docs/images/badges/CREDITS.md).
+
+**The path here**
+- [EchoLocal](https://github.com/ygelfand/echolocal) (MIT, Yuri Gelfand): the daemon TECHO5 is built
+  on (see [Built on EchoLocal](#built-on-echolocal)), and
+  [go-esphome-device](https://github.com/ygelfand/go-esphome-device), the ESPHome device API it speaks.
+- **amonet-cronos and kaeru** (k4y0z, [R0rt1z2](https://github.com/R0rt1z2)): the bootloader unlock
+  and recovery that make any of this possible.
+- **saiyaku-athena** ([R0rt1z2](https://github.com/R0rt1z2) with bengris32 and FieryFlames
+  (jackmthws); thanks to nuno407 for the META mode idea): the unlock for the 2nd gen Echo Show 8,
+  [on XDA](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-8-2nd-gen-2021-athena.4804958/).
+- [u-boot-amazon-echo](https://github.com/nuno407/u-boot-amazon-echo) ([@nuno407](https://github.com/nuno407)):
+  the A/B layer for U-Boot behind the 2nd gen Show 8's opt-in boot layer, and its installer support
+  ([#340](https://github.com/HuskerMinion/techo5/pull/340)).
+- The mainline Linux kernel, and everyone who brought the MT8183 into it for its Chromebooks: the
+  2nd gen Show 8's kernel is built on their work.
+- [vpavlin/mt8183-camera](https://github.com/vpavlin/mt8183-camera) (Václav Pavlín): cameras on MT8183
+  Chromebooks with no ISP firmware, on BayLibre's and MediaTek's sensor interface and CAMSV drivers.
+  The 2nd gen Show 8's camera runs on those drivers; its OV13855 register tables are Rockchip's.
+- [@proffalken](https://github.com/proffalken): the
+  [step-by-step install from Linux](https://gist.github.com/proffalken/377ae50146affe1886dddaaacb87926b)
+  that [Getting started](docs/getting-started.md) and the cross-platform installers are based on.
+- **LineageOS 18.1 for `cronos`** (unofficial, R0rt1z2), built on
+  [Amazon's GPL kernel source](https://github.com/amazon-oss/android_kernel_amazon_mt8163): the
+  kernel TECHO5 rebuilds and the vendor drivers it keeps. [TWRP](https://twrp.me/) stays as the way back.
+- ShowAssist and the
+  [View Assist Companion App](https://github.com/msp1974/ViewAssistCompanionApp) (Mark Parker): what
+  ran the Show before TECHO5, and the first proof it could be a Home Assistant satellite.
+- [jxlarrea/lineageos-echo-show-camera](https://github.com/jxlarrea/lineageos-echo-show-camera):
+  the OV02B10 camera driver and sensor fixes, the privacy latch, and echo cancellation work on the
+  Echo Show family.
+- [bengris32/linux-mtk](https://github.com/bengris32/linux-mtk): the mainline MT8163 effort, a map of
+  the hardware.
+- The BQ Aquaris E10 GPL source release: MediaTek's ISP register map for this chip generation, which
+  let the camera run from userspace.
+- [@Empty2k12](https://github.com/Empty2k12): the first hardware findings from an Echo Show 5 1st gen
+  (`checkers`), including the recipe that made its speaker play, in
+  [pull request #2](https://github.com/HuskerMinion/techo5/pull/2).
+- [@JonGilmore](https://github.com/JonGilmore): every 1st gen build tested on a real unit, two days of
+  it. The microphones, the mute latch cutting their power, the camera and the spoken replies were all
+  found or confirmed from what he reported.
+
+**What runs on the device**
+- [microWakeWord](https://github.com/kahrendt/microWakeWord) (Kevin Ahrendt), the
+  [ESPHome wake word models](https://github.com/esphome/micro-wake-word-models), and
+  [zserge/microwakeword](https://github.com/zserge/microwakeword) for Go.
+- [Home Assistant](https://www.home-assistant.io/) and [ESPHome](https://esphome.io/): Assist, the
+  native API, and the reason to build any of this.
+- [Music Assistant](https://www.music-assistant.io/) and [Sendspin](https://github.com/Sendspin/sendspin-go).
+- [Radio Browser](https://www.radio-browser.info/), through Home Assistant's integration or
+  directly, for stations near home.
+- The rain map and weather alerts: the U.S. [National Weather Service](https://www.weather.gov/) for
+  the radar and the [alerts](https://www.weather.gov/documentation/services-web-api) (public domain),
+  with the radar's map tiles from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/)
+  at Iowa State University; [RainViewer](https://www.rainviewer.com/api.html) for the radar outside the
+  U.S.; NASA's [GIBS](https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api)
+  for the Blue Marble map and NOAA's GOES satellites' clouds;
+  [GeoNames](https://www.geonames.org/) (CC BY 4.0) for the town names; and
+  [MeteoAlarm](https://meteoalarm.org) (EUMETNET, terms equivalent to CC BY 4.0) for the alerts in
+  Europe and the outlines of its warning regions.
+- [Alpine Linux](https://alpinelinux.org/), BusyBox, Dropbear, wpa_supplicant, [BlueZ](https://www.bluez.org/),
+  [bluez-alsa](https://github.com/arkq/bluez-alsa) (arkq), and
+  [webrtc-audio-processing](https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing).
+- Go libraries: go-mp3 (Hajime Hoshi), godbus, gorilla/websocket, zeroconf, mewkiz/flac, pion/opus,
+  cobra, viper, protobuf and the Go fonts; for calls, [diago](https://github.com/emiago/diago) and
+  [sipgo](https://github.com/emiago/sipgo) (Emir Aganovic), [Pion](https://github.com/pion) SRTP and
+  RTP, and zaf/g711.
+
+See [NOTICE](NOTICE) for licenses of code carried in this repository.
+
+## License
+
+MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+TECHO5 isn't affiliated with Amazon. Echo and Alexa are trademarks of Amazon.com, Inc.

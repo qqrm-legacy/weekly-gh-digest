@@ -1,0 +1,158 @@
+{
+  "archive": {
+    "available": true,
+    "captures_without_manifest": [],
+    "directories_without_manifest": [],
+    "filtered_captures": [],
+    "invalid_manifests": [],
+    "manifest_capture_count": 22,
+    "manifests_without_snapshots": [],
+    "metadata_failure_records": 0,
+    "source_failure_records": 0
+  },
+  "cadence": {
+    "empty_window": false,
+    "interval_count": 21,
+    "intervals_over_two_hours": [
+      {
+        "from": "2026-12-15T12:47:38Z",
+        "seconds": 65650,
+        "to": "2026-12-16T07:01:48Z"
+      },
+      {
+        "from": "2026-12-16T07:01:48Z",
+        "seconds": 43047,
+        "to": "2026-12-16T18:59:15Z"
+      },
+      {
+        "from": "2026-12-16T18:59:15Z",
+        "seconds": 23284,
+        "to": "2026-12-17T01:27:19Z"
+      },
+      {
+        "from": "2026-12-17T01:27:19Z",
+        "seconds": 25623,
+        "to": "2026-12-17T08:34:22Z"
+      },
+      {
+        "from": "2026-12-17T08:34:22Z",
+        "seconds": 29191,
+        "to": "2026-12-17T16:40:53Z"
+      },
+      {
+        "from": "2026-12-17T16:40:53Z",
+        "seconds": 19964,
+        "to": "2026-12-17T22:13:37Z"
+      },
+      {
+        "from": "2026-12-17T22:13:37Z",
+        "seconds": 11977,
+        "to": "2026-12-18T01:33:14Z"
+      },
+      {
+        "from": "2026-12-18T01:33:14Z",
+        "seconds": 24800,
+        "to": "2026-12-18T08:26:34Z"
+      },
+      {
+        "from": "2026-12-18T08:26:34Z",
+        "seconds": 28505,
+        "to": "2026-12-18T16:21:39Z"
+      },
+      {
+        "from": "2026-12-18T16:21:39Z",
+        "seconds": 20822,
+        "to": "2026-12-18T22:08:41Z"
+      },
+      {
+        "from": "2026-12-18T22:08:41Z",
+        "seconds": 11723,
+        "to": "2026-12-19T01:24:04Z"
+      },
+      {
+        "from": "2026-12-19T01:24:04Z",
+        "seconds": 23957,
+        "to": "2026-12-19T08:03:21Z"
+      },
+      {
+        "from": "2026-12-19T08:03:21Z",
+        "seconds": 22472,
+        "to": "2026-12-19T14:17:53Z"
+      },
+      {
+        "from": "2026-12-19T14:17:53Z",
+        "seconds": 20082,
+        "to": "2026-12-19T19:52:35Z"
+      },
+      {
+        "from": "2026-12-19T19:52:35Z",
+        "seconds": 11831,
+        "to": "2026-12-19T23:09:46Z"
+      },
+      {
+        "from": "2026-12-19T23:09:46Z",
+        "seconds": 21946,
+        "to": "2026-12-20T05:15:32Z"
+      },
+      {
+        "from": "2026-12-20T05:15:32Z",
+        "seconds": 26333,
+        "to": "2026-12-20T12:34:25Z"
+      },
+      {
+        "from": "2026-12-20T12:34:25Z",
+        "seconds": 21602,
+        "to": "2026-12-20T18:34:27Z"
+      },
+      {
+        "from": "2026-12-20T18:34:27Z",
+        "seconds": 18360,
+        "to": "2026-12-20T23:40:27Z"
+      },
+      {
+        "from": "2026-12-20T23:40:27Z",
+        "seconds": 22274,
+        "to": "2026-12-21T05:51:41Z"
+      },
+      {
+        "from": "2026-12-21T05:51:41Z",
+        "seconds": 35485,
+        "to": "2026-12-21T15:43:06Z"
+      }
+    ],
+    "leading_gap_seconds": 51796,
+    "max_interval_seconds": 65650,
+    "median_interval_seconds": 22472.0,
+    "min_interval_seconds": 11723,
+    "nominal_cron": "17 */2 * * *",
+    "nominal_slot_boundary": "start_exclusive_end_inclusive",
+    "nominal_slots_in_window": 84,
+    "scheduled_capture_count": null,
+    "target_interval_seconds": 7200,
+    "trailing_gap_seconds": 24075,
+    "trigger_note": "Historical snapshots do not identify manual versus scheduled runs; capture counts are not schedule completion counts."
+  },
+  "format_version": 1,
+  "observed": {
+    "capture_count": 22,
+    "duplicate_snapshot_rows": 0,
+    "first_capture_at": "2026-12-15T12:47:38Z",
+    "ignored_future_rows": 0,
+    "invalid_timestamp_rows": 0,
+    "last_capture_at": "2026-12-21T15:43:06Z",
+    "snapshot_rows": 1244,
+    "unique_repositories": 147
+  },
+  "scope": {
+    "global_coverage_known": false,
+    "missing_intervals_reconstructed": false,
+    "note": "No observations are invented, interpolated or restored from aggregated weekly candidates. Leading and trailing gaps describe the observed window, not proven failed triggers.",
+    "search_first_page_limit": 30,
+    "trending": "first returned weekly and daily pages"
+  },
+  "window": {
+    "end": "2026-12-21T22:24:21Z",
+    "kind": "rolling_seven_days",
+    "start": "2026-12-14T22:24:21Z"
+  }
+}
