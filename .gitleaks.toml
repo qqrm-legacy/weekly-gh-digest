@@ -71,3 +71,36 @@ condition = "AND"
 paths = ['''^data/runs/[^/]+/readme-firecrawl_firecrawl\.md$''']
 regexTarget = "secret"
 regexes = ['''^fc-YOUR_API_KEY$''']
+
+# The upstream 3uFPSync README publishes the 3uTools FairPlay account
+# credential it reverse-engineered. It is upstream public documentation, not a
+# credential of ours.
+# https://github.com/khanhduytran0/3uFPSync/blob/main/README.md
+[[allowlists]]
+description = "Public 3uTools FairPlay account credential in the copied 3uFPSync README"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^data/runs/[^/]+/readme-khanhduytran0_3uFPSync\.md$''']
+regexTarget = "match"
+regexes = ['''^credential: c1f2fa8a9545286ebdc7dc59efc4ca3e$''']
+
+# The same 3uFPSync README excerpt is embedded in the LLM bundle as a JSON
+# string, so the match carries the escaped newline around it.
+[[allowlists]]
+description = "Embedded 3uFPSync README excerpt in the LLM bundle"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^data/runs/[^/]+/llm-bundle\.json$''']
+regexTarget = "match"
+regexes = ['''^ncredential: c1f2fa8a9545286ebdc7dc59efc4ca3e\\n$''']
+
+# The OpenHack README names Actions secret identifiers only; no secret value
+# appears in the text.
+# https://github.com/openhackai/OpenHack/blob/main/README.md
+[[allowlists]]
+description = "Actions secret names, not values, in the copied OpenHack README"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^data/runs/[^/]+/readme-openhackai_OpenHack\.md$''']
+regexTarget = "match"
+regexes = ['''^secrets: `MACOS_CERTIFICATE_P12`$''']
