@@ -12,10 +12,10 @@ import remote_state
 
 def verify(binary):
     binary = Path(binary).resolve(strict=True)
-    remote = remote_state.api("/contents/weekly-gh-digest.json?ref=delivery-state")
-    if remote is None:
+    merged, _blob_sha = remote_state.fetch_merged_state()
+    if merged is None:
         raise RuntimeError("Authoritative retained state unavailable")
-    content = remote_state.decode(remote)
+    content = json.dumps(merged).encode()
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8",
            "GITHUB_ACTIONS": "false", "DIGEST_DELIVERY_ENABLED": "false",
            "DIGEST_DAILY_DELIVERY_ENABLED": "false"}

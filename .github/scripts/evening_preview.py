@@ -26,14 +26,13 @@ def main():
     if not os.environ.get('GROQ_API_KEY') or os.environ.get('LLM_FREE_TIER_CONFIRMED', '').lower() != 'yes':
         raise RuntimeError('Confirmed free provider is required')
     OUT.mkdir(exist_ok=True)
-    remote = remote_state.api('/contents/weekly-gh-digest.json?ref=delivery-state')
-    if remote is None:
+    merged, blob_sha = remote_state.fetch_merged_state()
+    if merged is None:
         raise RuntimeError('Authoritative observations unavailable')
-    source = remote_state.decode(remote)
     Path('data').mkdir(exist_ok=True)
-    Path('data/state.json').write_bytes(source)
+    Path('data/state.json').write_text(json.dumps(merged))
     (OUT / 'provenance.json').write_text(json.dumps({
-        'source_state_blob': remote['sha'], 'production_state_writes': 0,
+        'source_state_blob': blob_sha, 'production_state_writes': 0,
         'telegram_calls': 0, 'llm_provider': 'Groq', 'paid_fallback': False}, indent=2))
     output = Path(os.environ['RUNNER_TEMP']) / 'evening-output'
     output.write_text('')
