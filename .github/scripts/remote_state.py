@@ -61,11 +61,15 @@ def fetch_merged_state():
     """(state, checkpoint blob sha) with the slim checkpoint merged over the
     bot-state archive; (None, None) when no checkpoint exists yet."""
     key = os.environ.get('DELIVERY_STATE_KEY', 'weekly-gh-digest.json')
+    if '/' in key or key in ('', '.', '..'):
+        raise RuntimeError('Checkpoint key must be a filename')
     remote = api('/contents/' + urllib.parse.quote(key, safe='') + '?ref=' + BRANCH)
     if remote is None:
         return None, None
     archive_remote = api('/contents/data/state.json?ref=bot-state')
-    archive = {} if archive_remote is None else json.loads(decode(archive_remote))
+    if archive_remote is None:
+        raise RuntimeError('Archive state unavailable')
+    archive = json.loads(decode(archive_remote))
     if not isinstance(archive, dict):
         raise RuntimeError('Invalid archive state')
     return merge_checkpoint(archive, json.loads(decode(remote))), remote['sha']

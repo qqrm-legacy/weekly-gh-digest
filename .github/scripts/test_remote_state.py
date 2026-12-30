@@ -187,15 +187,26 @@ class RemoteStateTests(unittest.TestCase):
         slim = {'cursor': 2, 'editions': {'daily_covered': {'org/new': '2026-01-02'}}}
         archive = {'cursor': 1, 'snapshots': [{'full_name': 'org/old'}],
                    'editions': {'analyses': {'org/old': {'description': 'cached'}}}}
-        with patch.object(state, 'api', side_effect=[remote(slim), remote(archive)]):
+        with patch.object(state, 'api', side_effect=[remote(slim), remote(archive)]) as api:
             merged, sha = state.fetch_merged_state()
         self.assertEqual(sha, 'blob-sha')
+        self.assertEqual([call.args[0] for call in api.call_args_list],
+                         ['/contents/bot.json?ref=delivery-state',
+                          '/contents/data/state.json?ref=bot-state'])
         self.assertEqual(merged['cursor'], 2)
         self.assertEqual(merged['snapshots'], archive['snapshots'])
         self.assertEqual(merged['editions']['analyses'], archive['editions']['analyses'])
         with patch.object(state, 'api', return_value=None) as api:
             self.assertEqual(state.fetch_merged_state(), (None, None))
             self.assertEqual(api.call_count, 1)
+        with patch.object(state, 'api', side_effect=[remote(slim), None]):
+            with self.assertRaises(RuntimeError): state.fetch_merged_state()
+        with patch.dict(os.environ):
+            os.environ.pop('DELIVERY_STATE_KEY', None)
+            with patch.object(state, 'api', side_effect=[remote(slim), remote(archive)]) as api:
+                state.fetch_merged_state()
+            self.assertEqual(api.call_args_list[0].args[0],
+                             '/contents/weekly-gh-digest.json?ref=delivery-state')
 
     def test_large_state_uses_blob_api_and_keeps_contents_sha(self):
         with patch.object(state, 'api', side_effect=[{'sha': 'large', 'encoding': 'none'}, remote()]) as api:
