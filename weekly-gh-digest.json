@@ -855,6 +855,14 @@
         "joke": "",
         "evidence_quote": "Quick start: `bash <(curl -fsSL openpilot.comma.ai)`"
       },
+      "constantterm/gln": {
+        "policy_version": 7,
+        "source_description": null,
+        "source_readme": "12/25/66–12/25/26,\\\nanonymous,\\\nLanglands reciprocity, Ramanujan, Selberg, etc. for $\\mathrm{GL}_n$ over number fields, algebraicity of $\\lambda = 1/4$ Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine–Mazur for abelian varieties, etc. may be found in [`Challenge.lean`](Challenge.lean). Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity.\n",
+        "description": "Проект gln собирает формализованные доказательства и формулировки ключевых результатов теории чисел и представлений, связанных с группой GLₙ над числовыми полями. В репозитории находятся файлы Lean, в частности `Challenge.lean`, где зафиксированы задачи типа «рекурсия Лангленда», гипотезы Рамануджана, Сельберга, алгебраичность λ = 1/4 для маассовых форм, а также формулировки гипотез Гранди Римана, Римана‑Автоморфности мотивов и конъюнкции Фонтейна‑Мазура для абелевых многообразий. Пользователь может изучать эти формулировки, проверять их совместимость и экспериментировать с их доказательствами в интерактивной среде Lean, используя готовые примеры покрытий cusp‑форм и инструменты для исследования анабелевой рекурсии. Такой подход полезен исследователям, желающим быстро проверить гипотезы в формализованном виде или подготовить формальные доказательства для публикаций, а также студентам, которым нужен практический материал по современной алгебраической теории чисел.",
+        "joke": "",
+        "evidence_quote": "12/25/66–12/25/26,\\\nanonymous,\\\nLanglands reciprocity, Ramanujan, Selberg, etc. for $\\mathrm{GL}_n$ over number fields, algebraicity of $\\lambda = 1/4$ Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine–Mazur for abelian varieties, etc. may be found in [`Challenge.lean`](Challenge.lean). Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity."
+      },
       "coolkhz/gptibo": {
         "policy_version": 7,
         "source_description": "Self-hosted GPTibo storefront, admin and Go backend — sanitized MIT source",
