@@ -20,6 +20,55 @@ CAS_DELAYS = (1, 2, 4, 8, 16)
 API_RETRIES = 3
 API_DELAYS = (1, 2, 4)
 RETRYABLE_HTTP = (403, 429, 500, 502, 503, 504)
+# The checkpoint carries only service/delivery state. Observation snapshots
+# and cached analyses are bulky history: they live in the bot-state archive
+# (data/state.json, pushed as plain git at the end of a run) and are merged
+# back on restore. PUT-ing the whole history on every message made
+# checkpoint saves fail with HTTP 403/504 once the state grew past ~19 MB.
+# If the end-of-run archive push is lost (runner killed between the last
+# acknowledgement checkpoint and the push), that run's snapshot/analysis
+# additions roll back to the previous archive generation; delivery-critical
+# keys are checkpointed independently and unaffected.
+BULKY_KEYS = ('snapshots',)
+BULKY_EDITION_KEYS = ('analyses',)
+
+
+def strip_for_checkpoint(value):
+    result = dict(value)
+    for key in BULKY_KEYS:
+        result.pop(key, None)
+    editions = result.get('editions')
+    if isinstance(editions, dict):
+        result['editions'] = {key: item for key, item in editions.items()
+                              if key not in BULKY_EDITION_KEYS}
+    return result
+
+
+def merge_checkpoint(archive, checkpoint):
+    result = dict(archive)
+    for key, value in checkpoint.items():
+        if (key == 'editions' and isinstance(value, dict)
+                and isinstance(result.get('editions'), dict)):
+            merged = dict(result['editions'])
+            merged.update(value)
+            result[key] = merged
+        else:
+            result[key] = value
+    return result
+
+
+def fetch_merged_state():
+    """(state, checkpoint blob sha) with the slim checkpoint merged over the
+    bot-state archive; (None, None) when no checkpoint exists yet."""
+    key = os.environ.get('DELIVERY_STATE_KEY', 'weekly-gh-digest.json')
+    remote = api('/contents/' + urllib.parse.quote(key, safe='') + '?ref=' + BRANCH)
+    if remote is None:
+        return None, None
+    archive_remote = api('/contents/data/state.json?ref=bot-state')
+    archive = {} if archive_remote is None else json.loads(decode(archive_remote))
+    if not isinstance(archive, dict):
+        raise RuntimeError('Invalid archive state')
+    return merge_checkpoint(archive, json.loads(decode(remote))), remote['sha']
 
 
 def receipt(path):
@@ -102,9 +151,18 @@ def main():
                 raise RuntimeError('Repository unavailable; cannot establish initial state')
             remember(path, BOOTSTRAP)
             sys.exit(3)
+        archive = {}
+        if path.exists():
+            raw = path.read_bytes()
+            if not raw.strip():
+                raise RuntimeError('Invalid archive state')
+            archive = json.loads(raw)
+            if not isinstance(archive, dict):
+                raise RuntimeError('Invalid archive state')
+        merged = merge_checkpoint(archive, json.loads(content))
         path.parent.mkdir(parents=True, exist_ok=True)
         temporary = Path(str(path) + '.tmp')
-        temporary.write_bytes(content)
+        temporary.write_bytes(json.dumps(merged).encode())
         temporary.replace(path)
         remember(path, remote['sha'])
         return
@@ -120,9 +178,10 @@ def main():
         attempts += 1
         remote = api(endpoint + '?ref=' + BRANCH)
         content = None if remote is None else decode(remote)
-    local = path.read_bytes()
-    if not isinstance(json.loads(local), dict):
+    local = json.loads(path.read_bytes())
+    if not isinstance(local, dict):
         raise RuntimeError('Invalid local checkpoint state')
+    local = json.dumps(strip_for_checkpoint(local)).encode()
     if remote is None:
         if api('/git/ref/heads/' + BRANCH) is not None:
             raise RuntimeError('Existing checkpoint branch has no state')

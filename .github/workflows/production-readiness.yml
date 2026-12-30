@@ -74,16 +74,15 @@ jobs:
               elif member.get('status') == 'member':
                   require(production.get('permissions', {}).get('can_send_messages') is True,
                           'Production members cannot send messages')
-              remote = remote_state.api('/contents/weekly-gh-digest.json?ref=delivery-state')
-              require(remote is not None, 'Existing production checkpoint missing')
-              state = json.loads(remote_state.decode(remote))
+              state, checkpoint_sha = remote_state.fetch_merged_state()
+              require(state is not None, 'Existing production checkpoint missing')
               require(not state.get('uncertain_delivery'), 'Production delivery requires reconciliation')
               report.update({
                   'production_target_distinct': True,
                   'production_chat_type': production['type'],
                   'bot_membership': member.get('status'),
                   'can_post': True,
-                  'checkpoint_blob': remote['sha'],
+                  'checkpoint_blob': checkpoint_sha,
                   'uncertain_delivery': bool(state.get('uncertain_delivery')),
                   'pending_issues': len(state.get('pending_digests', {})),
                   'sent_slot_count': len(state.get('sent_slots', {})),

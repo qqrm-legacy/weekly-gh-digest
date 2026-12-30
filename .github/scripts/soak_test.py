@@ -181,9 +181,8 @@ def main():
     require(os.environ.get('GITHUB_REPOSITORY') == REPOSITORY, 'Wrong repository')
     OUT.mkdir(exist_ok=True)
     tech = preflight()
-    production_remote = remote_state.api('/contents/weekly-gh-digest.json?ref=delivery-state')
-    require(production_remote is not None, 'Production observations unavailable; refusing to infer history')
-    production = json.loads(remote_state.decode(production_remote))
+    production, production_blob_sha = remote_state.fetch_merged_state()
+    require(production is not None, 'Production observations unavailable; refusing to infer history')
     replay_week(production, datetime.now(timezone.utc))
     status = checkpoint('restore')
     if status == 3:
@@ -208,7 +207,7 @@ def main():
     write(STATE,state)
     require(checkpoint('save') == 0, 'Cannot checkpoint imported observations')
     report = {'started_at':datetime.now(timezone.utc).isoformat(),'imported_snapshots':imported,
-        'production_state_blob_read':production_remote['sha'],'production_writes':0,
+        'production_state_blob_read':production_blob_sha,'production_writes':0,
         'state_branch':STATE_BRANCH,'iterations':[]}
     for edition in ('daily','weekly'):
         before = read(STATE)
